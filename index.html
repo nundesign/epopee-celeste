@@ -759,6 +759,7 @@
       if (isColor && 'colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace;
       if (loadedTextures[key]?.dispose) loadedTextures[key].dispose();
       loadedTextures[key] = tex;
+      if (typeof updateSolarTextures === 'function') updateSolarTextures(key, tex);
       rebuildInspectorPlanet();
     }
 
@@ -973,8 +974,11 @@
     });
 
     // 4. Solar & 1:1
-    const solarSun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
+    const solarMeshes = {};
+    let solarSaturnRing = null;
+    const solarSun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 48, 48), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
     solarSun.userData.objId = 'sun'; groups.solar.add(solarSun); markerMeshes.push(solarSun);
+    solarMeshes.sun = solarSun;
     [
       { id: 'mercury', r: 4.2, size: 0.24 }, { id: 'venus', r: 6.4, size: 0.44 },
       { id: 'earth', r: 9.0, size: 0.5 }, { id: 'mars', r: 12.0, size: 0.36 },
@@ -983,18 +987,50 @@
     ].forEach((p) => {
       const orb = new THREE.Mesh(new THREE.RingGeometry(p.r - 0.04, p.r + 0.04, 108), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.14 }));
       orb.rotation.x = -Math.PI / 2; groups.solar.add(orb);
-      const mesh = new THREE.Mesh(new THREE.SphereGeometry(p.size, 24, 24), new THREE.MeshStandardMaterial({ map: makeProcTexture(p.id), roughness: 0.72, metalness: 0.05 }));
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(p.size, 32, 32),
+        new THREE.MeshStandardMaterial({ map: makeProcTexture(p.id), roughness: 0.72, metalness: 0.05 })
+      );
       mesh.position.set(p.r, 0, 0); mesh.userData.objId = p.id;
       groups.solar.add(mesh); markerMeshes.push(mesh);
+      solarMeshes[p.id] = mesh;
+      if (p.id === 'saturn') {
+        solarSaturnRing = new THREE.Mesh(
+          new THREE.RingGeometry(p.size * 1.35, p.size * 2.25, 64),
+          new THREE.MeshStandardMaterial({ color: 0xd9c7a0, transparent: true, opacity: 0.85, side: THREE.DoubleSide, roughness: 0.85 })
+        );
+        solarSaturnRing.position.set(p.r, 0, 0);
+        solarSaturnRing.rotation.x = Math.PI * 0.43;
+        groups.solar.add(solarSaturnRing);
+      }
     });
 
-    const s11Sun = new THREE.Mesh(new THREE.SphereGeometry(5.5, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
+    function updateSolarTextures(key, tex) {
+      if (key === 'sun_albedo' && solarMeshes.sun) {
+        solarMeshes.sun.material.map = tex;
+        solarMeshes.sun.material.color.setHex(0xffffff);
+        solarMeshes.sun.material.needsUpdate = true;
+      } else if (key === 'saturn_ring' && solarSaturnRing) {
+        solarSaturnRing.material.map = tex;
+        solarSaturnRing.material.color.setHex(0xffffff);
+        solarSaturnRing.material.needsUpdate = true;
+      } else if (key.endsWith('_albedo')) {
+        const id = key.replace('_albedo', '');
+        if (solarMeshes[id]) {
+          solarMeshes[id].material.map = tex;
+          solarMeshes[id].material.needsUpdate = true;
+        }
+      }
+    }
+
+    // 1:1 Réel : sans sphères de diamètre (repères ponctuels purs + axe 1 ua complet)
+    const s11Sun = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
     s11Sun.userData.objId = 'sun'; groups.scale11.add(s11Sun);
-    const s11Earth = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+    const s11Earth = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 16), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
     s11Earth.position.set(62, 0, 0); s11Earth.userData.objId = 'earth'; groups.scale11.add(s11Earth);
     groups.scale11.add(new THREE.Line(
       new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(62, 0, 0)]),
-      new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.35 })
+      new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.6 })
     ));
     markerMeshes.push(s11Sun, s11Earth);
 
@@ -1233,7 +1269,7 @@
       else if (viewId === 'galaxy') camera.position.set(0, 32, 58);
       else if (viewId === 'orion') camera.position.set(0, 7.5, 18);
       else if (viewId === 'solar') camera.position.set(0, 22, 38);
-      else if (viewId === 'scale11') { camera.position.set(18, 6, 42); controls.target.set(16, 0, 0); }
+      else if (viewId === 'scale11') { camera.position.set(31, 14, 78); controls.target.set(31, 0, 0); }
       else if (viewId === 'oort') camera.position.set(0, 14, 54);
       else if (viewId === 'localGroup') camera.position.set(20, 28, 62);
       else if (viewId === 'inspector') {
@@ -1243,14 +1279,14 @@
       renderSubdock();
       if (objId && OBJECTS[objId]) openDossier(objId, false);
       const scaleMap = {
-        sgrA: 'Échelle : ~26 673 al · Rayon S ≈ 12,3M km',
-        galaxy: 'Échelle : ~100 000 al · 1 tour ≈ 230M ans',
-        orion: 'Échelle : Éperon local · Gaia DR3',
-        solar: 'Échelle : Orbites condensées · 8 min 20 s (1 ua)',
-        scale11: 'Échelle : 1:1 relative · Soleil 99,86 % masse',
-        oort: 'Échelle : ~1 al · Frontière glacée',
-        localGroup: 'Échelle : ~3M al · M31 à 2,54M al',
-        inspector: `Inspecteur PBR · ${OBJECTS[currentInspectorId]?.name || ''} (${OBJECTS[currentInspectorId]?.lightTime || ''})`
+        sgrA: 'Échelle : ~26 673 al · Rayon de Schwarzschild ≈ 12,3M km',
+        galaxy: 'Échelle : ~100 000 al de diamètre · 1 tour ≈ 230M ans',
+        orion: 'Échelle : Éperon local (~3 500 × 10 000 al) · Gaia DR3',
+        solar: 'Échelle : Orbites condensées · 1 ua = 149,6M km (8 min 20 s)',
+        scale11: 'Échelle : Distance 1:1 (Soleil–Terre = 1 ua · diamètres masqués)',
+        oort: 'Échelle : ~100 000 ua (~1,5 al) · Frontière glacée',
+        localGroup: 'Échelle : ~3M al · M31 (Andromède) à 2,54M al',
+        inspector: `Échelle : Inspecteur 3D · ${OBJECTS[currentInspectorId]?.name || ''} (${OBJECTS[currentInspectorId]?.lightTime || ''})`
       };
       document.getElementById('scale-chip').textContent = scaleMap[activeView] || '';
     }
@@ -1417,8 +1453,8 @@
         { id: 'neptune', text: 'Neptune', cls: '', pos: () => new THREE.Vector3(34.0, 1.4, 0) }
       ],
       scale11: [
-        { id: 'sun', text: 'Soleil (1:1)', cls: 'sun', pos: () => new THREE.Vector3(0, 6.6, 0) },
-        { id: 'earth', text: 'Terre (1 ua)', cls: '', pos: () => new THREE.Vector3(62, 1.6, 0) }
+        { id: 'sun', text: 'Soleil', cls: 'sun', pos: () => new THREE.Vector3(0, 1.4, 0) },
+        { id: 'earth', text: 'Terre (1 ua · 149,6M km)', cls: '', pos: () => new THREE.Vector3(62, 1.4, 0) }
       ],
       oort: [
         { id: 'sun', text: 'Soleil', cls: 'sun', pos: () => new THREE.Vector3(0, 1.5, 0) },
