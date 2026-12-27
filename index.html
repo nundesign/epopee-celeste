@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Épopée Céleste — Atlas 3D v2</title>
+  <title>Épopée Céleste — Atlas 3D v2.3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -1158,7 +1158,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.0;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
     renderer.domElement.addEventListener('webglcontextlost', (e) => {
@@ -1167,7 +1167,7 @@
     });
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#020409');
+    scene.background = new THREE.Color('#010207');
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = null;
 
@@ -1186,14 +1186,14 @@
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.28, 0.62, 0.78
+      0.36, 0.72, 0.68
     );
     composer.addPass(bloomPass);
 
-    const sunLight = new THREE.DirectionalLight(0xfff1dc, 3.2);
+    const sunLight = new THREE.DirectionalLight(0xfff0d4, 3.6);
     sunLight.position.set(28, 10, 18);
     scene.add(sunLight);
-    scene.add(new THREE.HemisphereLight(0x3a5a8c, 0x05070c, 0.24));
+    scene.add(new THREE.HemisphereLight(0x3b5d99, 0x09060a, 0.28));
 
     function makeProcTexture(type) {
       const c = document.createElement('canvas');
@@ -1339,9 +1339,35 @@
     });
     scene.add(new THREE.Points(bgGeo, starShader));
 
+
+    // Voile de poussière cosmique subtil (profondeur & parallaxe 3D)
+    const dustCount = 900;
+    const dustPos = new Float32Array(dustCount * 3);
+    const dustCol = new Float32Array(dustCount * 3);
+    const dustPal = [new THREE.Color('#e4be7a'), new THREE.Color('#8fc7ff'), new THREE.Color('#cbd5e1')];
+    for (let i = 0; i < dustCount; i++) {
+      const r = 18 + Math.random() * 140;
+      const th = Math.random() * Math.PI * 2;
+      const ph = Math.acos(2 * Math.random() - 1);
+      dustPos[i*3] = r * Math.sin(ph) * Math.cos(th);
+      dustPos[i*3+1] = (Math.random() - 0.5) * 48;
+      dustPos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
+      const dc = dustPal[i % dustPal.length];
+      dustCol[i*3] = dc.r; dustCol[i*3+1] = dc.g; dustCol[i*3+2] = dc.b;
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+    dustGeo.setAttribute('color', new THREE.BufferAttribute(dustCol, 3));
+    const cosmicDust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+      size: 0.38, vertexColors: true, transparent: true, opacity: 0.16,
+      depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    scene.add(cosmicDust);
+
     // 1. Sagittarius A*
     groups.sgrA.add(new THREE.Mesh(new THREE.SphereGeometry(2.05, 64, 64), new THREE.MeshBasicMaterial({ color: 0x000000 })));
-    groups.sgrA.add(new THREE.Mesh(new THREE.TorusGeometry(2.18, 0.055, 20, 140), new THREE.MeshBasicMaterial({ color: 0xffefd2, transparent: true, opacity: 0.95 })));
+    groups.sgrA.add(new THREE.Mesh(new THREE.TorusGeometry(2.18, 0.055, 20, 140), new THREE.MeshBasicMaterial({ color: 0xfff3d8, transparent: true, opacity: 0.96 })));
+    groups.sgrA.add(makeGlowSprite('#ffb454', 0.24, 15.5));
     const diskUniforms = { uTime: { value: 0 } };
     const diskMain = new THREE.Mesh(
       new THREE.PlaneGeometry(17, 17),
@@ -1432,7 +1458,8 @@
     mwGeo.setAttribute('color', new THREE.BufferAttribute(mwCol, 3));
     const mwPoints = new THREE.Points(mwGeo, starShader);
     groups.galaxy.add(mwPoints);
-    groups.galaxy.add(makeGlowSprite('#ffdfb0', 0.55, 34));
+    groups.galaxy.add(makeGlowSprite('#ffe0a8', 0.72, 42));
+    groups.galaxy.add(makeGlowSprite('#5c8fd6', 0.18, 92));
 
     const constGroup = new THREE.Group();
     [['betelgeuse','deneb'],['deneb','muCephei'],['muCephei','stephenson'],['stephenson','etaCarinae'],['etaCarinae','vyCanis'],['vyCanis','betelgeuse']].forEach(([a,b]) => {
@@ -2518,6 +2545,7 @@
       lensArc.rotation.z = Math.sin(t * 0.12) * 0.04;
       s2Star.position.set(Math.cos(t * 0.65) * 6.4 - 2.1, Math.sin(t * 0.65) * 1.5, Math.sin(t * 0.65) * 3.9);
       mwPoints.rotation.y = t * 0.014;
+      if (typeof cosmicDust !== 'undefined') cosmicDust.rotation.y = t * 0.004;
       if (inspectorMesh) inspectorMesh.rotation.y = t * 0.075;
       if (cloudMesh) cloudMesh.rotation.y = t * 0.105;
       if (camLerpActive) {
