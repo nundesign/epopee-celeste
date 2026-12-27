@@ -301,15 +301,7 @@
       <input type="range" id="opt-terminator" min="0" max="6.283" step="0.02" value="1.05" style="width:120px" />
     </div>
 
-    <h3>Textures PBR (./textures/ + IndexedDB)</h3>
-    <p style="font-size:0.74rem;color:var(--muted);margin:0 0 8px;line-height:1.45;">
-      Si une map est absente de <code>./textures/</code>, le moteur génère automatiquement une texture procédurale haute résolution.
-    </p>
-    <div class="tex-grid" id="tex-grid"></div>
-    <input type="file" id="tex-file-input" accept="image/*" style="display:none" />
-    <div style="display:flex;gap:6px;margin-top:10px;">
-      <button class="btn" id="btn-clear-tex">Vider cache IDB</button>
-    </div>
+
 
     <h3>Légende de certitude</h3>
     <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:0.74rem;">
@@ -405,10 +397,12 @@
       { key: 'venus_albedo', label: 'Vénus', file: 'venus_albedo.jpg', color: true },
       { key: 'uranus_albedo', label: 'Uranus', file: 'uranus_albedo.jpg', color: true },
       { key: 'neptune_albedo', label: 'Neptune', file: 'neptune_albedo.jpg', color: true },
-      { key: 'moon_albedo', label: 'Lune', file: 'moon_albedo.jpg', color: true }
+      { key: 'moon_albedo', label: 'Lune', file: 'moon_albedo.jpg', color: true },
+      { key: 'sun_albedo', label: 'Soleil', file: 'sun_albedo.jpg', color: true }
     ];
 
     const INSPECTOR_BODIES = [
+      { id: 'sun', label: 'Soleil' },
       { id: 'mercury', label: 'Mercure' },
       { id: 'venus', label: 'Vénus' },
       { id: 'earth', label: 'Terre' },
@@ -766,13 +760,10 @@
       if (loadedTextures[key]?.dispose) loadedTextures[key].dispose();
       loadedTextures[key] = tex;
       rebuildInspectorPlanet();
-      renderTexGrid();
     }
 
     async function preloadTextures() {
       for (const s of TEXTURE_SLOTS) {
-        const cached = await idbGet(s.key);
-        if (cached) { texLoader.load(cached, (t) => applyTex(s.key, t, s.color)); continue; }
         texLoader.load(`./textures/${s.file}`, (t) => applyTex(s.key, t, s.color), undefined, () => {});
       }
     }
@@ -929,11 +920,50 @@
       groups.galaxy.add(m); markerMeshes.push(m);
     });
 
-    // 3. Orion spur
-    const orionSun = new THREE.Mesh(new THREE.SphereGeometry(1.1, 24, 24), new THREE.MeshBasicMaterial({ color: 0xe7c27d }));
+    // 3. Orion spur (Éperon d'Orion-Cygne enrichi : nuage d'étoiles, nébuleuses, étoiles repères)
+    const orionSun = new THREE.Mesh(new THREE.SphereGeometry(0.95, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffdf9e }));
     orionSun.userData.objId = 'sun'; groups.orion.add(orionSun); markerMeshes.push(orionSun);
-    const spurRing = new THREE.Mesh(new THREE.RingGeometry(6, 6.18, 80), new THREE.MeshBasicMaterial({ color: 0x7cc4ff, side: THREE.DoubleSide, transparent: true, opacity: 0.35 }));
-    spurRing.rotation.x = -Math.PI / 2; groups.orion.add(spurRing);
+    const orionSunGlow = new THREE.Mesh(new THREE.SphereGeometry(1.6, 20, 20), new THREE.MeshBasicMaterial({ color: 0xe7c27d, transparent: true, opacity: 0.22 }));
+    groups.orion.add(orionSunGlow);
+    // Anneaux de distance locale (1000 al, 3000 al, 6000 al)
+    [6, 12, 18].forEach((rad, i) => {
+      const rMesh = new THREE.Mesh(new THREE.RingGeometry(rad, rad + 0.14, 96), new THREE.MeshBasicMaterial({ color: 0x7cc4ff, side: THREE.DoubleSide, transparent: true, opacity: 0.34 - i * 0.08 }));
+      rMesh.rotation.x = -Math.PI / 2; groups.orion.add(rMesh);
+    });
+    // Nuage de l'éperon d'Orion
+    const orCount = 2600, orPos = new Float32Array(orCount * 3), orCol = new Float32Array(orCount * 3);
+    for (let i = 0; i < orCount; i++) {
+      const t = (Math.random() - 0.5) * 44;
+      const spread = (Math.random() - 0.5) * 11;
+      const y = (Math.random() - 0.5) * 3.8;
+      orPos[i*3] = t * 0.85 + spread * 0.45;
+      orPos[i*3+1] = y;
+      orPos[i*3+2] = t * 0.45 - spread * 0.85;
+      const isNeb = Math.random() < 0.18;
+      orCol[i*3] = isNeb ? 0.95 : 0.72 + Math.random() * 0.25;
+      orCol[i*3+1] = isNeb ? 0.55 : 0.82 + Math.random() * 0.18;
+      orCol[i*3+2] = isNeb ? 0.88 : 1.0;
+    }
+    const orGeo = new THREE.BufferGeometry();
+    orGeo.setAttribute('position', new THREE.BufferAttribute(orPos, 3));
+    orGeo.setAttribute('color', new THREE.BufferAttribute(orCol, 3));
+    groups.orion.add(new THREE.Points(orGeo, starShader));
+    // Étoiles repères dans l'éperon
+    const orionMarkers = [
+      { id: 'betelgeuse', p: [8.5, 1.1, 4.2], s: 0.72 },
+      { id: 'deneb', p: [-9.2, 1.6, 5.4], s: 0.65 },
+      { id: 'etaCarinae', p: [4.8, -0.9, -7.8], s: 0.62 },
+      { id: 'muCephei', p: [-11.5, 0.9, -4.5], s: 0.68 }
+    ];
+    orionMarkers.forEach((om) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(om.s, 20, 20), new THREE.MeshBasicMaterial({ color: OBJECTS[om.id].color }));
+      m.position.set(...om.p); m.userData.objId = om.id;
+      groups.orion.add(m); markerMeshes.push(m);
+      groups.orion.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(...om.p)]),
+        new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.22 })
+      ));
+    });
 
     // 4. Solar & 1:1
     const solarSun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
@@ -953,14 +983,40 @@
 
     const s11Sun = new THREE.Mesh(new THREE.SphereGeometry(5.5, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
     s11Sun.userData.objId = 'sun'; groups.scale11.add(s11Sun);
-    const s11Earth = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+    const s11Earth = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
     s11Earth.position.set(62, 0, 0); s11Earth.userData.objId = 'earth'; groups.scale11.add(s11Earth);
+    groups.scale11.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(62, 0, 0)]),
+      new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.35 })
+    ));
     markerMeshes.push(s11Sun, s11Earth);
 
-    // 5. Oort
-    const oortPos = new Float32Array(2800 * 3), oortCol = new Float32Array(2800 * 3);
-    for (let i = 0; i < 2800; i++) {
-      const r = 18 + Math.random() * 44, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    // 5. Oort & Kuiper (Confins enrichis : Soleil central, orbite de Neptune, ceinture de Kuiper, héliopause, nuage d'Oort)
+    const oortSun = new THREE.Mesh(new THREE.SphereGeometry(0.9, 20, 20), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
+    oortSun.userData.objId = 'sun'; groups.oort.add(oortSun); markerMeshes.push(oortSun);
+    // Orbite de Neptune (repère 30 ua)
+    const nepRing = new THREE.Mesh(new THREE.RingGeometry(7.2, 7.36, 96), new THREE.MeshBasicMaterial({ color: 0x3b82f6, side: THREE.DoubleSide, transparent: true, opacity: 0.55 }));
+    nepRing.rotation.x = -Math.PI / 2; groups.oort.add(nepRing);
+    const oortNep = new THREE.Mesh(new THREE.SphereGeometry(0.52, 20, 20), new THREE.MeshBasicMaterial({ color: 0x3b82f6 }));
+    oortNep.position.set(7.28, 0, 0); oortNep.userData.objId = 'neptune';
+    groups.oort.add(oortNep); markerMeshes.push(oortNep);
+    // Ceinture de Kuiper (disque glacé 9–14)
+    const kpCount = 1400, kpPos = new Float32Array(kpCount * 3), kpCol = new Float32Array(kpCount * 3);
+    for (let i = 0; i < kpCount; i++) {
+      const r = 8.5 + Math.random() * 5.8, a = Math.random() * Math.PI * 2;
+      kpPos[i*3] = Math.cos(a) * r;
+      kpPos[i*3+1] = (Math.random() - 0.5) * 1.1;
+      kpPos[i*3+2] = Math.sin(a) * r;
+      kpCol[i*3] = 0.62; kpCol[i*3+1] = 0.85; kpCol[i*3+2] = 1.0;
+    }
+    const kpGeo = new THREE.BufferGeometry();
+    kpGeo.setAttribute('position', new THREE.BufferAttribute(kpPos, 3));
+    kpGeo.setAttribute('color', new THREE.BufferAttribute(kpCol, 3));
+    groups.oort.add(new THREE.Points(kpGeo, starShader));
+    // Sphère d'Oort (22–56)
+    const oortPos = new Float32Array(3200 * 3), oortCol = new Float32Array(3200 * 3);
+    for (let i = 0; i < 3200; i++) {
+      const r = 20 + Math.random() * 38, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
       oortPos[i*3] = r * Math.sin(ph) * Math.cos(th); oortPos[i*3+1] = r * Math.cos(ph); oortPos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
       oortCol[i*3] = 0.78; oortCol[i*3+1] = 0.88; oortCol[i*3+2] = 1.0;
     }
@@ -968,12 +1024,21 @@
     oortGeo.setAttribute('position', new THREE.BufferAttribute(oortPos, 3));
     oortGeo.setAttribute('color', new THREE.BufferAttribute(oortCol, 3));
     groups.oort.add(new THREE.Points(oortGeo, starShader));
+    // Coquille héliopause translucide
+    groups.oort.add(new THREE.Mesh(
+      new THREE.SphereGeometry(16, 32, 24),
+      new THREE.MeshBasicMaterial({ color: 0x7cc4ff, wireframe: true, transparent: true, opacity: 0.08 })
+    ));
 
-    // 6. Local Group
+    // 6. Local Group (Groupe local enrichi : Voie lactée + Andromède + axe de rapprochement)
     const mwMini = new THREE.Mesh(new THREE.TorusGeometry(6, 1.35, 16, 64), new THREE.MeshBasicMaterial({ color: 0xe7c27d, wireframe: true }));
     mwMini.rotation.x = Math.PI / 2; mwMini.userData.objId = 'sgrA'; groups.localGroup.add(mwMini);
     const m31Mini = new THREE.Mesh(new THREE.TorusGeometry(9, 1.85, 16, 64), new THREE.MeshBasicMaterial({ color: 0x93c5fd, wireframe: true }));
     m31Mini.position.set(-38, 9, -46); m31Mini.rotation.set(1.1, 0.4, 0.2); m31Mini.userData.objId = 'andromeda'; groups.localGroup.add(m31Mini);
+    groups.localGroup.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(-38, 9, -46)]),
+      new THREE.LineBasicMaterial({ color: 0xe7c27d, transparent: true, opacity: 0.35 })
+    ));
     markerMeshes.push(mwMini, m31Mini);
 
     // Docks & Subdock (declared before Inspector PBR to avoid TDZ)
@@ -984,10 +1049,68 @@
     // 7. Inspector PBR
     let currentInspectorId = 'earth';
     let inspectorMesh = null, cloudMesh = null;
+    const sunUniforms = { uTime: { value: 0 } };
 
     function rebuildInspectorPlanet() {
       groups.inspector.clear();
       const id = currentInspectorId;
+
+      if (id === 'sun') {
+        if (loadedTextures.sun_albedo) {
+          inspectorMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(3.2, 64, 64),
+            new THREE.MeshBasicMaterial({ map: loadedTextures.sun_albedo })
+          );
+        } else {
+          inspectorMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(3.2, 64, 64),
+            new THREE.ShaderMaterial({
+              uniforms: sunUniforms,
+              vertexShader: `
+                varying vec3 vNormal; varying vec3 vView; varying vec3 vPos;
+                void main() {
+                  vPos = position;
+                  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+                  vNormal = normalize(normalMatrix * normal);
+                  vView = normalize(-mv.xyz);
+                  gl_Position = projectionMatrix * mv;
+                }
+              `,
+              fragmentShader: `
+                uniform float uTime; varying vec3 vNormal; varying vec3 vView; varying vec3 vPos;
+                float hash(vec3 p) { p = fract(p * 0.3183099 + vec3(0.1,0.2,0.3)); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+                float noise(vec3 x) {
+                  vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
+                  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+                             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);
+                }
+                void main() {
+                  vec3 p = normalize(vPos) * 4.8;
+                  float n = noise(p + uTime * 0.14) * 0.55 + noise(p * 2.4 - uTime * 0.22) * 0.3 + noise(p * 5.2 + uTime * 0.35) * 0.15;
+                  float limb = pow(max(dot(vNormal, vView), 0.0), 0.55);
+                  vec3 col = mix(vec3(0.95, 0.28, 0.03), vec3(1.0, 0.78, 0.22), n);
+                  col = mix(col, vec3(1.0, 0.96, 0.78), pow(n, 2.2) * 0.8);
+                  gl_FragColor = vec4(col * (0.65 + 0.75 * limb) * 1.25, 1.0);
+                }
+              `
+            })
+          );
+        }
+        inspectorMesh.userData.objId = 'sun';
+        groups.inspector.add(inspectorMesh);
+        groups.inspector.add(new THREE.Mesh(
+          new THREE.SphereGeometry(3.85, 48, 48),
+          new THREE.ShaderMaterial({
+            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+            vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
+            fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float rim=pow(1.0-max(dot(vN,vV),0.0),2.6); gl_FragColor=vec4(vec3(1.0,0.58,0.16)*1.3, rim*0.85); }`
+          })
+        ));
+        cloudMesh = null;
+        renderSubdock();
+        return;
+      }
+
       const albedo = loadedTextures[`${id}_albedo`] || makeProcTexture(id);
       const normalMap = loadedTextures[`${id}_normal`] || null;
       const roughMap = loadedTextures[`${id}_specular`] || null;
@@ -1076,7 +1199,7 @@
       else if (viewId === 'oort') camera.position.set(0, 14, 54);
       else if (viewId === 'localGroup') camera.position.set(20, 28, 62);
       else if (viewId === 'inspector') {
-        if (objId && OBJECTS[objId]?.view === 'inspector') { currentInspectorId = objId; rebuildInspectorPlanet(); }
+        if (objId && (OBJECTS[objId]?.view === 'inspector' || objId === 'sun')) { currentInspectorId = objId; rebuildInspectorPlanet(); }
         camera.position.set(0, 1.3, 9.6);
       }
       renderSubdock();
@@ -1163,26 +1286,7 @@
       });
     }
 
-    let pendingSlot = null;
-    const fileInput = document.getElementById('tex-file-input');
-    function renderTexGrid() {
-      const wrap = document.getElementById('tex-grid'); wrap.innerHTML = '';
-      TEXTURE_SLOTS.forEach((s) => {
-        const div = document.createElement('div');
-        div.className = 'tex-slot' + (loadedTextures[s.key] ? ' loaded' : '');
-        div.textContent = (loadedTextures[s.key] ? '✓ ' : '+ ') + s.label;
-        div.onclick = () => { pendingSlot = s; fileInput.click(); };
-        wrap.appendChild(div);
-      });
-    }
-    fileInput.onchange = (e) => {
-      const f = e.target.files?.[0]; if (!f || !pendingSlot) return;
-      const slot = pendingSlot;
-      const r = new FileReader();
-      r.onload = () => { idbSet(slot.key, r.result); texLoader.load(r.result, (t) => applyTex(slot.key, t, slot.color)); };
-      r.readAsDataURL(f); fileInput.value = '';
-    };
-    document.getElementById('btn-clear-tex').onclick = async () => { await idbClear(); renderTexGrid(); };
+
 
     function applyChapter(idx, showTrailer = true) {
       chapIndex = (idx + CHAPTERS_20.length) % CHAPTERS_20.length;
@@ -1258,7 +1362,7 @@
       labelLayer.appendChild(el); labelEls[k] = el;
     });
     function updateLabels() {
-      const show = document.getElementById('opt-labels').checked && activeView === 'galaxy';
+      const show = document.getElementById('opt-labels').checked && (activeView === 'galaxy' || activeView === 'localGroup');
       labelKeys.forEach((k) => {
         const el = labelEls[k];
         if (!show) { el.style.display = 'none'; return; }
@@ -1278,7 +1382,6 @@
       bloomPass.resolution.set(window.innerWidth, window.innerHeight);
     });
 
-    renderTexGrid();
     preloadTextures();
     setView('sgrA');
 
@@ -1287,6 +1390,7 @@
       requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
       diskUniforms.uTime.value = t;
+      sunUniforms.uTime.value = t;
       lensArc.rotation.z = Math.sin(t * 0.12) * 0.04;
       s2Star.position.set(Math.cos(t * 0.65) * 6.4 - 2.1, Math.sin(t * 0.65) * 1.5, Math.sin(t * 0.65) * 3.9);
       mwPoints.rotation.y = t * 0.014;
