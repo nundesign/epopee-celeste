@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Épopée Céleste — Atlas 3D v2.3</title>
+  <title>Épopée Céleste — Atlas 3D v2.6</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -213,7 +213,7 @@
     }
     .catalogue.open { display: flex; }
     .cat-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
     .cat-card {
       border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
       background: rgba(255,255,255,0.025); display: flex; flex-direction: column;
@@ -221,7 +221,7 @@
     }
     .cat-card:hover { border-color: rgba(231, 194, 125, 0.45); transform: translateY(-2px); }
     .cat-card canvas { width: 100%; height: 120px; }
-    .cat-card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cat-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .cat-card-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
 
     /* Mode transition veil */
@@ -251,12 +251,15 @@
     }
     .trailer-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.8rem, 8.6vw, 5.8rem); font-weight: 600;
-      line-height: 1.02; max-width: 15ch; margin: 0 0 20px; color: #fffaf0;
+      font-size: clamp(3.36rem, 10.3vw, 7.0rem); font-weight: 600;
+      line-height: 1.0; max-width: 75vw; margin: 0 0 22px; color: #fffaf0;
       letter-spacing: -0.01em;
       text-shadow: 0 12px 48px rgba(0, 0, 0, 0.65);
       opacity: 0; transform: translateY(16px);
       transition: opacity 0.7s ease 0.2s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+    .trailer-quote {
+      max-width: min(75vw, 960px);
     }
     .trailer-quote {
       max-width: 50ch; color: #d6dfec; font-size: clamp(0.95rem, 1.5vw, 1.08rem); line-height: 1.7;
@@ -545,6 +548,11 @@
       background: linear-gradient(180deg, #fffdf8 0%, #e7cfa0 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
       text-shadow: none;
+      max-width: 75vw;
+    }
+    @media (min-width: 900px) {
+      .trailer-card { padding: 36px 12.5vw; }
+      .trailer-quote { max-width: 75vw; }
     }
 
     /* Subtle custom scrollbars */
@@ -588,6 +596,7 @@
     <div class="toggle-row"><span>Bras & poussière galactique</span><input type="checkbox" id="opt-arms" checked /></div>
     <div class="toggle-row"><span>Bloom cinématographique</span><input type="checkbox" id="opt-bloom" checked /></div>
     <div class="toggle-row"><span>Lumières urbaines Terre</span><input type="checkbox" id="opt-night" checked /></div>
+    <div class="toggle-row"><span>Couche nuageuse Terre</span><input type="checkbox" id="opt-clouds" checked /></div>
     <div class="toggle-row">
       <span>Terminateur solaire</span>
       <input type="range" id="opt-terminator" min="0" max="6.283" step="0.02" value="1.05" style="width:120px" />
@@ -999,7 +1008,7 @@
         symbol: 'Poséidon — l’abîme bleu.'
       },
       kuiper: {
-        id: 'kuiper', name: 'Ceinture de Kuiper', category: 'Confins & Nuages', view: 'oort',
+        id: 'kuiper', name: 'Ceinture de Kuiper', category: 'Confins', view: 'oort',
         certainty: 'Mesuré', lightTime: '4 h → 7 h', pos: [0, 0, 12.2], color: '#7dd3fc',
         summary: 'Disque circumsolaire de corps glacés au-delà de Neptune (30 à 50 ua), vestige de la formation du Système solaire.',
         stats: { Distance: '30–50 ua', Inclinaison: 'Faible', Objets: '100 000+ >100 km', Corps_roi: 'Pluton / Éris' },
@@ -1008,7 +1017,7 @@
         symbol: 'L’anneau de mémoire — les archives intactes d’avant la Terre.'
       },
       heliopause: {
-        id: 'heliopause', name: 'Héliopause', category: 'Confins & Nuages', view: 'oort',
+        id: 'heliopause', name: 'Héliopause', category: 'Confins', view: 'oort',
         certainty: 'Mesuré', lightTime: '~16 h 30 min', pos: [-16, 0, 0], color: '#93c5fd',
         summary: 'Frontière magnétique où le vent solaire cède le pas au milieu interstellaire, franchie par Voyager 1 et 2.',
         stats: { Distance: '~120 ua', Vitesse_vent: 'Chute brutale', Sondes: 'Voyager 1 & 2', Épaisseur: 'Variable' },
@@ -1017,7 +1026,7 @@
         symbol: 'La membrane — le dernier souffle de notre étoile.'
       },
       oortCloud: {
-        id: 'oortCloud', name: 'Nuage d’Oort', category: 'Confins & Nuages', view: 'oort',
+        id: 'oortCloud', name: 'Nuage d’Oort', category: 'Confins', view: 'oort',
         certainty: 'Déduit', lightTime: '1 mois → 1,5 an', pos: [0, 26, 0], color: '#bae6fd',
         summary: 'Immense réservoir sphérique de comètes à longue période enveloppant le Système solaire jusqu’à ~100 000 ua.',
         stats: { Rayon_int: '~2 000 ua', Rayon_ext: '~100 000 ua', Forme: 'Sphérique', Comètes: '~10¹²' },
@@ -1122,7 +1131,7 @@
       { id: 'galaxy', label: 'Voie lactée' },
       { id: 'orion', label: "Bras d'Orion" },
       { id: 'localGroup', label: 'Groupe local' },
-      { id: 'oort', label: 'Confins & Oort' },
+      { id: 'oort', label: 'Confins' },
       { id: 'scale11', label: '1:1 Réel' },
       { id: 'solar', label: 'Syst. solaire' },
       { id: 'inspector', label: 'Planètes' }
@@ -1249,6 +1258,35 @@
     }
 
 
+
+    function makeProcNightTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, 512, 256);
+      // Warm city-light clusters loosely matching populated latitudes
+      const clusters = [
+        [262, 74, 18], [282, 82, 16], [116, 78, 22], [148, 84, 14],
+        [365, 92, 22], [398, 90, 18], [418, 94, 12], [295, 118, 12],
+        [152, 152, 12], [272, 168, 10], [428, 178, 10]
+      ];
+      clusters.forEach(([cx, cy, rad]) => {
+        for (let i = 0; i < 42; i++) {
+          const a = Math.sin(i * 19.3 + cx) * 6.283;
+          const r = Math.abs(Math.cos(i * 7.7 + cy)) * rad;
+          const x = cx + Math.cos(a) * r * 1.4;
+          const y = cy + Math.sin(a) * r * 0.7;
+          const sz = 0.8 + (i % 3) * 0.7;
+          ctx.fillStyle = i % 4 === 0 ? '#ffe7a8' : '#ffb85c';
+          ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
     function makeGlowSprite(hexColor, opacity = 0.85, scale = 1.0) {
       const c = document.createElement('canvas');
       c.width = 128; c.height = 128;
@@ -1287,6 +1325,17 @@
       for (const s of TEXTURE_SLOTS) {
         texLoader.load(`./textures/${s.file}`, (t) => applyTex(s.key, t, s.color), undefined, () => {});
       }
+      texLoader.load('./textures/earth_clouds.png', (t) => {
+        t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
+        t.anisotropy = 4; t.colorSpace = THREE.SRGBColorSpace;
+        loadedTextures.earth_clouds = t;
+        if (solarMeshes.earth_clouds) {
+          solarMeshes.earth_clouds.material.map = t;
+          solarMeshes.earth_clouds.material.opacity = 0.82;
+          solarMeshes.earth_clouds.material.needsUpdate = true;
+        }
+        rebuildInspectorPlanet();
+      }, undefined, () => {});
     }
 
     const groups = {
@@ -1929,34 +1978,13 @@
       const albedo = loadedTextures[`${id}_albedo`] || makeProcTexture(id);
       const normalMap = loadedTextures[`${id}_normal`] || null;
       const roughMap = loadedTextures[`${id}_specular`] || null;
-      const nightMap = id === 'earth' ? (loadedTextures.earth_night || null) : null;
-
       const nightEnabled = document.getElementById('opt-night').checked;
       const planetMat = new THREE.MeshStandardMaterial({
         map: albedo, normalMap, roughnessMap: roughMap,
         roughness: id === 'earth' ? 0.64 : (id === 'mercury' || id === 'moon' ? 0.92 : 0.76),
         metalness: id === 'earth' ? 0.12 : (id === 'mercury' ? 0.12 : 0.04),
-        envMapIntensity: id === 'earth' ? 0.42 : 0.25,
-        emissive: nightMap ? new THREE.Color(0xffcf86) : new THREE.Color(0x000000),
-        emissiveMap: nightMap,
-        emissiveIntensity: nightMap && nightEnabled ? 2.1 : 0.0
+        envMapIntensity: id === 'earth' ? 0.42 : 0.25
       });
-      if (id === 'earth' && nightMap) {
-        const sunDirUniform = { value: sunLight.position.clone().normalize() };
-        planetMat.userData.sunDirUniform = sunDirUniform;
-        planetMat.onBeforeCompile = (shader) => {
-          shader.uniforms.uSunDir = sunDirUniform;
-          shader.vertexShader = shader.vertexShader
-            .replace('#include <common>', '#include <common>\nvarying vec3 vEarthWorldN;')
-            .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvEarthWorldN = normalize(mat3(modelMatrix) * objectNormal);');
-          shader.fragmentShader = shader.fragmentShader
-            .replace('#include <common>', '#include <common>\nuniform vec3 uSunDir;\nvarying vec3 vEarthWorldN;')
-            .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-              float ndlEarth = dot(normalize(vEarthWorldN), normalize(uSunDir));
-              float nightMask = 1.0 - smoothstep(-0.18, 0.20, ndlEarth);
-              totalEmissiveRadiance *= nightMask;`);
-        };
-      }
       inspectorMesh = new THREE.Mesh(
         new THREE.SphereGeometry(3.2, 64, 64),
         planetMat
@@ -1964,8 +1992,59 @@
       inspectorMesh.userData.objId = id;
       groups.inspector.add(inspectorMesh);
 
+      if (id === 'earth' && nightEnabled) {
+        const nightTex = loadedTextures.earth_night || makeProcNightTexture();
+        const nightShell = new THREE.Mesh(
+          new THREE.SphereGeometry(3.208, 64, 64),
+          new THREE.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            uniforms: {
+              uMap: { value: nightTex },
+              uSunDir: { value: sunLight.position.clone().normalize() }
+            },
+            vertexShader: `
+              varying vec2 vUv;
+              varying vec3 vWorldN;
+              void main() {
+                vUv = uv;
+                vWorldN = normalize(mat3(modelMatrix) * normal);
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              }
+            `,
+            fragmentShader: `
+              uniform sampler2D uMap;
+              uniform vec3 uSunDir;
+              varying vec2 vUv;
+              varying vec3 vWorldN;
+              void main() {
+                float ndl = dot(normalize(vWorldN), normalize(uSunDir));
+                float nightMask = 1.0 - smoothstep(-0.22, 0.14, ndl);
+                vec3 lights = texture2D(uMap, vUv).rgb;
+                float lum = dot(lights, vec3(0.299, 0.587, 0.114));
+                vec3 warm = mix(vec3(1.0, 0.62, 0.22), vec3(1.0, 0.90, 0.65), smoothstep(0.2, 0.85, lum));
+                vec3 col = max(lights, warm * lum) * nightMask * 2.2;
+                gl_FragColor = vec4(col, nightMask * clamp(lum * 2.5, 0.0, 1.0));
+              }
+            `
+          })
+        );
+        inspectorMesh.add(nightShell);
+      }
+
       if (id === 'earth' && loadedTextures.earth_clouds) {
-        cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(3.26, 48, 48), new THREE.MeshStandardMaterial({ map: loadedTextures.earth_clouds, transparent: true, opacity: 0.88, depthWrite: false }));
+        cloudMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(3.265, 64, 64),
+          new THREE.MeshStandardMaterial({
+            map: loadedTextures.earth_clouds,
+            transparent: true,
+            opacity: 0.92,
+            roughness: 0.95,
+            metalness: 0.0,
+            depthWrite: false
+          })
+        );
         groups.inspector.add(cloudMesh);
       } else { cloudMesh = null; }
 
@@ -2180,7 +2259,7 @@
     const catEl = document.getElementById('catalogue');
     let catFilter = 'Tous';
     function renderCatalogue() {
-      const cats = ['Tous','Galaxies & Trou noir','Bras & Étoiles','Confins & Nuages','Planètes & Lunes'];
+      const cats = ['Tous','Galaxies & Trou noir','Bras & Étoiles','Confins','Planètes & Lunes'];
       const fWrap = document.getElementById('cat-filters'); fWrap.innerHTML = '';
       cats.forEach((c) => {
         const b = document.createElement('button'); b.className = 'btn' + (c === catFilter ? ' active' : '');
@@ -2194,50 +2273,40 @@
         card.onclick = () => { catEl.classList.remove('open'); openDossier(o.id, true); };
 
         const thumb = document.createElement('div');
-        thumb.style.cssText = 'position:relative;width:100%;height:142px;overflow:hidden;background:#040711;';
-        const imgUrl = ['sun','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune'].includes(o.id)
-          ? `./textures/${o.id}_albedo.jpg` : null;
+        thumb.style.cssText = `position:relative;width:100%;height:156px;overflow:hidden;background:radial-gradient(ellipse at 50% 58%, ${o.color}26 0%, #060b16 58%, #020409 100%);border-bottom:1px solid rgba(255,255,255,0.06);`;
+        const hasPlanetaryTex = ['sun','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune'].includes(o.id);
 
-        const cvs = document.createElement('canvas'); cvs.width = 400; cvs.height = 178;
-        cvs.style.cssText = 'width:100%;height:100%;display:block;';
-        const ctx = cvs.getContext('2d');
-        const drawFallback = () => {
-          const bg = ctx.createRadialGradient(200, 89, 10, 200, 89, 190);
-          bg.addColorStop(0, o.color + '44'); bg.addColorStop(0.5, '#070c18'); bg.addColorStop(1, '#02040a');
-          ctx.fillStyle = bg; ctx.fillRect(0, 0, 400, 178);
-          for (let i = 0; i < 40; i++) {
-            const sx = (Math.sin(i * 19.3 + o.name.length) * 0.5 + 0.5) * 400;
-            const sy = (Math.cos(i * 31.7 + o.name.length) * 0.5 + 0.5) * 178;
-            ctx.fillStyle = 'rgba(255,255,255,' + (0.15 + (i % 5) * 0.14) + ')';
-            ctx.fillRect(sx, sy, 1.5, 1.5);
+        // Subtle cartographic reticle
+        const reticle = document.createElement('div');
+        reticle.style.cssText = `position:absolute;inset:10px;border:1px solid rgba(228,190,122,0.11);border-radius:8px;pointer-events:none;background:radial-gradient(circle at 50% 55%, transparent 32%, rgba(2,4,9,0.55) 100%);`;
+        thumb.appendChild(reticle);
+
+        if (hasPlanetaryTex) {
+          // Real circular planetary specimen with rim shadow (no stretched equirectangular rectangle)
+          const discWrap = document.createElement('div');
+          discWrap.style.cssText = `position:relative;width:96px;height:96px;margin:30px auto 0;border-radius:50%;overflow:hidden;box-shadow:0 0 34px ${o.color}44, inset -16px -12px 24px rgba(0,0,0,0.78), inset 6px 6px 14px rgba(255,255,255,0.16);`;
+          const im = document.createElement('img');
+          im.src = `./textures/${o.id}_albedo.jpg`;
+          im.alt = o.name;
+          im.style.cssText = 'width:188%;height:100%;object-fit:cover;margin-left:-44%;display:block;filter:contrast(1.06) saturate(1.08);';
+          im.onerror = () => { discWrap.style.background = `radial-gradient(circle at 35% 32%, #fff8e7, ${o.color} 55%, #070c18)`; im.remove(); };
+          discWrap.appendChild(im);
+          thumb.appendChild(discWrap);
+        } else {
+          // Deep-sky / black-hole / structure vector-like specimen
+          const spec = document.createElement('div');
+          if (o.id === 'sgrA' || o.id === 'photonRing' || o.id === 'accretionDisk') {
+            spec.style.cssText = `position:relative;width:104px;height:104px;margin:26px auto 0;border-radius:50%;background:radial-gradient(circle, #000 0 34%, rgba(255,224,168,0.95) 37%, rgba(251,146,60,0.55) 54%, transparent 72%);box-shadow:0 0 28px rgba(251,146,60,0.28);`;
+          } else {
+            spec.style.cssText = `position:relative;width:112px;height:112px;margin:22px auto 0;border-radius:50%;background:radial-gradient(circle at 46% 46%, ${o.color}88 0%, ${o.color}24 38%, transparent 72%);border:1px dashed rgba(228,190,122,0.25);`;
           }
-          const sph = ctx.createRadialGradient(184, 72, 6, 200, 89, 44);
-          sph.addColorStop(0, '#fffaf0'); sph.addColorStop(0.28, o.color); sph.addColorStop(1, '#060a14');
-          ctx.fillStyle = sph; ctx.beginPath(); ctx.arc(200, 89, 42, 0, Math.PI * 2); ctx.fill();
-        };
-        drawFallback();
-        if (imgUrl) {
-          const im = new Image();
-          im.crossOrigin = 'anonymous';
-          im.onload = () => {
-            ctx.clearRect(0, 0, 400, 178);
-            ctx.fillStyle = '#03060f'; ctx.fillRect(0, 0, 400, 178);
-            const g = ctx.createRadialGradient(200, 89, 28, 200, 89, 110);
-            g.addColorStop(0, o.color + '55'); g.addColorStop(1, 'rgba(3,6,15,0)');
-            ctx.fillStyle = g; ctx.fillRect(0, 0, 400, 178);
-            ctx.save();
-            ctx.beginPath(); ctx.arc(200, 89, 52, 0, Math.PI * 2); ctx.clip();
-            const sx = (im.naturalWidth - im.naturalHeight) * 0.5;
-            const sw = im.naturalHeight;
-            ctx.drawImage(im, Math.max(0, sx), 0, Math.min(im.naturalWidth, sw), im.naturalHeight, 148, 37, 104, 104);
-            const sh = ctx.createRadialGradient(180, 68, 12, 200, 89, 56);
-            sh.addColorStop(0, 'rgba(255,255,255,0.18)'); sh.addColorStop(0.65, 'rgba(0,0,0,0.0)'); sh.addColorStop(1, 'rgba(0,0,0,0.68)');
-            ctx.fillStyle = sh; ctx.fillRect(140, 30, 120, 120);
-            ctx.restore();
-          };
-          im.src = imgUrl;
+          thumb.appendChild(spec);
         }
-        thumb.appendChild(cvs);
+
+        const tag = document.createElement('div');
+        tag.style.cssText = 'position:absolute;left:12px;bottom:10px;font-family:"JetBrains Mono",monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(241,237,228,0.68);';
+        tag.textContent = o.id === 'sgrA' ? 'VLBI · EHT' : hasPlanetaryTex ? 'SPÉCIMEN 3D' : 'REPÈRE';
+        thumb.appendChild(tag);
         card.appendChild(thumb);
 
         const body = document.createElement('div'); body.className = 'cat-card-body';
@@ -2402,6 +2471,11 @@
       if (solarMeshes.earth) solarMeshes.earth.material.emissiveIntensity = e.target.checked ? 1.15 : 0.0;
       rebuildInspectorPlanet();
     };
+    document.getElementById('opt-clouds').onchange = (e) => {
+      const on = e.target.checked;
+      if (cloudMesh) cloudMesh.visible = on;
+      if (solarMeshes.earth_clouds) solarMeshes.earth_clouds.visible = on;
+    };
     document.getElementById('opt-terminator').oninput = (e) => {
       const a = parseFloat(e.target.value);
       sunLight.position.set(Math.cos(a) * 28, 10, Math.sin(a) * 28);
@@ -2472,7 +2546,7 @@
         { id: 'neptune', text: 'Neptune (30 ua)', cls: '', pos: () => new THREE.Vector3(7.28, 1.2, 0) },
         { id: 'kuiper', text: 'Ceinture de Kuiper', cls: '', pos: () => new THREE.Vector3(0, 1.2, 12.2) },
         { id: 'heliopause', text: 'Héliopause (~120 ua)', cls: '', pos: () => new THREE.Vector3(-16.2, 1.5, 0) },
-        { id: 'oortCloud', text: 'Nuage d’Oort', cls: '', pos: () => new THREE.Vector3(0, 26, 0) }
+        { id: 'oortCloud', text: 'Oort', cls: '', pos: () => new THREE.Vector3(0, 26, 0) }
       ],
       localGroup: [
         { id: 'sgrA', text: 'Voie lactée', cls: 'sun', pos: () => new THREE.Vector3(0, 4.2, 0) },
