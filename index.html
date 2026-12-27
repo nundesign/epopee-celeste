@@ -223,34 +223,75 @@
     .cat-card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .cat-card-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
 
-    /* Trailer / Épopée */
-    .trailer-card {
-      position: fixed; inset: 54px 0 0 0; z-index: 34;
-      background: radial-gradient(circle at center, rgba(14, 20, 34, 0.78), rgba(2, 4, 9, 0.95));
-      backdrop-filter: blur(8px);
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 28px; cursor: pointer;
+    /* Mode transition veil */
+    .scene-veil {
+      position: fixed; inset: 0; z-index: 29; pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(4, 7, 14, 0.15), rgba(2, 4, 9, 0.88));
+      opacity: 0; transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .trailer-card.open { display: flex; }
+    .scene-veil.active { opacity: 1; }
+
+    /* Trailer / Épopée — plein écran cinéma, sans rien derrière */
+    .trailer-card {
+      position: fixed; inset: 0; z-index: 45;
+      background: radial-gradient(circle at 50% 44%, rgba(10, 16, 28, 0.42), rgba(2, 4, 9, 0.90) 82%);
+      backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 36px 24px; cursor: pointer;
+      opacity: 0; pointer-events: none; transform: scale(1.03);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .trailer-card.open { opacity: 1; pointer-events: auto; transform: scale(1); }
     .trailer-kicker {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
-      letter-spacing: 0.26em; color: var(--gold); margin-bottom: 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      letter-spacing: 0.34em; color: var(--gold); margin-bottom: 16px;
+      text-transform: uppercase; opacity: 0; transform: translateY(10px);
+      transition: opacity 0.6s ease 0.12s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
     }
     .trailer-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 7.2vw, 4.8rem); font-weight: 600;
-      line-height: 1.04; max-width: 17ch; margin: 0 0 16px; color: #fffaf0;
+      font-size: clamp(2.8rem, 8.6vw, 5.8rem); font-weight: 600;
+      line-height: 1.02; max-width: 15ch; margin: 0 0 20px; color: #fffaf0;
+      letter-spacing: -0.01em;
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.65);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.7s ease 0.2s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
     }
-    .trailer-quote { max-width: 54ch; color: #cbd5e1; font-size: 1rem; line-height: 1.65; }
+    .trailer-quote {
+      max-width: 50ch; color: #d6dfec; font-size: clamp(0.95rem, 1.5vw, 1.08rem); line-height: 1.7;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 0.65s ease 0.32s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+    }
+    .trailer-cta {
+      margin-top: 28px; opacity: 0; transform: translateY(10px);
+      transition: opacity 0.6s ease 0.44s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.44s;
+    }
+    .trailer-card.open .trailer-kicker,
+    .trailer-card.open .trailer-title,
+    .trailer-card.open .trailer-quote,
+    .trailer-card.open .trailer-cta { opacity: 1; transform: translateY(0); }
 
+    /* Barre Épopée : fluide, légère, avec barre de progression */
     .epopee-bar {
-      position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 35;
-      background: var(--panel-strong); backdrop-filter: blur(22px);
-      border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px;
-      display: none; flex-direction: column; gap: 10px;
-      box-shadow: 0 18px 48px rgba(0,0,0,0.65);
+      position: fixed; left: 50%; transform: translateX(-50%) translateY(18px);
+      bottom: 16px; width: min(760px, calc(100vw - 24px)); z-index: 38;
+      background: rgba(6, 10, 18, 0.84); backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; padding: 14px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      opacity: 0; pointer-events: none;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.68);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .epopee-bar.open { display: flex; }
+    .epopee-bar.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .epopee-progress {
+      height: 2px; width: 100%; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden;
+    }
+    .epopee-progress > div {
+      height: 100%; width: 5%; background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
     .epopee-meta {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       font-size: 0.72rem; color: var(--gold); font-family: 'JetBrains Mono', monospace;
@@ -269,8 +310,9 @@
 <body>
   <div id="canvas-wrap"></div>
   <div class="vignette"></div>
+  <div class="scene-veil" id="scene-veil"></div>
   <div class="label-layer" id="label-layer"></div>
-  <div class="scale-chip" id="scale-chip">Échelle : ~26 673 al · Rayon S ≈ 12,3M km</div>
+  <div class="scale-chip" id="scale-chip">Champ visible : ~26 673 al · pinch/zoom</div>
   <div class="sys-banner" id="sys-banner"></div>
 
   <header class="topbar">
@@ -336,12 +378,13 @@
     <div class="trailer-kicker" id="trailer-kicker">ACTE I · CHAPITRE 01 / 20</div>
     <h1 class="trailer-title" id="trailer-title">Avant le premier matin</h1>
     <p class="trailer-quote" id="trailer-quote"></p>
-    <div style="margin-top:24px;">
+    <div class="trailer-cta">
       <button class="btn active" id="btn-enter-scene">Entrer dans la scène</button>
     </div>
   </div>
 
   <div class="epopee-bar" id="epopee-bar">
+    <div class="epopee-progress"><div id="epopee-progress-fill"></div></div>
     <div class="epopee-meta">
       <span id="epopee-chap">CHAPITRE 01 / 20</span>
       <span id="epopee-const">Constellation : L'Aurore</span>
@@ -623,13 +666,13 @@
     };
 
     const VIEWS = [
-      { id: 'sgrA', label: 'Sagittarius A*' },
+      { id: 'localGroup', label: 'Groupe local' },
       { id: 'galaxy', label: 'Voie lactée' },
       { id: 'orion', label: "Bras d'Orion" },
-      { id: 'solar', label: 'Syst. solaire' },
-      { id: 'scale11', label: '1:1 Réel' },
+      { id: 'sgrA', label: 'Sagittarius A*' },
       { id: 'oort', label: 'Confins & Oort' },
-      { id: 'localGroup', label: 'Groupe local' },
+      { id: 'scale11', label: '1:1 Réel' },
+      { id: 'solar', label: 'Syst. solaire' },
       { id: 'inspector', label: 'Planètes' }
     ];
 
@@ -663,7 +706,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 1.0;
     container.appendChild(renderer.domElement);
 
     renderer.domElement.addEventListener('webglcontextlost', (e) => {
@@ -680,6 +723,10 @@
     camera.position.set(0, 3.8, 13.8);
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const camGoalPos = new THREE.Vector3(0, 3.8, 13.8);
+    const camGoalTarget = new THREE.Vector3(0, 0, 0);
+    let camLerpActive = false;
+    controls.addEventListener('start', () => { camLerpActive = false; });
     controls.enableDamping = true;
     controls.dampingFactor = 0.055;
 
@@ -687,7 +734,7 @@
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.38, 0.45, 0.72
+      0.34, 0.72, 0.72
     );
     composer.addPass(bloomPass);
 
@@ -747,6 +794,27 @@
       const tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
+    }
+
+
+    function makeGlowSprite(hexColor, opacity = 0.85, scale = 1.0) {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 62);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.22, hexColor);
+      g.addColorStop(0.55, hexColor + '55');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: t, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending
+      }));
+      s.scale.set(scale, scale, 1);
+      return s;
     }
 
     const loadedTextures = {};
@@ -902,6 +970,7 @@
     mwGeo.setAttribute('color', new THREE.BufferAttribute(mwCol, 3));
     const mwPoints = new THREE.Points(mwGeo, starShader);
     groups.galaxy.add(mwPoints);
+    groups.galaxy.add(makeGlowSprite('#ffdfb0', 0.55, 34));
 
     const constGroup = new THREE.Group();
     [['betelgeuse','deneb'],['deneb','muCephei'],['muCephei','stephenson'],['stephenson','etaCarinae'],['etaCarinae','vyCanis'],['vyCanis','betelgeuse']].forEach(([a,b]) => {
@@ -979,6 +1048,7 @@
     const solarSun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 48, 48), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
     solarSun.userData.objId = 'sun'; groups.solar.add(solarSun); markerMeshes.push(solarSun);
     solarMeshes.sun = solarSun;
+    solarSun.add(makeGlowSprite('#fbbf24', 0.9, 11.5));
     [
       { id: 'mercury', r: 4.2, size: 0.24 }, { id: 'venus', r: 6.4, size: 0.44 },
       { id: 'earth', r: 9.0, size: 0.5 }, { id: 'mars', r: 12.0, size: 0.36 },
@@ -994,6 +1064,13 @@
       mesh.position.set(p.r, 0, 0); mesh.userData.objId = p.id;
       groups.solar.add(mesh); markerMeshes.push(mesh);
       solarMeshes[p.id] = mesh;
+      if (p.id === 'earth') {
+        solarMeshes.earth_clouds = new THREE.Mesh(
+          new THREE.SphereGeometry(p.size * 1.028, 32, 32),
+          new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.0, depthWrite: false })
+        );
+        mesh.add(solarMeshes.earth_clouds);
+      }
       if (p.id === 'saturn') {
         solarSaturnRing = new THREE.Mesh(
           new THREE.RingGeometry(p.size * 1.35, p.size * 2.25, 64),
@@ -1014,6 +1091,15 @@
         solarSaturnRing.material.map = tex;
         solarSaturnRing.material.color.setHex(0xffffff);
         solarSaturnRing.material.needsUpdate = true;
+      } else if (key === 'earth_clouds' && solarMeshes.earth_clouds) {
+        solarMeshes.earth_clouds.material.map = tex;
+        solarMeshes.earth_clouds.material.opacity = 0.85;
+        solarMeshes.earth_clouds.material.needsUpdate = true;
+      } else if (key === 'earth_night' && solarMeshes.earth) {
+        solarMeshes.earth.material.emissiveMap = tex;
+        solarMeshes.earth.material.emissive = new THREE.Color(0xffd28a);
+        solarMeshes.earth.material.emissiveIntensity = document.getElementById('opt-night').checked ? 1.15 : 0.0;
+        solarMeshes.earth.material.needsUpdate = true;
       } else if (key.endsWith('_albedo')) {
         const id = key.replace('_albedo', '');
         if (solarMeshes[id]) {
@@ -1023,71 +1109,181 @@
       }
     }
 
-    // 1:1 Réel : sans sphères de diamètre (repères ponctuels purs + axe 1 ua complet)
-    const s11Sun = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
+    // 1:1 Réel : tout le Système solaire (distances orbitales à l'échelle 1 ua = 62u, sans sphères de diamètre)
+    const AU_UNIT = 62;
+    const s11Sun = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
     s11Sun.userData.objId = 'sun'; groups.scale11.add(s11Sun);
-    const s11Earth = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 16), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-    s11Earth.position.set(62, 0, 0); s11Earth.userData.objId = 'earth'; groups.scale11.add(s11Earth);
-    groups.scale11.add(new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(62, 0, 0)]),
-      new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.6 })
-    ));
-    markerMeshes.push(s11Sun, s11Earth);
+    markerMeshes.push(s11Sun);
 
-    // 5. Oort & Kuiper (Confins enrichis : Soleil central, orbite de Neptune, ceinture de Kuiper, héliopause, nuage d'Oort)
-    const oortSun = new THREE.Mesh(new THREE.SphereGeometry(0.9, 20, 20), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
+    const s11Bodies = [
+      { id: 'mercury', au: 0.387, color: 0x94a3b8, angle: 0.55 },
+      { id: 'venus',   au: 0.723, color: 0xfde68a, angle: -0.42 },
+      { id: 'earth',   au: 1.000, color: 0x38bdf8, angle: 0.0 },
+      { id: 'mars',    au: 1.524, color: 0xea580c, angle: 0.82 },
+      { id: 'jupiter', au: 5.204, color: 0xeab308, angle: -0.28 },
+      { id: 'saturn',  au: 9.582, color: 0xfacc15, angle: 0.36 },
+      { id: 'uranus',  au: 19.22, color: 0x67e8f9, angle: -0.65 },
+      { id: 'neptune', au: 30.05, color: 0x3b82f6, angle: 0.18 }
+    ];
+
+    s11Bodies.forEach((b, idx) => {
+      const r = b.au * AU_UNIT;
+      const orb = new THREE.Mesh(
+        new THREE.RingGeometry(r - 0.55, r + 0.55, 160),
+        new THREE.MeshBasicMaterial({
+          color: b.color,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: b.id === 'earth' ? 0.38 : 0.15
+        })
+      );
+      orb.rotation.x = -Math.PI / 2;
+      groups.scale11.add(orb);
+
+      const x = Math.cos(b.angle) * r;
+      const z = Math.sin(b.angle) * r;
+      const dot = new THREE.Mesh(
+        new THREE.SphereGeometry(b.id === 'jupiter' || b.id === 'saturn' ? 0.85 : 0.65, 14, 14),
+        new THREE.MeshBasicMaterial({ color: b.color })
+      );
+      dot.position.set(x, 0, z);
+      dot.userData.objId = b.id;
+      groups.scale11.add(dot);
+      markerMeshes.push(dot);
+
+      // Tige de repère verticale discrète pour lecture rapide
+      const stemY = (idx % 2 === 0 ? 1 : -1) * 4.5;
+      groups.scale11.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, 0, z), new THREE.Vector3(x, stemY, z)]),
+        new THREE.LineBasicMaterial({ color: b.color, transparent: true, opacity: 0.35 })
+      ));
+    });
+
+    // Axe gradué de référence jusqu'à Neptune (30,05 ua)
+    groups.scale11.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(30.05 * AU_UNIT, 0, 0)]),
+      new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.25 })
+    ));
+
+    // 5. Oort & Kuiper (Refonte cinématographique sans wireframe)
+    const oortSun = new THREE.Mesh(new THREE.SphereGeometry(0.65, 24, 24), new THREE.MeshBasicMaterial({ color: 0xfff3d1 }));
     oortSun.userData.objId = 'sun'; groups.oort.add(oortSun); markerMeshes.push(oortSun);
-    // Orbite de Neptune (repère 30 ua)
-    const nepRing = new THREE.Mesh(new THREE.RingGeometry(7.2, 7.36, 96), new THREE.MeshBasicMaterial({ color: 0x3b82f6, side: THREE.DoubleSide, transparent: true, opacity: 0.55 }));
+    oortSun.add(makeGlowSprite('#fbbf24', 0.9, 5.2));
+
+    // Anneaux internes subtils (repères 10 ua, 20 ua)
+    [2.6, 4.9].forEach((rr) => {
+      const rIn = new THREE.Mesh(
+        new THREE.RingGeometry(rr - 0.015, rr + 0.015, 96),
+        new THREE.MeshBasicMaterial({ color: 0x94a3b8, side: THREE.DoubleSide, transparent: true, opacity: 0.14 })
+      );
+      rIn.rotation.x = -Math.PI / 2;
+      groups.oort.add(rIn);
+    });
+
+    // Orbite fine de Neptune (repère 30 ua)
+    const nepRing = new THREE.Mesh(
+      new THREE.RingGeometry(7.24, 7.31, 128),
+      new THREE.MeshBasicMaterial({ color: 0x60a5fa, side: THREE.DoubleSide, transparent: true, opacity: 0.48 })
+    );
     nepRing.rotation.x = -Math.PI / 2; groups.oort.add(nepRing);
-    const oortNep = new THREE.Mesh(new THREE.SphereGeometry(0.52, 20, 20), new THREE.MeshBasicMaterial({ color: 0x3b82f6 }));
+
+    const oortNep = new THREE.Mesh(
+      new THREE.SphereGeometry(0.38, 24, 24),
+      new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.35, roughness: 0.55 })
+    );
     oortNep.position.set(7.28, 0, 0); oortNep.userData.objId = 'neptune';
     groups.oort.add(oortNep); markerMeshes.push(oortNep);
-    // Ceinture de Kuiper (disque glacé 9–14)
-    const kpCount = 1400, kpPos = new Float32Array(kpCount * 3), kpCol = new Float32Array(kpCount * 3);
+    oortNep.add(makeGlowSprite('#60a5fa', 0.55, 1.8));
+
+    // Ceinture de Kuiper (disque glacé multicouche 8,4–14,5)
+    const kpCount = 2800, kpPos = new Float32Array(kpCount * 3), kpCol = new Float32Array(kpCount * 3);
     for (let i = 0; i < kpCount; i++) {
-      const r = 8.5 + Math.random() * 5.8, a = Math.random() * Math.PI * 2;
+      const u = Math.random();
+      const r = 8.4 + Math.pow(u, 0.85) * 6.2;
+      const a = Math.random() * Math.PI * 2;
+      const thickness = 0.35 + (r - 8.4) * 0.14;
       kpPos[i*3] = Math.cos(a) * r;
-      kpPos[i*3+1] = (Math.random() - 0.5) * 1.1;
+      kpPos[i*3+1] = (Math.random() - 0.5) * thickness * 2.0;
       kpPos[i*3+2] = Math.sin(a) * r;
-      kpCol[i*3] = 0.62; kpCol[i*3+1] = 0.85; kpCol[i*3+2] = 1.0;
+      const tint = Math.random();
+      kpCol[i*3] = 0.55 + tint * 0.32;
+      kpCol[i*3+1] = 0.78 + tint * 0.18;
+      kpCol[i*3+2] = 1.0;
     }
     const kpGeo = new THREE.BufferGeometry();
     kpGeo.setAttribute('position', new THREE.BufferAttribute(kpPos, 3));
     kpGeo.setAttribute('color', new THREE.BufferAttribute(kpCol, 3));
     groups.oort.add(new THREE.Points(kpGeo, starShader));
-    // Sphère d'Oort (22–56)
-    const oortPos = new Float32Array(3200 * 3), oortCol = new Float32Array(3200 * 3);
-    for (let i = 0; i < 3200; i++) {
-      const r = 20 + Math.random() * 38, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
-      oortPos[i*3] = r * Math.sin(ph) * Math.cos(th); oortPos[i*3+1] = r * Math.cos(ph); oortPos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
-      oortCol[i*3] = 0.78; oortCol[i*3+1] = 0.88; oortCol[i*3+2] = 1.0;
+
+    // Héliopause volumétrique (shader Fresnel doux, remplace le wireframe)
+    const helioShell = new THREE.Mesh(
+      new THREE.SphereGeometry(16.2, 64, 48),
+      new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+        vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float ndv = abs(dot(vN, vV)); float rim = pow(1.0 - ndv, 3.2); vec3 col = mix(vec3(0.18, 0.42, 0.82), vec3(0.55, 0.82, 1.0), rim); gl_FragColor = vec4(col, rim * 0.28 + 0.018); }`
+      })
+    );
+    groups.oort.add(helioShell);
+
+    // Sphère d'Oort (nuage dense et aérien 20–56)
+    const oortCount = 5200;
+    const oortPos = new Float32Array(oortCount * 3), oortCol = new Float32Array(oortCount * 3);
+    for (let i = 0; i < oortCount; i++) {
+      const r = 20 + Math.pow(Math.random(), 0.75) * 36;
+      const th = Math.random() * Math.PI * 2;
+      const ph = Math.acos(2 * Math.random() - 1);
+      oortPos[i*3] = r * Math.sin(ph) * Math.cos(th);
+      oortPos[i*3+1] = r * Math.cos(ph);
+      oortPos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
+      const warm = Math.random() < 0.2 ? 0.12 : 0.0;
+      oortCol[i*3] = 0.72 + warm;
+      oortCol[i*3+1] = 0.82 + warm * 0.5;
+      oortCol[i*3+2] = 1.0 - warm * 0.8;
     }
     const oortGeo = new THREE.BufferGeometry();
     oortGeo.setAttribute('position', new THREE.BufferAttribute(oortPos, 3));
     oortGeo.setAttribute('color', new THREE.BufferAttribute(oortCol, 3));
     groups.oort.add(new THREE.Points(oortGeo, starShader));
-    // Coquille héliopause très discrète
-    groups.oort.add(new THREE.Mesh(
-      new THREE.SphereGeometry(16, 32, 24),
-      new THREE.MeshBasicMaterial({ color: 0x7cc4ff, wireframe: true, transparent: true, opacity: 0.025 })
-    ));
 
-    // 6. Local Group (vraies galaxies spirales en particules)
+    // Légers arcs de repère géométriques de l'héliopause (sans maillage dense)
+    [0, Math.PI / 2].forEach((rotY) => {
+      const arc = new THREE.Mesh(
+        new THREE.RingGeometry(16.15, 16.22, 128),
+        new THREE.MeshBasicMaterial({ color: 0x7cc4ff, side: THREE.DoubleSide, transparent: true, opacity: 0.12 })
+      );
+      arc.rotation.y = rotY;
+      groups.oort.add(arc);
+    });
+
+    // 6. Local Group (galaxies spirales denses + bulbes + halos + satellites M33, LMC, SMC, M32)
     function buildSpiralGalaxy(count, radius, arms, coreHex, outerHex, bulgeScale) {
       const pos = new Float32Array(count * 3);
       const col = new Float32Array(count * 3);
-      const c1 = new THREE.Color(coreHex), c2 = new THREE.Color(outerHex);
+      const c1 = new THREE.Color(coreHex), c2 = new THREE.Color(outerHex), cDust = new THREE.Color('#1e293b');
       for (let i = 0; i < count; i++) {
-        const isBulge = i < count * 0.22;
-        const r = isBulge ? Math.pow(Math.random(), 2.2) * radius * 0.28 : Math.pow(Math.random(), 0.78) * radius;
+        const isHalo = i > count * 0.88;
+        const isBulge = !isHalo && i < count * 0.26;
+        const r = isHalo
+          ? Math.pow(Math.random(), 0.9) * radius * 1.18
+          : isBulge
+            ? Math.pow(Math.random(), 1.9) * radius * 0.34
+            : Math.pow(Math.random(), 0.72) * radius;
         const arm = i % arms;
-        const spin = isBulge ? Math.random() * Math.PI * 2 : r * (3.2 / radius) + arm * ((Math.PI * 2) / arms);
-        const spread = isBulge ? (Math.random() - 0.5) * radius * 0.14 : (Math.random() - 0.5) * (0.35 + r * 0.16);
+        const jitter = (Math.random() - 0.5) * (0.28 + r * 0.045);
+        const spin = isHalo
+          ? Math.random() * Math.PI * 2
+          : isBulge
+            ? Math.random() * Math.PI * 2
+            : r * (3.6 / radius) + arm * ((Math.PI * 2) / arms) + jitter;
+        const spread = isBulge
+          ? (Math.random() - 0.5) * radius * 0.16
+          : (Math.random() - 0.5) * (0.45 + r * 0.22);
         pos[i*3] = Math.cos(spin) * r + spread;
-        pos[i*3+1] = (Math.random() - 0.5) * (isBulge ? bulgeScale : bulgeScale * 0.45 * Math.exp(-r / (radius * 0.55)));
+        pos[i*3+1] = (Math.random() - 0.5) * (isHalo ? bulgeScale * 1.4 : isBulge ? bulgeScale * 1.1 : bulgeScale * 0.42 * Math.exp(-r / (radius * 0.55)));
         pos[i*3+2] = Math.sin(spin) * r + spread;
-        const c = c1.clone().lerp(c2, Math.min(1, r / (radius * 0.85)));
+        let c = c1.clone().lerp(c2, Math.min(1, r / (radius * 0.82)));
+        if (!isBulge && !isHalo && Math.random() < 0.14) c = c.lerp(cDust, 0.55);
         col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;
       }
       const g = new THREE.BufferGeometry();
@@ -1095,21 +1291,69 @@
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
       return new THREE.Points(g, starShader);
     }
-    const mwMini = buildSpiralGalaxy(4200, 9.5, 4, '#ffdfb0', '#60a5fa', 1.2);
+    const mwMini = buildSpiralGalaxy(14000, 12.5, 4, '#fff1d0', '#60a5fa', 1.6);
     mwMini.userData.objId = 'sgrA'; groups.localGroup.add(mwMini);
-    const mwHit = new THREE.Mesh(new THREE.SphereGeometry(2.2, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
+    const mwCoreGlow = makeGlowSprite('#ffe4b5', 0.65, 14);
+    groups.localGroup.add(mwCoreGlow);
+    const mwHit = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
     mwHit.userData.objId = 'sgrA'; groups.localGroup.add(mwHit);
 
-    const m31Mini = buildSpiralGalaxy(6000, 15.0, 2, '#ffe8c2', '#93c5fd', 1.8);
+    const m31Mini = buildSpiralGalaxy(20000, 19.5, 2, '#fff2d6', '#93c5fd', 2.4);
     m31Mini.position.set(-38, 9, -46); m31Mini.rotation.set(1.05, 0.35, 0.25);
     groups.localGroup.add(m31Mini);
-    const m31Hit = new THREE.Mesh(new THREE.SphereGeometry(3.2, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
+    const m31CoreGlow = makeGlowSprite('#ffdfb0', 0.72, 22);
+    m31CoreGlow.position.set(-38, 9, -46);
+    groups.localGroup.add(m31CoreGlow);
+    const m31Hit = new THREE.Mesh(new THREE.SphereGeometry(3.8, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
     m31Hit.position.set(-38, 9, -46); m31Hit.userData.objId = 'andromeda'; groups.localGroup.add(m31Hit);
 
+    // Galaxies satellites du Groupe local (M33 Triangle, LMC, SMC, M32)
+    const m33 = buildSpiralGalaxy(4200, 7.2, 3, '#e0f2fe', '#38bdf8', 0.8);
+    m33.position.set(-54, -4, -36); m33.rotation.set(0.55, 0.2, -0.3);
+    groups.localGroup.add(m33);
+
+    const lmc = buildSpiralGalaxy(2000, 3.6, 2, '#fef08a', '#60a5fa', 0.7);
+    lmc.position.set(11, -6, 12);
+    groups.localGroup.add(lmc);
+
+    const smc = buildSpiralGalaxy(1100, 2.2, 1, '#e2e8f0', '#93c5fd', 0.6);
+    smc.position.set(16, -8, 15);
+    groups.localGroup.add(smc);
+
+    const m32Glow = makeGlowSprite('#fde68a', 0.65, 5.2);
+    m32Glow.position.set(-32, 11, -43);
+    groups.localGroup.add(m32Glow);
+
+    // Filaments intergalactiques & courbes de convergence
+    const bridgePts = [];
+    for (let i = 0; i <= 48; i++) {
+      const u = i / 48;
+      bridgePts.push(new THREE.Vector3(
+        -38 * u + Math.sin(u * Math.PI) * 3.5,
+        9 * u + Math.sin(u * Math.PI * 2) * 1.1,
+        -46 * u - Math.sin(u * Math.PI) * 2.5
+      ));
+    }
     groups.localGroup.add(new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(-38, 9, -46)]),
-      new THREE.LineBasicMaterial({ color: 0xe7c27d, transparent: true, opacity: 0.28 })
+      new THREE.BufferGeometry().setFromPoints(bridgePts),
+      new THREE.LineBasicMaterial({ color: 0xe7c27d, transparent: true, opacity: 0.34 })
     ));
+
+    // Poussière / halo diffus du Groupe local
+    const lgHaloCount = 2400, lgHaloPos = new Float32Array(lgHaloCount * 3), lgHaloCol = new Float32Array(lgHaloCount * 3);
+    for (let i = 0; i < lgHaloCount; i++) {
+      const t = Math.random();
+      const baseX = -38 * t + (Math.random() - 0.5) * 48;
+      const baseY = 9 * t + (Math.random() - 0.5) * 26;
+      const baseZ = -46 * t + (Math.random() - 0.5) * 48;
+      lgHaloPos[i*3] = baseX; lgHaloPos[i*3+1] = baseY; lgHaloPos[i*3+2] = baseZ;
+      lgHaloCol[i*3] = 0.55; lgHaloCol[i*3+1] = 0.72; lgHaloCol[i*3+2] = 0.95;
+    }
+    const lgHaloGeo = new THREE.BufferGeometry();
+    lgHaloGeo.setAttribute('position', new THREE.BufferAttribute(lgHaloPos, 3));
+    lgHaloGeo.setAttribute('color', new THREE.BufferAttribute(lgHaloCol, 3));
+    groups.localGroup.add(new THREE.Points(lgHaloGeo, starShader));
+
     markerMeshes.push(mwHit, m31Hit);
 
     // Docks & Subdock (declared before Inspector PBR to avoid TDZ)
@@ -1172,11 +1416,11 @@
         inspectorMesh.userData.objId = 'sun';
         groups.inspector.add(inspectorMesh);
         groups.inspector.add(new THREE.Mesh(
-          new THREE.SphereGeometry(3.85, 48, 48),
+          new THREE.SphereGeometry(4.2, 64, 64),
           new THREE.ShaderMaterial({
-            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.BackSide,
             vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
-            fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float rim=pow(1.0-max(dot(vN,vV),0.0),2.6); gl_FragColor=vec4(vec3(1.0,0.58,0.16)*1.3, rim*0.85); }`
+            fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float rim=pow(clamp(dot(vN,vV),0.0,1.0), 3.4); gl_FragColor=vec4(vec3(1.0,0.62,0.22)*1.25, rim*0.48); }`
           })
         ));
         cloudMesh = null;
@@ -1193,11 +1437,12 @@
         new THREE.SphereGeometry(3.2, 64, 64),
         new THREE.MeshStandardMaterial({
           map: albedo, normalMap, roughnessMap: roughMap,
-          roughness: id === 'mercury' || id === 'moon' ? 0.92 : (roughMap ? 0.9 : 0.72),
-          metalness: id === 'mercury' ? 0.12 : 0.06,
+          roughness: id === 'earth' ? 0.62 : (id === 'mercury' || id === 'moon' ? 0.92 : 0.76),
+          metalness: id === 'earth' ? 0.14 : (id === 'mercury' ? 0.12 : 0.04),
+          envMapIntensity: id === 'earth' ? 0.45 : 0.25,
           emissive: nightMap ? new THREE.Color(0xffd28a) : new THREE.Color(0x000000),
           emissiveMap: nightMap,
-          emissiveIntensity: document.getElementById('opt-night').checked ? 1.2 : 0.0
+          emissiveIntensity: document.getElementById('opt-night').checked ? 1.15 : 0.0
         })
       );
       inspectorMesh.userData.objId = id;
@@ -1209,14 +1454,51 @@
       } else { cloudMesh = null; }
 
       if (['earth','mars','venus','neptune','uranus'].includes(id)) {
-        const atmoColor = id === 'mars' ? 0xea580c : id === 'venus' ? 0xfde68a : 0x60a5fa;
+        const atmoCfg = {
+          earth:   { day: [0.24, 0.58, 1.0],  sunset: [1.0, 0.46, 0.18], radius: 3.38, power: 4.6, strength: 0.92 },
+          mars:    { day: [0.92, 0.42, 0.22], sunset: [1.0, 0.62, 0.36], radius: 3.32, power: 5.0, strength: 0.45 },
+          venus:   { day: [0.98, 0.84, 0.52], sunset: [0.96, 0.62, 0.25], radius: 3.36, power: 4.4, strength: 0.52 },
+          uranus:  { day: [0.46, 0.88, 0.96], sunset: [0.72, 0.96, 1.0], radius: 3.35, power: 4.8, strength: 0.55 },
+          neptune: { day: [0.22, 0.52, 1.0],  sunset: [0.45, 0.78, 1.0], radius: 3.36, power: 4.6, strength: 0.68 }
+        }[id];
         groups.inspector.add(new THREE.Mesh(
-          new THREE.SphereGeometry(3.48, 48, 48),
+          new THREE.SphereGeometry(atmoCfg.radius, 64, 64),
           new THREE.ShaderMaterial({
-            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
-            uniforms: { uColor: { value: new THREE.Color(atmoColor) } },
-            vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
-            fragmentShader: `uniform vec3 uColor; varying vec3 vN; varying vec3 vV; void main(){ float rim=pow(1.0-max(dot(vN,vV),0.0),3.2); gl_FragColor=vec4(uColor*1.2,rim*0.72); }`
+            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide,
+            uniforms: {
+              uSunDir: { value: sunLight.position.clone().normalize() },
+              uDay: { value: new THREE.Vector3(...atmoCfg.day) },
+              uSunset: { value: new THREE.Vector3(...atmoCfg.sunset) },
+              uPower: { value: atmoCfg.power },
+              uStrength: { value: atmoCfg.strength }
+            },
+            vertexShader: `
+              varying vec3 vWorldN; varying vec3 vWorldV;
+              void main(){
+                vec4 wp = modelMatrix * vec4(position, 1.0);
+                vWorldN = normalize(mat3(modelMatrix) * normal);
+                vWorldV = normalize(cameraPosition - wp.xyz);
+                gl_Position = projectionMatrix * viewMatrix * wp;
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uSunDir; uniform vec3 uDay; uniform vec3 uSunset;
+              uniform float uPower; uniform float uStrength;
+              varying vec3 vWorldN; varying vec3 vWorldV;
+              void main(){
+                float ndv = clamp(dot(normalize(vWorldN), normalize(vWorldV)), 0.0, 1.0);
+                // S'éteint proprement sur le bord géométrique (ndv -> 0) pour supprimer toute "bulle"
+                float edgeFade = smoothstep(0.0, 0.34, ndv);
+                float fresnel = pow(1.0 - ndv, uPower) * edgeFade;
+                float sunFacing = dot(normalize(vWorldN), normalize(uSunDir));
+                float dayMask = smoothstep(-0.35, 0.55, sunFacing);
+                float terminator = exp(-pow((sunFacing + 0.05) * 3.4, 2.0));
+                vec3 col = mix(uDay * 0.25, uDay, dayMask);
+                col = mix(col, uSunset, terminator * 0.65);
+                float alpha = fresnel * (0.08 + 0.92 * smoothstep(-0.45, 0.35, sunFacing)) * uStrength;
+                gl_FragColor = vec4(col * 1.35, alpha);
+              }
+            `
           })
         ));
       }
@@ -1264,18 +1546,24 @@
         ? `Planètes · ${OBJECTS[currentInspectorId]?.name || ''}`
         : (vObj ? vObj.label : viewId);
 
-      controls.target.set(0, 0, 0);
-      if (viewId === 'sgrA') camera.position.set(0, 3.8, 13.8);
-      else if (viewId === 'galaxy') camera.position.set(0, 32, 58);
-      else if (viewId === 'orion') camera.position.set(0, 7.5, 18);
-      else if (viewId === 'solar') camera.position.set(0, 22, 38);
-      else if (viewId === 'scale11') { camera.position.set(31, 14, 78); controls.target.set(31, 0, 0); }
-      else if (viewId === 'oort') camera.position.set(0, 14, 54);
-      else if (viewId === 'localGroup') camera.position.set(20, 28, 62);
+      let targetCam = new THREE.Vector3(0, 3.8, 13.8);
+      if (viewId === 'sgrA') targetCam.set(0, 3.8, 13.8);
+      else if (viewId === 'galaxy') targetCam.set(0, 32, 58);
+      else if (viewId === 'orion') targetCam.set(0, 7.5, 18);
+      else if (viewId === 'solar') targetCam.set(0, 22, 38);
+      else if (viewId === 'scale11') targetCam.set(0, 1250, 1950);
+      else if (viewId === 'oort') targetCam.set(0, 16, 62);
+      else if (viewId === 'localGroup') targetCam.set(20, 28, 62);
       else if (viewId === 'inspector') {
         if (objId && (OBJECTS[objId]?.view === 'inspector' || objId === 'sun')) { currentInspectorId = objId; rebuildInspectorPlanet(); }
-        camera.position.set(0, 1.3, 9.6);
+        targetCam.set(0, 1.3, 9.6);
       }
+      // Transition caméra fluide (lerp dans la boucle animate)
+      camGoalPos.copy(targetCam);
+      camGoalTarget.set(0, 0, 0);
+      camLerpActive = true;
+      const veil = document.getElementById('scene-veil');
+      if (veil) { veil.classList.add('active'); setTimeout(() => veil.classList.remove('active'), 320); }
       renderSubdock();
       if (objId && OBJECTS[objId]) openDossier(objId, false);
       const scaleMap = {
@@ -1283,7 +1571,7 @@
         galaxy: 'Échelle : ~100 000 al de diamètre · 1 tour ≈ 230M ans',
         orion: 'Échelle : Éperon local (~3 500 × 10 000 al) · Gaia DR3',
         solar: 'Échelle : Orbites condensées · 1 ua = 149,6M km (8 min 20 s)',
-        scale11: 'Échelle : Distance 1:1 (Soleil–Terre = 1 ua · diamètres masqués)',
+        scale11: 'Échelle : Système solaire 1:1 (0,39 → 30,05 ua · diamètres masqués)',
         oort: 'Échelle : ~100 000 ua (~1,5 al) · Frontière glacée',
         localGroup: 'Échelle : ~3M al · M31 (Andromède) à 2,54M al',
         inspector: `Échelle : Inspecteur 3D · ${OBJECTS[currentInspectorId]?.name || ''} (${OBJECTS[currentInspectorId]?.lightTime || ''})`
@@ -1365,13 +1653,21 @@
     function applyChapter(idx, showTrailer = true) {
       chapIndex = (idx + CHAPTERS_20.length) % CHAPTERS_20.length;
       const ch = CHAPTERS_20[chapIndex];
+      // Fermer systématiquement toute fiche / catalogue / tiroir en mode Épopée
+      dossier.classList.remove('open');
+      catEl.classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+
       document.getElementById('epopee-chap').textContent = `CHAPITRE ${String(chapIndex + 1).padStart(2, '0')} / 20`;
-      document.getElementById('epopee-const').textContent = `Constellation : ${ch.constName}`;
+      document.getElementById('epopee-const').textContent = `${ch.act} · ${ch.constName}`;
       document.getElementById('epopee-text').textContent = ch.text;
+      const pf = document.getElementById('epopee-progress-fill');
+      if (pf) pf.style.width = `${((chapIndex + 1) / CHAPTERS_20.length) * 100}%`;
+
       if (ch.obj && OBJECTS[ch.obj]?.view === 'inspector') { currentInspectorId = ch.obj; rebuildInspectorPlanet(); }
-      setView(ch.view, ch.obj);
+      setView(ch.view, null);
       if (showTrailer) {
-        document.getElementById('trailer-kicker').textContent = `${ch.act} · CHAPITRE ${String(chapIndex + 1).padStart(2, '0')} / 20`;
+        document.getElementById('trailer-kicker').textContent = `${ch.act} · CHAPITRE ${String(chapIndex + 1).padStart(2, '0')} / 20 · ${ch.constName}`;
         document.getElementById('trailer-title').textContent = ch.title;
         document.getElementById('trailer-quote').textContent = ch.text;
         document.getElementById('trailer-card').classList.add('open');
@@ -1385,6 +1681,7 @@
       dock.style.display = isEp ? 'none' : 'flex';
       subdock.classList.toggle('open', !isEp && activeView === 'inspector');
       document.getElementById('epopee-bar').classList.toggle('open', isEp);
+      if (isEp) { dossier.classList.remove('open'); catEl.classList.remove('open'); document.getElementById('drawer').classList.remove('open'); }
     }
 
     document.getElementById('brand-home').onclick = () => { mode = 'atlas'; syncModeUI(); setView('sgrA'); };
@@ -1398,19 +1695,29 @@
     document.getElementById('btn-dossier').onclick = () => dossier.classList.contains('open') ? dossier.classList.remove('open') : openDossier(activeView === 'inspector' ? currentInspectorId : 'sgrA', true);
     document.getElementById('btn-close-dossier').onclick = () => dossier.classList.remove('open');
     document.getElementById('btn-menu').onclick = () => document.getElementById('drawer').classList.toggle('open');
-    document.getElementById('btn-enter-scene').onclick = () => document.getElementById('trailer-card').classList.remove('open');
+    const closeTrailer = () => document.getElementById('trailer-card').classList.remove('open');
+    document.getElementById('btn-enter-scene').onclick = (e) => { e.stopPropagation(); closeTrailer(); };
+    document.getElementById('trailer-card').onclick = closeTrailer;
     document.getElementById('btn-replay-trailer').onclick = () => applyChapter(chapIndex, true);
     document.getElementById('btn-open-chap-dossier').onclick = () => openDossier(CHAPTERS_20[chapIndex].obj || 'sgrA', true);
-    document.getElementById('btn-prev-chap').onclick = () => applyChapter(chapIndex - 1, false);
-    document.getElementById('btn-next-chap').onclick = () => applyChapter(chapIndex + 1, false);
+    document.getElementById('btn-prev-chap').onclick = () => applyChapter(chapIndex - 1, true);
+    document.getElementById('btn-next-chap').onclick = () => applyChapter(chapIndex + 1, true);
 
     document.getElementById('opt-constellations').onchange = (e) => constGroup.visible = e.target.checked;
     document.getElementById('opt-arms').onchange = (e) => mwPoints.visible = e.target.checked;
     document.getElementById('opt-bloom').onchange = (e) => bloomPass.enabled = e.target.checked;
-    document.getElementById('opt-night').onchange = () => rebuildInspectorPlanet();
+    document.getElementById('opt-night').onchange = (e) => {
+      if (solarMeshes.earth) solarMeshes.earth.material.emissiveIntensity = e.target.checked ? 1.15 : 0.0;
+      rebuildInspectorPlanet();
+    };
     document.getElementById('opt-terminator').oninput = (e) => {
       const a = parseFloat(e.target.value);
       sunLight.position.set(Math.cos(a) * 28, 10, Math.sin(a) * 28);
+      groups.inspector.traverse((obj) => {
+        if (obj.material && obj.material.uniforms && obj.material.uniforms.uSunDir) {
+          obj.material.uniforms.uSunDir.value.copy(sunLight.position).normalize();
+        }
+      });
     };
 
     const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
@@ -1453,8 +1760,15 @@
         { id: 'neptune', text: 'Neptune', cls: '', pos: () => new THREE.Vector3(34.0, 1.4, 0) }
       ],
       scale11: [
-        { id: 'sun', text: 'Soleil', cls: 'sun', pos: () => new THREE.Vector3(0, 1.4, 0) },
-        { id: 'earth', text: 'Terre (1 ua · 149,6M km)', cls: '', pos: () => new THREE.Vector3(62, 1.4, 0) }
+        { id: 'sun', text: 'Soleil', cls: 'sun', pos: () => new THREE.Vector3(0, 4.5, 0) },
+        { id: 'mercury', text: 'Mercure (0,39 ua)', cls: '', pos: () => new THREE.Vector3(Math.cos(0.55)*24.0, 4.5, Math.sin(0.55)*24.0) },
+        { id: 'venus', text: 'Vénus (0,72 ua)', cls: '', pos: () => new THREE.Vector3(Math.cos(-0.42)*44.8, -4.5, Math.sin(-0.42)*44.8) },
+        { id: 'earth', text: 'Terre (1 ua)', cls: '', pos: () => new THREE.Vector3(62, 4.5, 0) },
+        { id: 'mars', text: 'Mars (1,52 ua)', cls: '', pos: () => new THREE.Vector3(Math.cos(0.82)*94.5, -4.5, Math.sin(0.82)*94.5) },
+        { id: 'jupiter', text: 'Jupiter (5,2 ua)', cls: '', pos: () => new THREE.Vector3(Math.cos(-0.28)*322.6, 4.5, Math.sin(-0.28)*322.6) },
+        { id: 'saturn', text: 'Saturne (9,6 ua)', cls: '', pos: () => new THREE.Vector3(Math.cos(0.36)*594.1, -4.5, Math.sin(0.36)*594.1) },
+        { id: 'uranus', text: 'Uranus (19,2 ua)', cls: '', pos: () => new THREE.Vector3(Math.cos(-0.65)*1191.6, 4.5, Math.sin(-0.65)*1191.6) },
+        { id: 'neptune', text: 'Neptune (30,1 ua)', cls: '', pos: () => new THREE.Vector3(Math.cos(0.18)*1863.1, -4.5, Math.sin(0.18)*1863.1) }
       ],
       oort: [
         { id: 'sun', text: 'Soleil', cls: 'sun', pos: () => new THREE.Vector3(0, 1.5, 0) },
@@ -1464,8 +1778,10 @@
         { id: 'neptune', text: 'Nuage d’Oort', cls: '', pos: () => new THREE.Vector3(0, 26, 0) }
       ],
       localGroup: [
-        { id: 'sgrA', text: 'Voie lactée', cls: 'sun', pos: () => new THREE.Vector3(0, 3.0, 0) },
-        { id: 'andromeda', text: 'Andromède (M31)', cls: '', pos: () => new THREE.Vector3(-38, 14.0, -46) }
+        { id: 'sgrA', text: 'Voie lactée', cls: 'sun', pos: () => new THREE.Vector3(0, 3.8, 0) },
+        { id: 'andromeda', text: 'Andromède (M31)', cls: '', pos: () => new THREE.Vector3(-38, 15.0, -46) },
+        { id: 'andromeda', text: 'Triangle (M33)', cls: '', pos: () => new THREE.Vector3(-54, -1.0, -36) },
+        { id: 'sgrA', text: 'Grand Nuage de Magellan', cls: '', pos: () => new THREE.Vector3(11, -3.5, 12) }
       ],
       inspector: []
     };
@@ -1505,6 +1821,19 @@
       bloomPass.resolution.set(window.innerWidth, window.innerHeight);
     });
 
+    
+    window.addEventListener('keydown', (e) => {
+      if (mode === 'epopee') {
+        if (e.key === 'ArrowRight') applyChapter(chapIndex + 1, true);
+        else if (e.key === 'ArrowLeft') applyChapter(chapIndex - 1, true);
+        else if (e.key === 'Escape') closeTrailer();
+      } else if (e.key === 'Escape') {
+        dossier.classList.remove('open');
+        catEl.classList.remove('open');
+        document.getElementById('drawer').classList.remove('open');
+      }
+    });
+
     preloadTextures();
     setView('sgrA');
 
@@ -1519,7 +1848,30 @@
       mwPoints.rotation.y = t * 0.014;
       if (inspectorMesh) inspectorMesh.rotation.y = t * 0.075;
       if (cloudMesh) cloudMesh.rotation.y = t * 0.105;
+      if (camLerpActive) {
+        camera.position.lerp(camGoalPos, 0.06);
+        controls.target.lerp(camGoalTarget, 0.08);
+        if (camera.position.distanceTo(camGoalPos) < 0.08) camLerpActive = false;
+      }
       controls.update();
+      if (solarMeshes.earth_clouds) solarMeshes.earth_clouds.rotation.y = t * 0.08;
+      // Live dynamic scale reading updated on pinch/zoom
+      const camDist = camera.position.distanceTo(controls.target);
+      const baseScale = {
+        sgrA: { unit: 'M km', mult: 1.85, label: 'Champ visible' },
+        galaxy: { unit: 'al', mult: 1750, label: 'Champ visible' },
+        orion: { unit: 'al', mult: 210, label: 'Champ visible' },
+        solar: { unit: 'ua', mult: 0.42, label: 'Champ visible' },
+        scale11: { unit: 'ua', mult: 0.0155, label: 'Champ visible' },
+        oort: { unit: 'ua', mult: 1850, label: 'Champ visible' },
+        localGroup: { unit: 'M al', mult: 0.048, label: 'Champ visible' },
+        inspector: { unit: 'km', mult: 1450, label: 'Champ visible' }
+      }[activeView];
+      if (baseScale) {
+        const val = camDist * baseScale.mult;
+        const fmt = val >= 1000 ? Math.round(val).toLocaleString('fr-FR') : val >= 10 ? val.toFixed(1) : val.toFixed(2);
+        document.getElementById('scale-chip').textContent = `${baseScale.label} : ~${fmt} ${baseScale.unit} · pinch/zoom`;
+      }
       updateLabels();
       composer.render();
     }
