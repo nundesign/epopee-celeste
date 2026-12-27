@@ -138,8 +138,9 @@
       transition: border-color 0.2s, transform 0.2s;
     }
     .astro-label:hover { border-color: var(--gold); transform: translate(-50%, -138%); }
-    .astro-label.sun { border-color: rgba(231, 194, 125, 0.7); color: var(--gold); }
-    .astro-label.bh { border-color: rgba(251, 146, 60, 0.75); color: #fdba74; }
+    .astro-label.sun { border-color: rgba(231, 194, 125, 0.75); color: var(--gold); box-shadow: 0 0 12px rgba(231,194,125,0.22); }
+    .astro-label.bh { border-color: rgba(251, 146, 60, 0.75); color: #fdba74; box-shadow: 0 0 14px rgba(251,146,60,0.25); }
+    .astro-label.arm { background: rgba(6, 11, 22, 0.52); border-color: rgba(147, 197, 253, 0.3); color: #bfdbfe; font-style: italic; letter-spacing: 0.04em; }
 
     /* Drawer */
     .drawer {
@@ -299,6 +300,35 @@
     .epopee-text { font-size: 0.9rem; line-height: 1.6; color: var(--text); }
     .epopee-nav { display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 
+    /* Sommaire Épopée */
+    .sommaire-modal {
+      position: fixed; inset: 54px 0 0 0; z-index: 50;
+      background: rgba(3, 6, 13, 0.96); backdrop-filter: blur(22px);
+      display: none; flex-direction: column; padding: 20px; overflow-y: auto;
+    }
+    .sommaire-modal.open { display: flex; }
+    .sommaire-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sommaire-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .sommaire-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      background: rgba(255,255,255,0.025); cursor: pointer; text-align: left;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .sommaire-item:hover { border-color: rgba(231,194,125,0.5); background: rgba(255,255,255,0.05); }
+    .sommaire-item.current { border-color: var(--gold); background: rgba(231,194,125,0.14); }
+    .sommaire-item .chap-num { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--gold); }
+    .sommaire-item .chap-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: #fff; margin: 2px 0 4px; }
+    .sommaire-item .chap-sub { font-size: 0.72rem; color: var(--muted); }
+
+    .drawer-nav-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+    .drawer-nav-btn {
+      appearance: none; border: 1px solid var(--border-soft); background: rgba(255,255,255,0.025);
+      color: var(--text); border-radius: 10px; padding: 8px 11px; text-align: left;
+      font-size: 0.78rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-nav-btn:hover { border-color: rgba(231,194,125,0.45); background: rgba(255,255,255,0.06); }
+    .drawer-nav-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(231,194,125,0.12); }
+
     .sys-banner {
       position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60;
       background: rgba(127, 29, 29, 0.95); border: 1px solid rgba(254, 202, 202, 0.45);
@@ -321,6 +351,7 @@
       <span class="brand-sub" id="active-view-name">Sagittarius A*</span>
     </div>
     <div class="top-actions">
+      <button class="btn" id="btn-play-pause" title="Lecture / Pause">❚❚</button>
       <button class="btn" id="btn-mode">Atlas</button>
       <button class="btn" id="btn-catalogue">Cartes</button>
       <button class="btn" id="btn-dossier">Fiche</button>
@@ -335,6 +366,7 @@
     <h3>Affichage & Couches</h3>
     <div class="toggle-row"><span>Étiquettes 3D</span><input type="checkbox" id="opt-labels" checked /></div>
     <div class="toggle-row"><span>Constellations</span><input type="checkbox" id="opt-constellations" checked /></div>
+    <div class="toggle-row"><span>Orbites & repères (10%)</span><input type="checkbox" id="opt-orbits" checked /></div>
     <div class="toggle-row"><span>Bras & poussière galactique</span><input type="checkbox" id="opt-arms" checked /></div>
     <div class="toggle-row"><span>Bloom cinématographique</span><input type="checkbox" id="opt-bloom" checked /></div>
     <div class="toggle-row"><span>Lumières urbaines Terre</span><input type="checkbox" id="opt-night" checked /></div>
@@ -344,6 +376,12 @@
     </div>
 
 
+
+    <h3>Parties & Échelles</h3>
+    <div class="drawer-nav-list" id="drawer-views"></div>
+
+    <h3>Actes de l’Épopée</h3>
+    <div class="drawer-nav-list" id="drawer-acts"></div>
 
     <h3>Légende de certitude</h3>
     <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:0.74rem;">
@@ -383,6 +421,18 @@
     </div>
   </div>
 
+  <section class="sommaire-modal" id="sommaire-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:1.9rem;">Sommaire de l’Épopée</h2>
+        <div id="sommaire-pos" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--gold);"></div>
+      </div>
+      <button class="btn" id="btn-close-sommaire">Fermer</button>
+    </div>
+    <div class="sommaire-acts" id="sommaire-acts"></div>
+    <div class="sommaire-grid" id="sommaire-grid"></div>
+  </section>
+
   <div class="epopee-bar" id="epopee-bar">
     <div class="epopee-progress"><div id="epopee-progress-fill"></div></div>
     <div class="epopee-meta">
@@ -392,7 +442,8 @@
     <div class="epopee-text" id="epopee-text"></div>
     <div class="epopee-nav">
       <button class="btn" id="btn-prev-chap">← Précédent</button>
-      <div style="display:flex;gap:6px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn" id="btn-sommaire">Sommaire</button>
         <button class="btn" id="btn-replay-trailer">Titre cinéma</button>
         <button class="btn" id="btn-open-chap-dossier">Fiche</button>
       </div>
@@ -654,6 +705,69 @@
         seen: 'Voyager 2 et grands observatoires.',
         symbol: 'Poséidon — l’abîme bleu.'
       },
+      kuiper: {
+        id: 'kuiper', name: 'Ceinture de Kuiper', category: 'Confins & Nuages', view: 'oort',
+        certainty: 'Mesuré', lightTime: '4 h → 7 h', pos: [0, 0, 12.2], color: '#7dd3fc',
+        summary: 'Disque circumsolaire de corps glacés au-delà de Neptune (30 à 50 ua), vestige de la formation du Système solaire.',
+        stats: { Distance: '30–50 ua', Inclinaison: 'Faible', Objets: '100 000+ >100 km', Corps_roi: 'Pluton / Éris' },
+        anatomy: 'Riche en glaces d’eau, de méthane et d’ammoniac, sculptée par les résonances gravitationnelles de Neptune.',
+        seen: 'Relevés optiques à grand champ et survol d’Arrokoth par New Horizons.',
+        symbol: 'L’anneau de mémoire — les archives intactes d’avant la Terre.'
+      },
+      heliopause: {
+        id: 'heliopause', name: 'Héliopause', category: 'Confins & Nuages', view: 'oort',
+        certainty: 'Mesuré', lightTime: '~16 h 30 min', pos: [-16, 0, 0], color: '#93c5fd',
+        summary: 'Frontière magnétique où le vent solaire cède le pas au milieu interstellaire, franchie par Voyager 1 et 2.',
+        stats: { Distance: '~120 ua', Vitesse_vent: 'Chute brutale', Sondes: 'Voyager 1 & 2', Épaisseur: 'Variable' },
+        anatomy: 'Zone de choc terminal, héliogaine turbulente puis pause magnétique face au gaz interstellaire.',
+        seen: 'Mesures in situ du plasma et du champ magnétique par Voyager 1 (2012) et Voyager 2 (2018).',
+        symbol: 'La membrane — le dernier souffle de notre étoile.'
+      },
+      oortCloud: {
+        id: 'oortCloud', name: 'Nuage d’Oort', category: 'Confins & Nuages', view: 'oort',
+        certainty: 'Déduit', lightTime: '1 mois → 1,5 an', pos: [0, 26, 0], color: '#bae6fd',
+        summary: 'Immense réservoir sphérique de comètes à longue période enveloppant le Système solaire jusqu’à ~100 000 ua.',
+        stats: { Rayon_int: '~2 000 ua', Rayon_ext: '~100 000 ua', Forme: 'Sphérique', Comètes: '~10¹²' },
+        anatomy: 'Noyaux glacés très faiblement liés au Soleil, perturbés par les marées galactiques et le passage d’étoiles voisines.',
+        seen: 'Déduit des orbites paraboliques des comètes à longue période.',
+        symbol: 'Le sanctuaire — la sphère silencieuse où dorment les messagères de glace.'
+      },
+      armPerseus: {
+        id: 'armPerseus', name: 'Bras de Persée', category: 'Bras & Étoiles', view: 'galaxy',
+        certainty: 'Mesuré', lightTime: '~6 400 ans', pos: [-28, 0.5, -18], color: '#60a5fa',
+        summary: 'L’un des deux bras spiraux majeurs de la Voie lactée, riche en nébuleuses et en jeunes amas bleus.',
+        stats: { Distance: '~6 400 al', Type: 'Bras majeur', Gaz: 'H I / CO', Étoiles: 'O / B jeunes' },
+        anatomy: 'Onde de densité où le gaz interstellaire se comprime pour former de nouvelles générations d’étoiles.',
+        seen: 'Radioastronomie (CO, H I) et parallaxes maser VLBI.',
+        symbol: 'Persée — l’arche bleue qui encadre notre horizon extérieur.'
+      },
+      armScutum: {
+        id: 'armScutum', name: 'Bras Écu–Centaure', category: 'Bras & Étoiles', view: 'galaxy',
+        certainty: 'Mesuré', lightTime: '~13 000 ans', pos: [22, 0.4, -14], color: '#93c5fd',
+        summary: 'Second bras spiral majeur, relié à l’extrémité proche de la barre centrale galactique.',
+        stats: { Distance: '~13 000 al', Type: 'Bras majeur', Amas: 'RSGC1 / RSGC2', Poussière: 'Dense' },
+        anatomy: 'Abrite certaines des supergéantes rouges les plus massives connues de la galaxie.',
+        seen: 'Relevés infrarouges (GLIMPSE / Spitzer) et Gaia.',
+        symbol: 'L’Écu — la colonne dorée du centre galactique.'
+      },
+      armSagittarius: {
+        id: 'armSagittarius', name: 'Bras du Sagittaire', category: 'Bras & Étoiles', view: 'galaxy',
+        certainty: 'Mesuré', lightTime: '~5 500 ans', pos: [14, 0.3, 20], color: '#a5b4fc',
+        summary: 'Bras spiral secondaire situé vers l’intérieur par rapport au Soleil, ponctué de nébuleuses célèbres (Lagune, Carène).',
+        stats: { Distance: '~5 500 al', Type: 'Bras mineur', Nébuleuses: 'M8, M16, M20', Direction: 'Centre' },
+        anatomy: 'Ruban d’hydrogène ionisé et d’amas ouverts illuminant la bande d’été de la Voie lactée.',
+        seen: 'Astrométrie Gaia DR3 et raies H-alpha.',
+        symbol: 'Sagittaire — le fleuve d’or qui mène au noyau.'
+      },
+      armOrion: {
+        id: 'armOrion', name: 'Éperon d’Orion–Cygne', category: 'Bras & Étoiles', view: 'orion',
+        certainty: 'Mesuré', lightTime: '~0 → 5 000 ans', pos: [-4, 0.2, 24], color: '#e7c27d',
+        summary: 'Petit bras spiral local long d’environ 10 000 années-lumière où réside notre Système solaire.',
+        stats: { Longueur: '~10 000 al', Largeur: '~3 500 al', Position: 'Bord interne', Étoiles: 'Soleil, Bételgeuse' },
+        anatomy: 'Pont stellaire entre le bras du Sagittaire et celui de Persée, riche en nuages moléculaires locaux.',
+        seen: 'Cartographie 3D haute précision par Gaia DR3.',
+        symbol: 'Orion — notre rue natale dans la cité galactique.'
+      },
       andromeda: {
         id: 'andromeda', name: 'Andromède (M31)', category: 'Galaxies & Trou noir', view: 'localGroup',
         certainty: 'Mesuré', lightTime: '2,54M ans', pos: [-38, 9, -46], color: '#93c5fd',
@@ -662,6 +776,51 @@
         anatomy: 'Bulbe lumineux, bras spiraux riches en gaz et anneau de poussière.',
         seen: 'Céphéides (Hubble) et relevés infrarouges.',
         symbol: 'Andromède — le miroir lointain.'
+      },
+      s2: {
+        id: 's2', name: 'Étoile S2 (S0-2)', category: 'Galaxies & Trou noir', view: 'sgrA',
+        certainty: 'Mesuré', lightTime: '~26 673 ans', pos: [-2.1, 0, 0], color: '#e8f4ff',
+        summary: 'Étoile massive de séquence principale (type B) qui boucle son orbite autour de Sagittarius A* en 16,05 ans.',
+        stats: { Période: '16,05 ans', Péricentre: '~120 ua', Vitesse_max: '~7 650 km/s', Masse: '~14 M☉' },
+        anatomy: 'Sonde gravitationnelle naturelle révélant le redshift relativiste et la précession de Schwarzschild.',
+        seen: 'Astrométrie Keck, VLT/GRAVITY et spectroscopie.',
+        symbol: 'La danseuse — l’étoile qui éprouve la courbure.'
+      },
+      accretionDisk: {
+        id: 'accretionDisk', name: 'Disque d’accrétion', category: 'Galaxies & Trou noir', view: 'sgrA',
+        certainty: 'Modélisé', lightTime: '~26 673 ans', pos: [0, 0, 0], color: '#fbbf24',
+        summary: 'Gaz surchauffé et magnétisé spiralant vers Sagittarius A*, amplifié par effet Doppler relativiste.',
+        stats: { Temp_plasma: '10¹⁰ K', Effet: 'Doppler asym.', Émission: 'Radio / IR / X', Variabilité: 'Minutes' },
+        anatomy: 'Côté approchant plus brillant et plus bleu-décalé ; côté fuyant atténué.',
+        seen: 'Modélisation GRMHD et observations EHT / GRAVITY.',
+        symbol: 'L’anneau de braise — la matière avant l’oubli.'
+      },
+      photonRing: {
+        id: 'photonRing', name: 'Anneau de photons', category: 'Galaxies & Trou noir', view: 'sgrA',
+        certainty: 'Déduit', lightTime: '~26 673 ans', pos: [0, 0, 0], color: '#ffefd2',
+        summary: 'Halo lumineux dévié gravitationnellement autour de l’ombre du trou noir, traçant la sphère des photons.',
+        stats: { Rayon_ombre: '≈ 2,6 R_s', Déviation: 'Lentille forte', Contraste: 'Bord net', Régime: 'Champ fort' },
+        anatomy: 'Trajectoires lumineuses bouclant une ou plusieurs fois avant d’atteindre l’observateur.',
+        seen: 'Interférométrie VLBI à très longue base.',
+        symbol: 'La couronne d’ombre — la frontière du visible.'
+      },
+      m33: {
+        id: 'm33', name: 'Galaxie du Triangle (M33)', category: 'Galaxies & Trou noir', view: 'localGroup',
+        certainty: 'Mesuré', lightTime: '2,73M ans', pos: [-54, -4, -36], color: '#38bdf8',
+        summary: 'Troisième plus grande galaxie spirale du Groupe local, compagne probable d’Andromède.',
+        stats: { Distance: '2,73M al', Étoiles: '~40 Md', Type: 'Spirale SA(s)cd', H_II: 'NGC 604' },
+        anatomy: 'Disque riche en régions de formation stellaire et bras ouverts.',
+        seen: 'Relevés optiques, radio H I et Hubble.',
+        symbol: 'Le Triangle — l’équerre boréale.'
+      },
+      lmc: {
+        id: 'lmc', name: 'Grand Nuage de Magellan', category: 'Galaxies & Trou noir', view: 'localGroup',
+        certainty: 'Mesuré', lightTime: '163 000 ans', pos: [11, -6, 12], color: '#fef08a',
+        summary: 'Galaxie naine irrégulière satellite de la Voie lactée, abritant la nébuleuse de la Tarentule.',
+        stats: { Distance: '163 000 al', Masse: '~1,38×10¹¹ M☉', Type: 'Irrégulière', Satellite: 'Voie lactée' },
+        anatomy: 'Pont de gaz et d’étoiles relié au Petit Nuage de Magellan.',
+        seen: 'Observation australe et Gaia.',
+        symbol: 'L’aile australe — le phare du ciel du Sud.'
       }
     };
 
@@ -734,7 +893,7 @@
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.34, 0.72, 0.72
+      0.28, 0.62, 0.78
     );
     composer.addPass(bloomPass);
 
@@ -877,8 +1036,11 @@
         void main() {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
-          float a = pow(smoothstep(0.5, 0.02, d), 1.6);
-          gl_FragColor = vec4(vColor * 1.15, a * 0.9);
+          float core = smoothstep(0.18, 0.0, d);
+          float halo = pow(smoothstep(0.5, 0.0, d), 2.8) * 0.58;
+          float a = clamp(core + halo, 0.0, 1.0);
+          vec3 col = mix(vColor, vec3(1.0), core * 0.65);
+          gl_FragColor = vec4(col * 1.18, a * 0.92);
         }
       `
     });
@@ -939,14 +1101,20 @@
     );
     groups.sgrA.add(lensArc);
 
+    const orbitHelpers = [];
     const s2Pts = [];
     for (let i = 0; i <= 140; i++) {
       const t = (i / 140) * Math.PI * 2;
       s2Pts.push(new THREE.Vector3(Math.cos(t) * 6.4 - 2.1, Math.sin(t) * 1.5, Math.sin(t) * 3.9));
     }
-    groups.sgrA.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(s2Pts), new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.42 })));
-    const s2Star = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0xe8f4ff }));
-    groups.sgrA.add(s2Star);
+    const s2Orbit = new THREE.Line(new THREE.BufferGeometry().setFromPoints(s2Pts), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.10 }));
+    groups.sgrA.add(s2Orbit); orbitHelpers.push(s2Orbit);
+    const s2Star = new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 18), new THREE.MeshBasicMaterial({ color: 0xe8f4ff }));
+    s2Star.userData.objId = 's2'; groups.sgrA.add(s2Star); markerMeshes.push(s2Star);
+    diskMain.userData.objId = 'accretionDisk'; markerMeshes.push(diskMain);
+    lensArc.userData.objId = 'photonRing'; markerMeshes.push(lensArc);
+    const sgrAHit = new THREE.Mesh(new THREE.SphereGeometry(2.15, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
+    sgrAHit.userData.objId = 'sgrA'; groups.sgrA.add(sgrAHit); markerMeshes.push(sgrAHit);
 
     // 2. Milky Way
     const mwCount = 16000;
@@ -998,14 +1166,14 @@
       new THREE.ShaderMaterial({
         transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
         vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
-        fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float d=max(dot(vN,vV),0.0); float g=pow(d,2.4); gl_FragColor=vec4(vec3(1.0,0.78,0.42)*1.25, g*0.65); }`
+        fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float d=max(dot(vN,vV),0.0); float g=pow(d,2.4); gl_FragColor=vec4(vec3(1.0,0.85,0.58)*0.95, g*0.18); }`
       })
     );
     groups.orion.add(orionSunGlow);
     // Anneaux de distance locale (1000 al, 3000 al, 6000 al)
-    [6, 12, 18].forEach((rad, i) => {
-      const rMesh = new THREE.Mesh(new THREE.RingGeometry(rad, rad + 0.06, 128), new THREE.MeshBasicMaterial({ color: 0x7cc4ff, side: THREE.DoubleSide, transparent: true, opacity: 0.24 - i * 0.05 }));
-      rMesh.rotation.x = -Math.PI / 2; groups.orion.add(rMesh);
+    [6, 12, 18].forEach((rad) => {
+      const rMesh = new THREE.Mesh(new THREE.RingGeometry(rad - 0.015, rad + 0.015, 128), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.10 }));
+      rMesh.rotation.x = -Math.PI / 2; groups.orion.add(rMesh); orbitHelpers.push(rMesh);
     });
     // Nuage de l'éperon d'Orion
     const orCount = 2600, orPos = new Float32Array(orCount * 3), orCol = new Float32Array(orCount * 3);
@@ -1036,10 +1204,11 @@
       const m = new THREE.Mesh(new THREE.SphereGeometry(om.s, 20, 20), new THREE.MeshBasicMaterial({ color: OBJECTS[om.id].color }));
       m.position.set(...om.p); m.userData.objId = om.id;
       groups.orion.add(m); markerMeshes.push(m);
-      groups.orion.add(new THREE.Line(
+      const oLine = new THREE.Line(
         new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(...om.p)]),
-        new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.22 })
-      ));
+        new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.10 })
+      );
+      groups.orion.add(oLine); orbitHelpers.push(oLine);
     });
 
     // 4. Solar & 1:1
@@ -1048,15 +1217,15 @@
     const solarSun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 48, 48), new THREE.MeshBasicMaterial({ color: 0xfcd34d }));
     solarSun.userData.objId = 'sun'; groups.solar.add(solarSun); markerMeshes.push(solarSun);
     solarMeshes.sun = solarSun;
-    solarSun.add(makeGlowSprite('#fbbf24', 0.9, 11.5));
+    solarSun.add(makeGlowSprite('#ffe8b3', 0.16, 4.6));
     [
       { id: 'mercury', r: 4.2, size: 0.24 }, { id: 'venus', r: 6.4, size: 0.44 },
       { id: 'earth', r: 9.0, size: 0.5 }, { id: 'mars', r: 12.0, size: 0.36 },
       { id: 'jupiter', r: 17.5, size: 1.35 }, { id: 'saturn', r: 23.5, size: 1.1 },
       { id: 'uranus', r: 29.0, size: 0.78 }, { id: 'neptune', r: 34.0, size: 0.75 }
     ].forEach((p) => {
-      const orb = new THREE.Mesh(new THREE.RingGeometry(p.r - 0.04, p.r + 0.04, 108), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.14 }));
-      orb.rotation.x = -Math.PI / 2; groups.solar.add(orb);
+      const orb = new THREE.Mesh(new THREE.RingGeometry(p.r - 0.018, p.r + 0.018, 128), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.10 }));
+      orb.rotation.x = -Math.PI / 2; groups.solar.add(orb); orbitHelpers.push(orb);
       const mesh = new THREE.Mesh(
         new THREE.SphereGeometry(p.size, 32, 32),
         new THREE.MeshStandardMaterial({ map: makeProcTexture(p.id), roughness: 0.72, metalness: 0.05 })
@@ -1129,16 +1298,11 @@
     s11Bodies.forEach((b, idx) => {
       const r = b.au * AU_UNIT;
       const orb = new THREE.Mesh(
-        new THREE.RingGeometry(r - 0.55, r + 0.55, 160),
-        new THREE.MeshBasicMaterial({
-          color: b.color,
-          side: THREE.DoubleSide,
-          transparent: true,
-          opacity: b.id === 'earth' ? 0.38 : 0.15
-        })
+        new THREE.RingGeometry(r - 0.18, r + 0.18, 160),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.10 })
       );
       orb.rotation.x = -Math.PI / 2;
-      groups.scale11.add(orb);
+      groups.scale11.add(orb); orbitHelpers.push(orb);
 
       const x = Math.cos(b.angle) * r;
       const z = Math.sin(b.angle) * r;
@@ -1153,39 +1317,41 @@
 
       // Tige de repère verticale discrète pour lecture rapide
       const stemY = (idx % 2 === 0 ? 1 : -1) * 4.5;
-      groups.scale11.add(new THREE.Line(
+      const sStem = new THREE.Line(
         new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, 0, z), new THREE.Vector3(x, stemY, z)]),
-        new THREE.LineBasicMaterial({ color: b.color, transparent: true, opacity: 0.35 })
-      ));
+        new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.10 })
+      );
+      groups.scale11.add(sStem); orbitHelpers.push(sStem);
     });
 
     // Axe gradué de référence jusqu'à Neptune (30,05 ua)
-    groups.scale11.add(new THREE.Line(
+    const s11Axis = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(30.05 * AU_UNIT, 0, 0)]),
-      new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.25 })
-    ));
+      new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.10 })
+    );
+    groups.scale11.add(s11Axis); orbitHelpers.push(s11Axis);
 
     // 5. Oort & Kuiper (Refonte cinématographique sans wireframe)
     const oortSun = new THREE.Mesh(new THREE.SphereGeometry(0.65, 24, 24), new THREE.MeshBasicMaterial({ color: 0xfff3d1 }));
     oortSun.userData.objId = 'sun'; groups.oort.add(oortSun); markerMeshes.push(oortSun);
-    oortSun.add(makeGlowSprite('#fbbf24', 0.9, 5.2));
+    oortSun.add(makeGlowSprite('#ffe8b3', 0.18, 1.8));
 
     // Anneaux internes subtils (repères 10 ua, 20 ua)
     [2.6, 4.9].forEach((rr) => {
       const rIn = new THREE.Mesh(
-        new THREE.RingGeometry(rr - 0.015, rr + 0.015, 96),
-        new THREE.MeshBasicMaterial({ color: 0x94a3b8, side: THREE.DoubleSide, transparent: true, opacity: 0.14 })
+        new THREE.RingGeometry(rr - 0.012, rr + 0.012, 96),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.10 })
       );
       rIn.rotation.x = -Math.PI / 2;
-      groups.oort.add(rIn);
+      groups.oort.add(rIn); orbitHelpers.push(rIn);
     });
 
     // Orbite fine de Neptune (repère 30 ua)
     const nepRing = new THREE.Mesh(
-      new THREE.RingGeometry(7.24, 7.31, 128),
-      new THREE.MeshBasicMaterial({ color: 0x60a5fa, side: THREE.DoubleSide, transparent: true, opacity: 0.48 })
+      new THREE.RingGeometry(7.265, 7.295, 128),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.10 })
     );
-    nepRing.rotation.x = -Math.PI / 2; groups.oort.add(nepRing);
+    nepRing.rotation.x = -Math.PI / 2; groups.oort.add(nepRing); orbitHelpers.push(nepRing);
 
     const oortNep = new THREE.Mesh(
       new THREE.SphereGeometry(0.38, 24, 24),
@@ -1249,12 +1415,18 @@
     // Légers arcs de repère géométriques de l'héliopause (sans maillage dense)
     [0, Math.PI / 2].forEach((rotY) => {
       const arc = new THREE.Mesh(
-        new THREE.RingGeometry(16.15, 16.22, 128),
-        new THREE.MeshBasicMaterial({ color: 0x7cc4ff, side: THREE.DoubleSide, transparent: true, opacity: 0.12 })
+        new THREE.RingGeometry(16.17, 16.20, 128),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.10 })
       );
       arc.rotation.y = rotY;
-      groups.oort.add(arc);
+      groups.oort.add(arc); orbitHelpers.push(arc);
     });
+    const kpHit = new THREE.Mesh(new THREE.SphereGeometry(1.6, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
+    kpHit.position.set(0, 0, 12.2); kpHit.userData.objId = 'kuiper'; groups.oort.add(kpHit); markerMeshes.push(kpHit);
+    const hpHit = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
+    hpHit.position.set(-16.2, 0, 0); hpHit.userData.objId = 'heliopause'; groups.oort.add(hpHit); markerMeshes.push(hpHit);
+    const ocHit = new THREE.Mesh(new THREE.SphereGeometry(3.2, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
+    ocHit.position.set(0, 26, 0); ocHit.userData.objId = 'oortCloud'; groups.oort.add(ocHit); markerMeshes.push(ocHit);
 
     // 6. Local Group (galaxies spirales denses + bulbes + halos + satellites M33, LMC, SMC, M32)
     function buildSpiralGalaxy(count, radius, arms, coreHex, outerHex, bulgeScale) {
@@ -1334,10 +1506,11 @@
         -46 * u - Math.sin(u * Math.PI) * 2.5
       ));
     }
-    groups.localGroup.add(new THREE.Line(
+    const bridgeLine = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(bridgePts),
-      new THREE.LineBasicMaterial({ color: 0xe7c27d, transparent: true, opacity: 0.34 })
-    ));
+      new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.10 })
+    );
+    groups.localGroup.add(bridgeLine); orbitHelpers.push(bridgeLine);
 
     // Poussière / halo diffus du Groupe local
     const lgHaloCount = 2400, lgHaloPos = new Float32Array(lgHaloCount * 3), lgHaloCol = new Float32Array(lgHaloCount * 3);
@@ -1354,7 +1527,11 @@
     lgHaloGeo.setAttribute('color', new THREE.BufferAttribute(lgHaloCol, 3));
     groups.localGroup.add(new THREE.Points(lgHaloGeo, starShader));
 
-    markerMeshes.push(mwHit, m31Hit);
+    const m33Hit = new THREE.Mesh(new THREE.SphereGeometry(3.2, 14, 14), new THREE.MeshBasicMaterial({ visible: false }));
+    m33Hit.position.set(-54, -4, -36); m33Hit.userData.objId = 'm33'; groups.localGroup.add(m33Hit);
+    const lmcHit = new THREE.Mesh(new THREE.SphereGeometry(2.6, 14, 14), new THREE.MeshBasicMaterial({ visible: false }));
+    lmcHit.position.set(11, -6, 12); lmcHit.userData.objId = 'lmc'; groups.localGroup.add(lmcHit);
+    markerMeshes.push(mwHit, m31Hit, m33Hit, lmcHit);
 
     // Docks & Subdock (declared before Inspector PBR to avoid TDZ)
     const dock = document.getElementById('dock');
@@ -1425,6 +1602,7 @@
         ));
         cloudMesh = null;
         renderSubdock();
+      if (typeof renderDrawerNav === 'function') renderDrawerNav();
         return;
       }
 
@@ -1516,6 +1694,7 @@
         groups.inspector.add(ring);
       }
       renderSubdock();
+      if (typeof renderDrawerNav === 'function') renderDrawerNav();
     }
     rebuildInspectorPlanet();
 
@@ -1565,6 +1744,7 @@
       const veil = document.getElementById('scene-veil');
       if (veil) { veil.classList.add('active'); setTimeout(() => veil.classList.remove('active'), 320); }
       renderSubdock();
+      if (typeof renderDrawerNav === 'function') renderDrawerNav();
       if (objId && OBJECTS[objId]) openDossier(objId, false);
       const scaleMap = {
         sgrA: 'Échelle : ~26 673 al · Rayon de Schwarzschild ≈ 12,3M km',
@@ -1616,7 +1796,7 @@
     const catEl = document.getElementById('catalogue');
     let catFilter = 'Tous';
     function renderCatalogue() {
-      const cats = ['Tous','Galaxies & Trou noir','Bras & Étoiles','Planètes & Lunes'];
+      const cats = ['Tous','Galaxies & Trou noir','Bras & Étoiles','Confins & Nuages','Planètes & Lunes'];
       const fWrap = document.getElementById('cat-filters'); fWrap.innerHTML = '';
       cats.forEach((c) => {
         const b = document.createElement('button'); b.className = 'btn' + (c === catFilter ? ' active' : '');
@@ -1624,26 +1804,65 @@
       });
       const grid = document.getElementById('cat-grid'); grid.innerHTML = '';
       Object.values(OBJECTS).filter((o) => catFilter === 'Tous' || o.category === catFilter).forEach((o) => {
-        const card = document.createElement('div'); card.className = 'cat-card';
-        const cvs = document.createElement('canvas'); cvs.width = 320; cvs.height = 120;
+        const card = document.createElement('div');
+        card.className = 'cat-card';
+        card.style.cursor = 'pointer';
+        card.onclick = () => { catEl.classList.remove('open'); openDossier(o.id, true); };
+
+        const thumb = document.createElement('div');
+        thumb.style.cssText = 'position:relative;width:100%;height:142px;overflow:hidden;background:#040711;';
+        const imgUrl = ['sun','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune'].includes(o.id)
+          ? `./textures/${o.id}_albedo.jpg` : null;
+
+        const cvs = document.createElement('canvas'); cvs.width = 400; cvs.height = 178;
+        cvs.style.cssText = 'width:100%;height:100%;display:block;';
         const ctx = cvs.getContext('2d');
-        ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, 320, 120);
-        const halo = ctx.createRadialGradient(160, 60, 12, 160, 60, 72);
-        halo.addColorStop(0, o.color); halo.addColorStop(1, 'rgba(5,8,17,0)');
-        ctx.fillStyle = halo; ctx.fillRect(0, 0, 320, 120);
-        const sph = ctx.createRadialGradient(148, 48, 4, 160, 60, 34);
-        sph.addColorStop(0, '#ffffff'); sph.addColorStop(0.28, o.color); sph.addColorStop(1, '#090d16');
-        ctx.fillStyle = sph; ctx.beginPath(); ctx.arc(160, 60, 32, 0, Math.PI * 2); ctx.fill();
-        card.appendChild(cvs);
+        const drawFallback = () => {
+          const bg = ctx.createRadialGradient(200, 89, 10, 200, 89, 190);
+          bg.addColorStop(0, o.color + '44'); bg.addColorStop(0.5, '#070c18'); bg.addColorStop(1, '#02040a');
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, 400, 178);
+          for (let i = 0; i < 40; i++) {
+            const sx = (Math.sin(i * 19.3 + o.name.length) * 0.5 + 0.5) * 400;
+            const sy = (Math.cos(i * 31.7 + o.name.length) * 0.5 + 0.5) * 178;
+            ctx.fillStyle = 'rgba(255,255,255,' + (0.15 + (i % 5) * 0.14) + ')';
+            ctx.fillRect(sx, sy, 1.5, 1.5);
+          }
+          const sph = ctx.createRadialGradient(184, 72, 6, 200, 89, 44);
+          sph.addColorStop(0, '#fffaf0'); sph.addColorStop(0.28, o.color); sph.addColorStop(1, '#060a14');
+          ctx.fillStyle = sph; ctx.beginPath(); ctx.arc(200, 89, 42, 0, Math.PI * 2); ctx.fill();
+        };
+        drawFallback();
+        if (imgUrl) {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = () => {
+            ctx.clearRect(0, 0, 400, 178);
+            ctx.fillStyle = '#03060f'; ctx.fillRect(0, 0, 400, 178);
+            const g = ctx.createRadialGradient(200, 89, 28, 200, 89, 110);
+            g.addColorStop(0, o.color + '55'); g.addColorStop(1, 'rgba(3,6,15,0)');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, 400, 178);
+            ctx.save();
+            ctx.beginPath(); ctx.arc(200, 89, 52, 0, Math.PI * 2); ctx.clip();
+            ctx.drawImage(im, 128, 37, 144, 104);
+            const sh = ctx.createRadialGradient(180, 68, 12, 200, 89, 56);
+            sh.addColorStop(0, 'rgba(255,255,255,0.18)'); sh.addColorStop(0.65, 'rgba(0,0,0,0.0)'); sh.addColorStop(1, 'rgba(0,0,0,0.68)');
+            ctx.fillStyle = sh; ctx.fillRect(140, 30, 120, 120);
+            ctx.restore();
+          };
+          im.src = imgUrl;
+        }
+        thumb.appendChild(cvs);
+        card.appendChild(thumb);
+
         const body = document.createElement('div'); body.className = 'cat-card-body';
         body.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${o.name}</strong><span class="badge ${o.certainty}">${o.certainty}</span></div>
-          <div style="font-size:0.72rem;color:var(--gold);font-family:'JetBrains Mono',monospace;">${o.lightTime}</div>
-          <div style="font-size:0.78rem;color:#cbd5e1;line-height:1.45;">${o.summary}</div>
-          <div class="cat-card-actions"><button class="btn active" data-act="3d">Explorer</button><button class="btn" data-act="doc">Fiche</button></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong>${o.name}</strong><span class="badge ${o.certainty}">${o.certainty}</span></div>
+          <div style="font-size:0.7rem;color:var(--gold);font-family:'JetBrains Mono',monospace;">${o.lightTime}</div>
+          <div style="font-size:0.78rem;color:#cbd5e1;line-height:1.48;">${o.summary}</div>
+          <div class="cat-card-actions"><button class="btn active" data-act="3d">Explorer en 3D</button><button class="btn" data-act="doc">Fiche</button></div>
         `;
-        body.querySelector('[data-act="3d"]').onclick = () => { catEl.classList.remove('open'); if (o.view === 'inspector') { currentInspectorId = o.id; rebuildInspectorPlanet(); } setView(o.view, o.id); };
-        body.querySelector('[data-act="doc"]').onclick = () => { catEl.classList.remove('open'); openDossier(o.id, true); };
+        body.querySelector('[data-act="3d"]').onclick = (e) => { e.stopPropagation(); catEl.classList.remove('open'); if (o.view === 'inspector') { currentInspectorId = o.id; rebuildInspectorPlanet(); } setView(o.view, o.id); };
+        body.querySelector('[data-act="doc"]').onclick = (e) => { e.stopPropagation(); catEl.classList.remove('open'); openDossier(o.id, true); };
         card.appendChild(body); grid.appendChild(card);
       });
     }
@@ -1694,7 +1913,88 @@
     document.getElementById('btn-close-cat').onclick = () => catEl.classList.remove('open');
     document.getElementById('btn-dossier').onclick = () => dossier.classList.contains('open') ? dossier.classList.remove('open') : openDossier(activeView === 'inspector' ? currentInspectorId : 'sgrA', true);
     document.getElementById('btn-close-dossier').onclick = () => dossier.classList.remove('open');
-    document.getElementById('btn-menu').onclick = () => document.getElementById('drawer').classList.toggle('open');
+    let isPlaying = true;
+    let simTime = 0;
+    const btnPlayPause = document.getElementById('btn-play-pause');
+    function syncPlayUI() {
+      btnPlayPause.textContent = isPlaying ? '❚❚' : '▶';
+      btnPlayPause.classList.toggle('active', !isPlaying);
+    }
+    btnPlayPause.onclick = () => { isPlaying = !isPlaying; syncPlayUI(); };
+
+    function renderDrawerNav() {
+      const vWrap = document.getElementById('drawer-views');
+      vWrap.innerHTML = '';
+      VIEWS.forEach((v) => {
+        const b = document.createElement('button');
+        b.className = 'drawer-nav-btn' + (activeView === v.id ? ' active' : '');
+        b.innerHTML = `<span>${v.label}</span><span style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;opacity:0.7;">→</span>`;
+        b.onclick = () => {
+          mode = 'atlas'; syncModeUI(); setView(v.id);
+          document.getElementById('drawer').classList.remove('open');
+        };
+        vWrap.appendChild(b);
+      });
+
+      const aWrap = document.getElementById('drawer-acts');
+      aWrap.innerHTML = '';
+      const acts = ['ACTE I', 'ACTE II', 'ACTE III', 'ACTE IV', 'ACTE V'];
+      acts.forEach((act) => {
+        const firstIdx = CHAPTERS_20.findIndex((c) => c.act === act);
+        const b = document.createElement('button');
+        const isCurAct = mode === 'epopee' && CHAPTERS_20[chapIndex].act === act;
+        b.className = 'drawer-nav-btn' + (isCurAct ? ' active' : '');
+        b.innerHTML = `<span>${act}</span><span style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;">Ch. ${firstIdx + 1}</span>`;
+        b.onclick = () => {
+          mode = 'epopee'; syncModeUI(); applyChapter(firstIdx, true);
+          document.getElementById('drawer').classList.remove('open');
+        };
+        aWrap.appendChild(b);
+      });
+    }
+
+    const sommaireModal = document.getElementById('sommaire-modal');
+    let sommaireActFilter = 'Tous';
+    function renderSommaire() {
+      const acts = ['Tous', 'ACTE I', 'ACTE II', 'ACTE III', 'ACTE IV', 'ACTE V'];
+      const fWrap = document.getElementById('sommaire-acts');
+      fWrap.innerHTML = '';
+      acts.forEach((a) => {
+        const b = document.createElement('button');
+        b.className = 'btn' + (sommaireActFilter === a ? ' active' : '');
+        b.textContent = a;
+        b.onclick = () => { sommaireActFilter = a; renderSommaire(); };
+        fWrap.appendChild(b);
+      });
+      const cur = CHAPTERS_20[chapIndex];
+      document.getElementById('sommaire-pos').textContent =
+        `Position actuelle : ${cur.act} · Chapitre ${String(chapIndex + 1).padStart(2, '0')} / 20 — ${cur.title}`;
+      const grid = document.getElementById('sommaire-grid');
+      grid.innerHTML = '';
+      CHAPTERS_20.forEach((ch, idx) => {
+        if (sommaireActFilter !== 'Tous' && ch.act !== sommaireActFilter) return;
+        const item = document.createElement('button');
+        item.className = 'sommaire-item' + (idx === chapIndex ? ' current' : '');
+        item.innerHTML = `
+          <div class="chap-num">${ch.act} · CH. ${String(idx + 1).padStart(2, '0')} / 20${idx === chapIndex ? ' · EN COURS' : ''}</div>
+          <div class="chap-title">${ch.title}</div>
+          <div class="chap-sub">${ch.constName} · ${ch.text.slice(0, 88)}…</div>
+        `;
+        item.onclick = () => {
+          sommaireModal.classList.remove('open');
+          applyChapter(idx, true);
+        };
+        grid.appendChild(item);
+      });
+    }
+
+    document.getElementById('btn-sommaire').onclick = () => { renderSommaire(); sommaireModal.classList.add('open'); };
+    document.getElementById('btn-close-sommaire').onclick = () => sommaireModal.classList.remove('open');
+
+    document.getElementById('btn-menu').onclick = () => {
+      renderDrawerNav();
+      document.getElementById('drawer').classList.toggle('open');
+    };
     const closeTrailer = () => document.getElementById('trailer-card').classList.remove('open');
     document.getElementById('btn-enter-scene').onclick = (e) => { e.stopPropagation(); closeTrailer(); };
     document.getElementById('trailer-card').onclick = closeTrailer;
@@ -1704,6 +2004,7 @@
     document.getElementById('btn-next-chap').onclick = () => applyChapter(chapIndex + 1, true);
 
     document.getElementById('opt-constellations').onchange = (e) => constGroup.visible = e.target.checked;
+    document.getElementById('opt-orbits').onchange = (e) => orbitHelpers.forEach((o) => o.visible = e.target.checked);
     document.getElementById('opt-arms').onchange = (e) => mwPoints.visible = e.target.checked;
     document.getElementById('opt-bloom').onchange = (e) => bloomPass.enabled = e.target.checked;
     document.getElementById('opt-night').onchange = (e) => {
@@ -1736,10 +2037,12 @@
     const viewLabels = {
       sgrA: [
         { id: 'sgrA', text: 'Sagittarius A*', cls: 'bh', pos: () => new THREE.Vector3(0, 2.8, 0) },
-        { id: 'sgrA', text: 'Étoile S2', cls: '', pos: () => s2Star.position.clone().add(new THREE.Vector3(0, 0.55, 0)) }
+        { id: 's2', text: 'Étoile S2', cls: '', pos: () => s2Star.position.clone().add(new THREE.Vector3(0, 0.65, 0)) },
+        { id: 'accretionDisk', text: 'Disque d’accrétion', cls: 'sun', pos: () => new THREE.Vector3(6.8, 0.6, 0) },
+        { id: 'photonRing', text: 'Anneau de photons', cls: '', pos: () => new THREE.Vector3(-3.6, 3.6, 0) }
       ],
-      galaxy: ['sgrA','sun','betelgeuse','deneb','etaCarinae','vyCanis','stephenson','muCephei'].map((k) => ({
-        id: k, text: OBJECTS[k].name, cls: k === 'sun' ? 'sun' : k === 'sgrA' ? 'bh' : '', pos: () => new THREE.Vector3(...OBJECTS[k].pos)
+      galaxy: ['sgrA','sun','betelgeuse','deneb','etaCarinae','vyCanis','stephenson','muCephei','armPerseus','armScutum','armSagittarius','armOrion'].map((k) => ({
+        id: k, text: OBJECTS[k].name, cls: k === 'sun' ? 'sun' : k === 'sgrA' ? 'bh' : (k.startsWith('arm') ? 'arm' : ''), pos: () => new THREE.Vector3(...OBJECTS[k].pos)
       })),
       orion: [
         { id: 'sun', text: 'Soleil', cls: 'sun', pos: () => new THREE.Vector3(0, 1.4, 0) },
@@ -1773,15 +2076,15 @@
       oort: [
         { id: 'sun', text: 'Soleil', cls: 'sun', pos: () => new THREE.Vector3(0, 1.5, 0) },
         { id: 'neptune', text: 'Neptune (30 ua)', cls: '', pos: () => new THREE.Vector3(7.28, 1.2, 0) },
-        { id: 'neptune', text: 'Ceinture de Kuiper', cls: '', pos: () => new THREE.Vector3(0, 1.2, 12.2) },
-        { id: 'neptune', text: 'Héliopause', cls: '', pos: () => new THREE.Vector3(-16, 1.5, 0) },
-        { id: 'neptune', text: 'Nuage d’Oort', cls: '', pos: () => new THREE.Vector3(0, 26, 0) }
+        { id: 'kuiper', text: 'Ceinture de Kuiper', cls: '', pos: () => new THREE.Vector3(0, 1.2, 12.2) },
+        { id: 'heliopause', text: 'Héliopause (~120 ua)', cls: '', pos: () => new THREE.Vector3(-16.2, 1.5, 0) },
+        { id: 'oortCloud', text: 'Nuage d’Oort', cls: '', pos: () => new THREE.Vector3(0, 26, 0) }
       ],
       localGroup: [
-        { id: 'sgrA', text: 'Voie lactée', cls: 'sun', pos: () => new THREE.Vector3(0, 3.8, 0) },
+        { id: 'sgrA', text: 'Voie lactée', cls: 'sun', pos: () => new THREE.Vector3(0, 4.2, 0) },
         { id: 'andromeda', text: 'Andromède (M31)', cls: '', pos: () => new THREE.Vector3(-38, 15.0, -46) },
-        { id: 'andromeda', text: 'Triangle (M33)', cls: '', pos: () => new THREE.Vector3(-54, -1.0, -36) },
-        { id: 'sgrA', text: 'Grand Nuage de Magellan', cls: '', pos: () => new THREE.Vector3(11, -3.5, 12) }
+        { id: 'm33', text: 'Triangle (M33)', cls: '', pos: () => new THREE.Vector3(-54, -0.8, -36) },
+        { id: 'lmc', text: 'Grand Nuage de Magellan', cls: '', pos: () => new THREE.Vector3(11, -3.2, 12) }
       ],
       inspector: []
     };
@@ -1840,7 +2143,9 @@
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
+      const dt = clock.getDelta();
+      if (isPlaying) simTime += dt;
+      const t = simTime;
       diskUniforms.uTime.value = t;
       sunUniforms.uTime.value = t;
       lensArc.rotation.z = Math.sin(t * 0.12) * 0.04;
