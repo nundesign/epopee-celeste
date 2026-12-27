@@ -335,6 +335,25 @@
       color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 0.78rem;
       display: none; max-width: calc(100vw - 24px);
     }
+
+    .ico { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; flex-shrink: 0; }
+    .dv-wrap { margin: 12px 0 6px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-soft); }
+    .dv-title { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .dv-row { margin-bottom: 7px; }
+    .dv-row:last-child { margin-bottom: 0; }
+    .dv-label { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); margin-bottom: 3px; font-family: 'JetBrains Mono', monospace; }
+    .dv-track { height: 5px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .dv-fill { height: 100%; border-radius: 999px; transition: width 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .epopee-scale { display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted); }
+    .epopee-scale-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.1); border-radius: 999px; position: relative; }
+    .epopee-scale-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 8px; height: 8px; border-radius: 999px; background: var(--gold); box-shadow: 0 0 10px var(--gold); transition: left 0.55s cubic-bezier(0.22,1,0.36,1); }
+
+    .dossier-hero { position: relative; width: 100%; height: 192px; border-radius: 12px; overflow: hidden; margin-bottom: 14px; border: 1px solid var(--border); background: radial-gradient(circle at 50% 45%, rgba(124,196,255,0.16), rgba(4,7,14,0.96)); }
+    .dossier-hero img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.45s ease; }
+    .dossier-hero img.loaded { opacity: 1; }
+    .dossier-hero-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 12px 8px; background: linear-gradient(to top, rgba(3,5,10,0.92), rgba(3,5,10,0)); font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .dossier-hero-cap span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dossier-hero-badge { color: var(--gold); flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -435,6 +454,11 @@
 
   <div class="epopee-bar" id="epopee-bar">
     <div class="epopee-progress"><div id="epopee-progress-fill"></div></div>
+    <div class="epopee-scale">
+      <span>1 s-lum</span>
+      <div class="epopee-scale-bar"><div class="epopee-scale-dot" id="epopee-scale-dot" style="left:90%;"></div></div>
+      <span>3M al</span>
+    </div>
     <div class="epopee-meta">
       <span id="epopee-chap">CHAPITRE 01 / 20</span>
       <span id="epopee-const">Constellation : L'Aurore</span>
@@ -551,6 +575,76 @@
     }
 
     // Data
+
+    const PHOTO_SOURCES = {
+      sgrA: { query: 'Sagittarius A* black hole Event Horizon Telescope', credit: 'EHT Collaboration', fallbackTex: null },
+      sun: { query: 'Sun solar flare SDO NASA', credit: 'NASA / SDO', fallbackTex: './textures/sun_albedo.jpg' },
+      betelgeuse: { query: 'Betelgeuse ALMA ESO', credit: 'ESO / ALMA', fallbackTex: null },
+      deneb: { query: 'North America Nebula Cygnus Deneb', credit: 'NASA / ESA', fallbackTex: null },
+      etaCarinae: { query: 'Eta Carinae Hubble', credit: 'NASA / ESA / Hubble', fallbackTex: null },
+      vyCanis: { query: 'VY Canis Majoris Hubble', credit: 'NASA / ESA', fallbackTex: null },
+      stephenson: { query: 'RSGC1 star cluster infrared', credit: '2MASS / Spitzer', fallbackTex: null },
+      muCephei: { query: 'Mu Cephei Herschel star', credit: 'ESA / Herschel', fallbackTex: null },
+      earth: { query: 'Earth Blue Marble NASA', credit: 'NASA', fallbackTex: './textures/earth_albedo.jpg' },
+      moon: { query: 'Moon craters NASA LRO', credit: 'NASA / LRO', fallbackTex: './textures/moon_albedo.jpg' },
+      mars: { query: 'Mars surface NASA Viking', credit: 'NASA / JPL', fallbackTex: './textures/mars_albedo.jpg' },
+      jupiter: { query: 'Jupiter Juno NASA', credit: 'NASA / JPL / Juno', fallbackTex: './textures/jupiter_albedo.jpg' },
+      saturn: { query: 'Saturn Cassini rings NASA', credit: 'NASA / JPL / Cassini', fallbackTex: './textures/saturn_albedo.jpg' },
+      mercury: { query: 'Mercury MESSENGER NASA', credit: 'NASA / MESSENGER', fallbackTex: './textures/mercury_albedo.jpg' },
+      venus: { query: 'Venus Magellan radar NASA', credit: 'NASA / Magellan', fallbackTex: './textures/venus_albedo.jpg' },
+      uranus: { query: 'Uranus Voyager 2 NASA', credit: 'NASA / Voyager 2', fallbackTex: './textures/uranus_albedo.jpg' },
+      neptune: { query: 'Neptune Voyager 2 NASA', credit: 'NASA / Voyager 2', fallbackTex: './textures/neptune_albedo.jpg' },
+      kuiper: { query: 'Arrokoth New Horizons NASA', credit: 'NASA / JHUAPL / SwRI', fallbackTex: null },
+      heliopause: { query: 'Voyager heliosphere NASA', credit: 'NASA / JPL', fallbackTex: null },
+      oortCloud: { query: 'Comet Hale-Bopp Oort cloud', credit: 'NASA / ESA', fallbackTex: null },
+      armPerseus: { query: 'Milky Way Perseus arm spiral', credit: 'NASA / Spitzer', fallbackTex: null },
+      armScutum: { query: 'Milky Way galactic center infrared', credit: 'NASA / Spitzer', fallbackTex: null },
+      armSagittarius: { query: 'Lagoon Nebula Sagittarius arm', credit: 'NASA / ESA / Hubble', fallbackTex: null },
+      armOrion: { query: 'Orion Nebula Hubble', credit: 'NASA / ESA / Hubble', fallbackTex: null },
+      andromeda: { query: 'Andromeda Galaxy M31 Hubble', credit: 'NASA / ESA / Hubble', fallbackTex: null },
+      s2: { query: 'S2 star orbit Galactic Center ESO', credit: 'ESO / GRAVITY', fallbackTex: null },
+      accretionDisk: { query: 'Black hole accretion disk simulation NASA', credit: 'NASA GSFC', fallbackTex: null },
+      photonRing: { query: 'M87 black hole ring EHT', credit: 'EHT Collaboration', fallbackTex: null },
+      m33: { query: 'Triangulum Galaxy M33 Hubble', credit: 'NASA / ESA / Hubble', fallbackTex: null },
+      lmc: { query: 'Large Magellanic Cloud Tarantula Nebula', credit: 'ESO / NASA', fallbackTex: null }
+    };
+    const photoCache = new Map();
+    async function fetchAstroPhoto(id) {
+      if (photoCache.has(id)) return photoCache.get(id);
+      const cfg = PHOTO_SOURCES[id] || { query: OBJECTS[id]?.name || id, credit: 'Wikimedia / NASA', fallbackTex: null };
+      // 1) Try Wikimedia Commons API (CORS-friendly, no API key)
+      try {
+        const q = encodeURIComponent(cfg.query);
+        const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=4&gsrsearch=${q}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          const pages = Object.values(data?.query?.pages || {});
+          const hit = pages.find((p) => {
+            const u = p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url || '';
+            return /\.(jpe?g|png|webp)$/i.test(u);
+          });
+          if (hit) {
+            const info = hit.imageinfo[0];
+            const out = {
+              url: info.thumburl || info.url,
+              credit: info.extmetadata?.Artist?.value?.replace(/<[^>]+>/g, '').slice(0, 42) || cfg.credit,
+              source: 'Wikimedia'
+            };
+            photoCache.set(id, out);
+            return out;
+          }
+        }
+      } catch {}
+      // 2) Fallback to local texture if available
+      if (cfg.fallbackTex) {
+        const out = { url: cfg.fallbackTex, credit: cfg.credit, source: 'Locale' };
+        photoCache.set(id, out);
+        return out;
+      }
+      return null;
+    }
+
     const OBJECTS = {
       sgrA: {
         id: 'sgrA', name: 'Sagittarius A*', category: 'Galaxies & Trou noir', view: 'sgrA',
@@ -836,27 +930,27 @@
     ];
 
     const CHAPTERS_20 = [
-      { act: 'ACTE I', title: 'Avant le premier matin', view: 'localGroup', obj: 'andromeda', constName: "L'Aurore", text: 'Il y a 13,8 milliards d’années, l’espace lui-même s’étire : l’inflation multiplie les échelles en une fraction de seconde.' },
-      { act: 'ACTE I', title: 'Le premier éclair', view: 'localGroup', obj: 'andromeda', constName: 'La Lyre', text: 'Après 380 000 ans de brouillard brûlant, la lumière se libère et dessine le fond diffus cosmologique.' },
-      { act: 'ACTE I', title: 'Les forges primordiales', view: 'galaxy', obj: 'stephenson', constName: 'Le Phénix', text: 'Les premières étoiles allument la nucléosynthèse : carbone, oxygène et fer prennent naissance.' },
-      { act: 'ACTE I', title: 'Les archipels de lumière', view: 'localGroup', obj: 'andromeda', constName: 'Andromède', text: 'La lumière de M31 partie il y a 2,5 millions d’années nous rejoint tandis que nos galaxies se rapprochent.' },
-      { act: 'ACTE II', title: 'Le fleuve de lait', view: 'galaxy', obj: 'sun', constName: 'Le Cygne', text: 'Cent mille années-lumière de diamètre : la Voie lactée déploie ses centaines de milliards de soleils.' },
-      { act: 'ACTE II', title: 'Les bras du tourbillon', view: 'galaxy', obj: 'deneb', constName: 'Persée', text: 'Ondes de densité où la matière ralentit et s’embrase : le Soleil boucle un tour en ~230 millions d’années.' },
-      { act: 'ACTE II', title: 'Les pouponnières d’Eta', view: 'galaxy', obj: 'etaCarinae', constName: 'La Carène', text: 'Eta Carinae rayonne une puissance colossale au cœur des nébuleuses australes.' },
-      { act: 'ACTE II', title: 'La face voilée', view: 'galaxy', obj: 'stephenson', constName: 'La Règle', text: 'Derrière la poussière interstellaire, l’infrarouge dévoile les géantes cachées.' },
-      { act: 'ACTE III', title: "L'éperon d'Orion–Cygne", view: 'orion', obj: 'sun', constName: 'Orion', text: 'Cartographié par Gaia, notre éperon relie les grands bras comme un pont de lumière.' },
-      { act: 'ACTE III', title: 'Les sœurs géantes', view: 'orion', obj: 'betelgeuse', constName: 'Triangle d’été', text: 'Bételgeuse, Deneb, Mu Cephei : des astres si vastes qu’ils avaleraient des orbites planétaires.' },
-      { act: 'ACTE III', title: 'Le voisinage solaire', view: 'orion', obj: 'sun', constName: 'Centaure', text: 'Entre deux étoiles, le vide exige des millénaires de lumière.' },
-      { act: 'ACTE III', title: 'Le berceau de glace', view: 'oort', obj: 'neptune', constName: 'Verseau', text: 'Aux confins de Kuiper et d’Oort dorment les archives glacées du Système solaire.' },
-      { act: 'ACTE IV', title: 'L’échelle véritable', view: 'scale11', obj: 'sun', constName: 'Lion', text: '99,86 % de la masse dans le Soleil : l’espace est d’abord une cathédrale de silence.' },
-      { act: 'ACTE IV', title: 'Les géantes sculpteuses', view: 'solar', obj: 'jupiter', constName: 'Chronos', text: 'Jupiter et Saturne façonnent l’architecture orbitale et déploient des anneaux de glace.' },
-      { act: 'ACTE IV', title: 'Mondes d’azur et de glace', view: 'inspector', obj: 'neptune', constName: 'Poissons', text: 'Vents supersoniques et océans cachés sous les croûtes glacées.' },
-      { act: 'ACTE IV', title: 'Cicatrices telluriques', view: 'inspector', obj: 'mars', constName: 'Bélier', text: 'Mercure, Vénus, Mars : trois destins climatiques gravés dans la roche.' },
-      { act: 'ACTE IV', title: 'Le point bleu pâle', view: 'inspector', obj: 'earth', constName: 'Gaïa', text: 'La Terre et la Lune : l’équilibre fragile où la matière s’éveille.' },
-      { act: 'ACTE V', title: 'Le cœur du Sagittaire', view: 'sgrA', obj: 'sgrA', constName: 'Sagittaire', text: 'À 26 673 années-lumière, quatre millions de masses solaires courbent l’espace-temps.' },
-      { act: 'ACTE V', title: 'La danse de S2', view: 'sgrA', obj: 'sgrA', constName: 'Scorpion', text: 'L’étoile S2 frôle l’abîme à des milliers de kilomètres par seconde.' },
-      { act: 'ACTE V', title: 'La lumière qui se souvient', view: 'galaxy', obj: 'sgrA', constName: 'Couronne boréale', text: 'Chaque atome de ton souffle a été forgé avant le Soleil : l’Univers te regarde en retour.' }
-    ];
+      { act: 'ACTE I', title: 'Avant le premier matin', view: 'localGroup', obj: 'andromeda', constName: "L'Aurore", text: 'Il y a 13,8 milliards d’années, l’espace lui-même s’étire : l’inflation cosmique multiplie les distances en une fraction de seconde, semant les minuscules fluctuations qui deviendront un jour les galaxies.' },
+      { act: 'ACTE I', title: 'Le premier éclair', view: 'localGroup', obj: 'andromeda', constName: 'La Lyre', text: 'Après 380 000 ans d’un brouillard brûlant et opaque, la matière se refroidit assez pour que les électrons rejoignent les noyaux. La lumière se libère d’un coup et dessine le fond diffus cosmologique.' },
+      { act: 'ACTE I', title: 'Les forges primordiales', view: 'galaxy', obj: 'stephenson', constName: 'Le Phénix', text: 'Les premières étoiles massives s’embrasent dans l’obscurité cosmique. En mourant en supernovae, elles forgent et dispersent le carbone, l’oxygène et le fer : la chimie des futurs mondes est née.' },
+      { act: 'ACTE I', title: 'Les archipels de lumière', view: 'localGroup', obj: 'andromeda', constName: 'Andromède', text: 'La lumière d’Andromède (M31) que nous captons ce soir a quitté ses étoiles il y a 2,54 millions d’années. Pendant que son image voyage, nos deux galaxies s’attirent à plus de 110 km/s.' },
+      { act: 'ACTE II', title: 'Le fleuve de lait', view: 'galaxy', obj: 'sun', constName: 'Le Cygne', text: 'Cent mille années-lumière d’envergure, entre 100 et 400 milliards d’étoiles : la Voie lactée est une cité spirale où chaque point lumineux porte son propre cortège de mondes et de poussières.' },
+      { act: 'ACTE II', title: 'Les bras du tourbillon', view: 'galaxy', obj: 'deneb', constName: 'Persée', text: 'Les bras spiraux ne sont pas des structures figées, mais des ondes de densité où le gaz se comprime et s’enflamme. Le Soleil boucle une révolution galactique complète en ~230 millions d’années.' },
+      { act: 'ACTE II', title: 'Les pouponnières d’Eta', view: 'galaxy', obj: 'etaCarinae', constName: 'La Carène', text: 'Au cœur de la nébuleuse de la Carène, Eta Carinae rayonne l’équivalent de cinq millions de Soleils. Son enveloppe bipolaire témoigne d’éruptions titanesques observées au XIXe siècle.' },
+      { act: 'ACTE II', title: 'La face voilée', view: 'galaxy', obj: 'stephenson', constName: 'La Règle', text: 'Derrière d’épais rideaux de poussière interstellaire qui bloquent la lumière visible, l’infrarouge perce le voile et révèle des supergéantes colossales comme Stephenson 2-18.' },
+      { act: 'ACTE III', title: "L'éperon d'Orion–Cygne", view: 'orion', obj: 'sun', constName: 'Orion', text: 'Cartographié en 3D par le satellite Gaia, notre petit bras local — l’éperon d’Orion–Cygne — s’étend sur 10 000 années-lumière et relie les bras du Sagittaire et de Persée.' },
+      { act: 'ACTE III', title: 'Les sœurs géantes', view: 'orion', obj: 'betelgeuse', constName: 'Triangle d’été', text: 'Bételgeuse, Deneb et Mu Cephei : placée au centre du Système solaire, Bételgeuse engloutirait Mercure, Vénus, la Terre et frôlerait Jupiter.' },
+      { act: 'ACTE III', title: 'Le voisinage solaire', view: 'orion', obj: 'sun', constName: 'Centaure', text: 'Même pour rejoindre l’étoile la plus proche du Soleil, la lumière met plus de quatre ans. À l’échelle de l’éperon, nos astres familiers flottent dans une cathédrale de vide.' },
+      { act: 'ACTE III', title: 'Le berceau de glace', view: 'oort', obj: 'neptune', constName: 'Verseau', text: 'Au-delà de Neptune s’étendent la ceinture de Kuiper, l’héliopause franchie par les sondes Voyager, puis le nuage sphérique d’Oort où dorment les archives glacées d’avant la Terre.' },
+      { act: 'ACTE IV', title: 'L’échelle véritable', view: 'scale11', obj: 'sun', constName: 'Lion', text: 'À l’échelle 1:1, 99,86 % de la masse du Système solaire est concentrée dans le Soleil. Entre lui et Neptune (30 ua), la lumière elle-même met plus de quatre heures à traverser le silence.' },
+      { act: 'ACTE IV', title: 'Les géantes sculpteuses', view: 'solar', obj: 'jupiter', constName: 'Chronos', text: 'Jupiter et Saturne ont modelé l’architecture des orbites dès l’aube du Système solaire, protégeant parfois les mondes internes tout en déployant des systèmes de lunes et d’anneaux fascinants.' },
+      { act: 'ACTE IV', title: 'Mondes d’azur et de glace', view: 'inspector', obj: 'neptune', constName: 'Poissons', text: 'Loin du Soleil, Uranus roule basculée sur son orbite tandis que Neptune est balayée par des vents supersoniques dépassant 2 000 km/h sous un voile de méthane.' },
+      { act: 'ACTE IV', title: 'Cicatrices telluriques', view: 'inspector', obj: 'mars', constName: 'Bélier', text: 'Mercure la brûlée, Vénus la suffocante et Mars la figée racontent trois destins climatiques divergents à partir d’une même matière rocheuse originelle.' },
+      { act: 'ACTE IV', title: 'Le point bleu pâle', view: 'inspector', obj: 'earth', constName: 'Gaïa', text: 'Protégée par sa magnétosphère et stabilisée par la Lune, la Terre abrite des océans liquides et des nuits illuminées par la présence fragile de notre civilisation.' },
+      { act: 'ACTE V', title: 'Le cœur du Sagittaire', view: 'sgrA', obj: 'sgrA', constName: 'Sagittaire', text: 'À 26 673 années-lumière, quatre millions de masses solaires tiennent dans un espace plus étroit que l’orbite de Mercure : Sagittarius A* courbe la lumière et le temps.' },
+      { act: 'ACTE V', title: 'La danse de S2', view: 'sgrA', obj: 'sgrA', constName: 'Scorpion', text: 'À son passage au plus près du trou noir, l’étoile S2 frôle les 7 650 km/s — près de 2,5 % de la vitesse de la lumière — confirmant la relativité générale en champ fort.' },
+      { act: 'ACTE V', title: 'La lumière qui se souvient', view: 'galaxy', obj: 'sgrA', constName: 'Couronne boréale', text: 'Chaque atome de fer de ton sang et d’oxygène de ton souffle a été forgé dans une étoile disparue avant la naissance du Soleil : l’Univers, en toi, s’observe lui-même.' }
+    ];    ];
 
     // Renderer + ACESFilmic + PMREM Environment + Bloom Composer
     const container = document.getElementById('canvas-wrap');
@@ -1611,17 +1705,35 @@
       const roughMap = loadedTextures[`${id}_specular`] || null;
       const nightMap = id === 'earth' ? (loadedTextures.earth_night || null) : null;
 
+      const nightEnabled = document.getElementById('opt-night').checked;
+      const planetMat = new THREE.MeshStandardMaterial({
+        map: albedo, normalMap, roughnessMap: roughMap,
+        roughness: id === 'earth' ? 0.64 : (id === 'mercury' || id === 'moon' ? 0.92 : 0.76),
+        metalness: id === 'earth' ? 0.12 : (id === 'mercury' ? 0.12 : 0.04),
+        envMapIntensity: id === 'earth' ? 0.42 : 0.25,
+        emissive: nightMap ? new THREE.Color(0xffcf86) : new THREE.Color(0x000000),
+        emissiveMap: nightMap,
+        emissiveIntensity: nightMap && nightEnabled ? 2.1 : 0.0
+      });
+      if (id === 'earth' && nightMap) {
+        const sunDirUniform = { value: sunLight.position.clone().normalize() };
+        planetMat.userData.sunDirUniform = sunDirUniform;
+        planetMat.onBeforeCompile = (shader) => {
+          shader.uniforms.uSunDir = sunDirUniform;
+          shader.vertexShader = shader.vertexShader
+            .replace('#include <common>', '#include <common>\nvarying vec3 vEarthWorldN;')
+            .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvEarthWorldN = normalize(mat3(modelMatrix) * objectNormal);');
+          shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', '#include <common>\nuniform vec3 uSunDir;\nvarying vec3 vEarthWorldN;')
+            .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+              float ndlEarth = dot(normalize(vEarthWorldN), normalize(uSunDir));
+              float nightMask = 1.0 - smoothstep(-0.18, 0.20, ndlEarth);
+              totalEmissiveRadiance *= nightMask;`);
+        };
+      }
       inspectorMesh = new THREE.Mesh(
         new THREE.SphereGeometry(3.2, 64, 64),
-        new THREE.MeshStandardMaterial({
-          map: albedo, normalMap, roughnessMap: roughMap,
-          roughness: id === 'earth' ? 0.62 : (id === 'mercury' || id === 'moon' ? 0.92 : 0.76),
-          metalness: id === 'earth' ? 0.14 : (id === 'mercury' ? 0.12 : 0.04),
-          envMapIntensity: id === 'earth' ? 0.45 : 0.25,
-          emissive: nightMap ? new THREE.Color(0xffd28a) : new THREE.Color(0x000000),
-          emissiveMap: nightMap,
-          emissiveIntensity: document.getElementById('opt-night').checked ? 1.15 : 0.0
-        })
+        planetMat
       );
       inspectorMesh.userData.objId = id;
       groups.inspector.add(inspectorMesh);
@@ -1771,15 +1883,39 @@
     const dossierBody = document.getElementById('dossier-body');
     function openDossier(id, show = true) {
       const o = OBJECTS[id] || OBJECTS.sgrA;
+      dossierBody.dataset.activeId = o.id;
       document.getElementById('dossier-kicker').textContent = `${o.category.toUpperCase()} · ${o.lightTime}`;
       document.getElementById('dossier-cert').innerHTML = `<span class="badge ${o.certainty}">${o.certainty}</span>`;
+      const certPct = o.certainty === 'Mesuré' ? 92 : (o.certainty === 'Déduit' ? 68 : 48);
+      const certCol = o.certainty === 'Mesuré' ? '#5eead4' : (o.certainty === 'Déduit' ? '#fbbf24' : '#c084fc');
+      const scaleScore = { inspector: 22, solar: 35, scale11: 42, oort: 58, orion: 72, sgrA: 82, galaxy: 86, localGroup: 98 }[o.view] || 50;
+      const ico = (d) => `<svg class="ico" viewBox="0 0 24 24">${d}</svg>`;
+      const pCfg = PHOTO_SOURCES[o.id] || { credit: 'Archive astro' };
       dossierBody.innerHTML = `
+        <div class="dossier-hero" id="dossier-hero-${o.id}">
+          <img id="dossier-hero-img" alt="${o.name}" referrerpolicy="no-referrer" />
+          <div class="dossier-hero-cap">
+            <span id="dossier-hero-credit">${pCfg.credit}</span>
+            <span class="dossier-hero-badge" id="dossier-hero-src">Chargement…</span>
+          </div>
+        </div>
         <h2>${o.name}</h2><p>${o.summary}</p>
-        <h4>Carte d’identité</h4>
+        <div class="dv-wrap">
+          <div class="dv-title">${ico('<path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/>')} Repères & certitude</div>
+          <div class="dv-row">
+            <div class="dv-label"><span>Indice de certitude (${o.certainty})</span><span>${certPct}%</span></div>
+            <div class="dv-track"><div class="dv-fill" style="width:${certPct}%;background:${certCol};"></div></div>
+          </div>
+          <div class="dv-row">
+            <div class="dv-label"><span>Échelle cosmique (log)</span><span>${o.lightTime}</span></div>
+            <div class="dv-track"><div class="dv-fill" style="width:${scaleScore}%;background:linear-gradient(90deg,#7cc4ff,#e7c27d);"></div></div>
+          </div>
+        </div>
+        <h4>${ico('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/>')} Carte d’identité</h4>
         <div class="kv-grid">${Object.entries(o.stats).map(([k,v]) => `<div class="kv"><span>${k.replace('_',' ')}</span><strong>${v}</strong></div>`).join('')}</div>
-        <h4>Anatomie & physique</h4><p>${o.anatomy}</p>
-        <h4>Ce qu’on voit vraiment</h4><p>${o.seen}</p>
-        <h4>Constellation & symbolique</h4><p>${o.symbol}</p>
+        <h4>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>')} Anatomie & physique</h4><p>${o.anatomy}</p>
+        <h4>${ico('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>')} Ce qu’on voit vraiment</h4><p>${o.seen}</p>
+        <h4>${ico('<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/>')} Constellation & symbolique</h4><p>${o.symbol}</p>
         ${o.view === 'inspector' ? `<button class="btn active" id="btn-inspect-this">Inspecter en 3D PBR</button>` : ''}
       `;
       dossierBody.scrollTop = 0;
@@ -1787,6 +1923,28 @@
       if (show) dossier.classList.add('open');
       const ib = document.getElementById('btn-inspect-this');
       if (ib) ib.onclick = () => { currentInspectorId = o.id; rebuildInspectorPlanet(); setView('inspector', o.id); };
+      fetchAstroPhoto(o.id).then((photo) => {
+        const img = document.getElementById('dossier-hero-img');
+        const cred = document.getElementById('dossier-hero-credit');
+        const srcTag = document.getElementById('dossier-hero-src');
+        if (!img || dossierBody.dataset.activeId !== o.id) return;
+        if (!photo || !photo.url) {
+          if (srcTag) srcTag.textContent = 'Aperçu indisponible';
+          return;
+        }
+        img.onload = () => img.classList.add('loaded');
+        img.onerror = () => {
+          if (PHOTO_SOURCES[o.id]?.fallbackTex && img.src !== PHOTO_SOURCES[o.id].fallbackTex) {
+            img.src = PHOTO_SOURCES[o.id].fallbackTex;
+            if (srcTag) srcTag.textContent = 'Locale';
+          } else if (srcTag) {
+            srcTag.textContent = 'Hors ligne';
+          }
+        };
+        img.src = photo.url;
+        if (cred && photo.credit) cred.textContent = photo.credit;
+        if (srcTag && photo.source) srcTag.textContent = photo.source;
+      });
     }
     dossierBody.addEventListener('scroll', () => {
       const max = dossierBody.scrollHeight - dossierBody.clientHeight;
@@ -1843,7 +2001,9 @@
             ctx.fillStyle = g; ctx.fillRect(0, 0, 400, 178);
             ctx.save();
             ctx.beginPath(); ctx.arc(200, 89, 52, 0, Math.PI * 2); ctx.clip();
-            ctx.drawImage(im, 128, 37, 144, 104);
+            const sx = (im.naturalWidth - im.naturalHeight) * 0.5;
+            const sw = im.naturalHeight;
+            ctx.drawImage(im, Math.max(0, sx), 0, Math.min(im.naturalWidth, sw), im.naturalHeight, 148, 37, 104, 104);
             const sh = ctx.createRadialGradient(180, 68, 12, 200, 89, 56);
             sh.addColorStop(0, 'rgba(255,255,255,0.18)'); sh.addColorStop(0.65, 'rgba(0,0,0,0.0)'); sh.addColorStop(1, 'rgba(0,0,0,0.68)');
             ctx.fillStyle = sh; ctx.fillRect(140, 30, 120, 120);
@@ -1882,6 +2042,11 @@
       document.getElementById('epopee-text').textContent = ch.text;
       const pf = document.getElementById('epopee-progress-fill');
       if (pf) pf.style.width = `${((chapIndex + 1) / CHAPTERS_20.length) * 100}%`;
+      const sd = document.getElementById('epopee-scale-dot');
+      if (sd) {
+        const sMap = { inspector: 14, solar: 28, scale11: 36, oort: 50, orion: 66, sgrA: 78, galaxy: 84, localGroup: 96 };
+        sd.style.left = `${sMap[ch.view] || 50}%`;
+      }
 
       if (ch.obj && OBJECTS[ch.obj]?.view === 'inspector') { currentInspectorId = ch.obj; rebuildInspectorPlanet(); }
       setView(ch.view, null);
@@ -2017,6 +2182,9 @@
       groups.inspector.traverse((obj) => {
         if (obj.material && obj.material.uniforms && obj.material.uniforms.uSunDir) {
           obj.material.uniforms.uSunDir.value.copy(sunLight.position).normalize();
+        }
+        if (obj.material && obj.material.userData && obj.material.userData.sunDirUniform) {
+          obj.material.userData.sunDirUniform.value.copy(sunLight.position).normalize();
         }
       });
     };
