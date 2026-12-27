@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Épopée Céleste — Atlas 3D v3.1</title>
+  <title>Épopée Céleste — Atlas 3D v3.3</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2302040a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e4be7a' stroke-width='3' opacity='0.9'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='9' transform='rotate(-18 32 32)' fill='none' stroke='%23fb923c' stroke-width='2.5' opacity='0.8'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23000'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%2302040a'/%3E%3Ccircle cx='90' cy='90' r='54' fill='none' stroke='%23e4be7a' stroke-width='8' opacity='0.92'/%3E%3Cellipse cx='90' cy='90' rx='74' ry='24' transform='rotate(-18 90 90)' fill='none' stroke='%23fb923c' stroke-width='7' opacity='0.82'/%3E%3Ccircle cx='90' cy='90' r='31' fill='%23000'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1378,11 +1378,11 @@
       const c = document.createElement('canvas');
       c.width = 64; c.height = 64;
       const ctx = c.getContext('2d');
-      const g = ctx.createRadialGradient(32, 32, 0.5, 32, 32, 30);
+      const g = ctx.createRadialGradient(32, 32, 0.0, 32, 32, 28);
       g.addColorStop(0.0, 'rgba(255,255,255,1.0)');
-      g.addColorStop(0.18, 'rgba(255,255,255,0.92)');
-      g.addColorStop(0.45, 'rgba(255,255,255,0.32)');
-      g.addColorStop(0.85, 'rgba(255,255,255,0.03)');
+      g.addColorStop(0.12, 'rgba(255,255,255,0.85)');
+      g.addColorStop(0.28, 'rgba(255,255,255,0.18)');
+      g.addColorStop(0.60, 'rgba(255,255,255,0.02)');
       g.addColorStop(1.0, 'rgba(255,255,255,0.0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 64, 64);
@@ -1391,17 +1391,30 @@
       return t;
     })();
 
+    // Étoiles de fond ultra-fines (taille écran constante, jamais de gros pâtés)
+    const bgStarMat = new THREE.PointsMaterial({
+      size: 1.45,
+      sizeAttenuation: false,
+      map: starSpriteTex,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    scene.add(new THREE.Points(bgGeo, bgStarMat));
+
+    // Matériau par défaut fin et soyeux pour les galaxies, bras, Kuiper, Oort
     const starShader = new THREE.PointsMaterial({
-      size: 1.85,
+      size: 0.28,
       sizeAttenuation: true,
       map: starSpriteTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.42,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
-    scene.add(new THREE.Points(bgGeo, starShader));
 
 
     // Voile de poussière cosmique subtil (profondeur & parallaxe 3D)
@@ -1422,7 +1435,7 @@
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
     dustGeo.setAttribute('color', new THREE.BufferAttribute(dustCol, 3));
-    const cosmicDust = new THREE.Points(dustGeo, starShader);
+    const cosmicDust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 1.1, sizeAttenuation: false, map: starSpriteTex, vertexColors: true, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }));
     scene.add(cosmicDust);
 
     // 1. Sagittarius A*
@@ -1573,7 +1586,7 @@
     const orGeo = new THREE.BufferGeometry();
     orGeo.setAttribute('position', new THREE.BufferAttribute(orPos, 3));
     orGeo.setAttribute('color', new THREE.BufferAttribute(orCol, 3));
-    groups.orion.add(new THREE.Points(orGeo, starShader));
+    groups.orion.add(new THREE.Points(orGeo, new THREE.PointsMaterial({ size: 0.20, sizeAttenuation: true, map: starSpriteTex, vertexColors: true, transparent: true, opacity: 0.48, depthWrite: false, blending: THREE.AdditiveBlending })));
     // Étoiles repères dans l'éperon
     const orionMarkers = [
       { id: 'betelgeuse', p: [8.5, 1.1, 4.2], s: 0.36 },
@@ -1648,7 +1661,7 @@
       } else if (key === 'earth_night' && solarMeshes.earth) {
         solarMeshes.earth.material.emissiveMap = tex;
         solarMeshes.earth.material.emissive = new THREE.Color(0xffd28a);
-        solarMeshes.earth.material.emissiveIntensity = document.getElementById('opt-night').checked ? 1.15 : 0.0;
+        solarMeshes.earth.material.emissiveIntensity = document.getElementById('opt-night').checked ? 1.65 : 0.0;
         solarMeshes.earth.material.needsUpdate = true;
       } else if (key.endsWith('_albedo')) {
         const id = key.replace('_albedo', '');
@@ -1760,7 +1773,7 @@
     const kpGeo = new THREE.BufferGeometry();
     kpGeo.setAttribute('position', new THREE.BufferAttribute(kpPos, 3));
     kpGeo.setAttribute('color', new THREE.BufferAttribute(kpCol, 3));
-    groups.oort.add(new THREE.Points(kpGeo, starShader));
+    groups.oort.add(new THREE.Points(kpGeo, new THREE.PointsMaterial({ size: 0.16, sizeAttenuation: true, map: starSpriteTex, vertexColors: true, transparent: true, opacity: 0.36, depthWrite: false, blending: THREE.AdditiveBlending })));
 
     // Héliopause volumétrique (shader Fresnel doux, remplace le wireframe)
     const helioShell = new THREE.Mesh(
@@ -1791,7 +1804,7 @@
     const oortGeo = new THREE.BufferGeometry();
     oortGeo.setAttribute('position', new THREE.BufferAttribute(oortPos, 3));
     oortGeo.setAttribute('color', new THREE.BufferAttribute(oortCol, 3));
-    groups.oort.add(new THREE.Points(oortGeo, starShader));
+    groups.oort.add(new THREE.Points(oortGeo, new THREE.PointsMaterial({ size: 1.25, sizeAttenuation: false, map: starSpriteTex, vertexColors: true, transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending })));
 
     // Légers arcs de repère géométriques de l'héliopause (sans maillage dense)
     [0, Math.PI / 2].forEach((rotY) => {
@@ -1906,7 +1919,7 @@
     const lgHaloGeo = new THREE.BufferGeometry();
     lgHaloGeo.setAttribute('position', new THREE.BufferAttribute(lgHaloPos, 3));
     lgHaloGeo.setAttribute('color', new THREE.BufferAttribute(lgHaloCol, 3));
-    groups.localGroup.add(new THREE.Points(lgHaloGeo, starShader));
+    groups.localGroup.add(new THREE.Points(lgHaloGeo, new THREE.PointsMaterial({ size: 0.22, sizeAttenuation: true, map: starSpriteTex, vertexColors: true, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending })));
 
     const m33Hit = new THREE.Mesh(new THREE.SphereGeometry(3.2, 14, 14), new THREE.MeshBasicMaterial({ visible: false }));
     m33Hit.position.set(-54, -4, -36); m33Hit.userData.objId = 'm33'; groups.localGroup.add(m33Hit);
@@ -2032,13 +2045,15 @@
               varying vec3 vWorldN;
               void main() {
                 float ndl = dot(normalize(vWorldN), normalize(uSunDir));
-                float nightMask = 1.0 - smoothstep(-0.22, 0.14, ndl);
+                float nightMask = 1.0 - smoothstep(-0.18, 0.18, ndl);
                 vec3 lights = texture2D(uMap, vUv).rgb;
-                float lum = dot(lights, vec3(0.299, 0.587, 0.114));
-                vec3 warm = mix(vec3(1.0, 0.64, 0.24), vec3(1.0, 0.91, 0.68), smoothstep(0.35, 0.9, lum));
-                vec3 city = warm * pow(lum, 1.35) * nightMask * 0.95;
-                vec3 moonFloor = vec3(0.015, 0.032, 0.068) * nightMask;
-                gl_FragColor = vec4(city + moonFloor, nightMask * (0.28 + clamp(lum * 1.15, 0.0, 0.72)));
+                float lum = max(max(lights.r, lights.g), lights.b);
+                float cityMask = smoothstep(0.08, 0.65, lum);
+                vec3 warm = mix(vec3(1.0, 0.56, 0.16), vec3(1.0, 0.90, 0.62), smoothstep(0.35, 0.92, lum));
+                vec3 city = warm * pow(lum, 0.92) * cityMask * nightMask * 1.55;
+                vec3 moonFloor = vec3(0.012, 0.026, 0.058) * nightMask;
+                float alpha = clamp((nightMask * 0.14) + (cityMask * nightMask * 0.92), 0.0, 0.96);
+                gl_FragColor = vec4(city + moonFloor, alpha);
               }
             `
           })
@@ -2212,6 +2227,78 @@
 
     const dossier = document.getElementById('dossier');
     const dossierBody = document.getElementById('dossier-body');
+
+    let specimenRenderer = null, specimenScene = null, specimenCam = null, specimenMesh = null, specimenAnimId = null;
+    function mountDossierSpecimen(objId) {
+      const host = document.getElementById('dossier-specimen-3d');
+      if (!host) return;
+      if (specimenAnimId) { cancelAnimationFrame(specimenAnimId); specimenAnimId = null; }
+      if (!specimenRenderer) {
+        specimenRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        specimenRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        specimenRenderer.outputColorSpace = THREE.SRGBColorSpace;
+        specimenRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        specimenScene = new THREE.Scene();
+        specimenScene.add(new THREE.DirectionalLight(0xfff1d6, 3.2).position.set(4, 3, 5) && new THREE.DirectionalLight(0xfff1d6, 3.2));
+        specimenScene.children[0].position.set(4, 3, 5);
+        specimenScene.add(new THREE.AmbientLight(0x475569, 0.55));
+        specimenCam = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
+        specimenCam.position.set(0, 0.4, 3.2);
+      }
+      const w = Math.max(120, host.clientWidth || 170);
+      const h = Math.max(120, host.clientHeight || 176);
+      specimenRenderer.setSize(w, h);
+      specimenCam.aspect = w / h;
+      specimenCam.updateProjectionMatrix();
+      Array.from(host.querySelectorAll('canvas')).forEach((c) => c.remove());
+      host.appendChild(specimenRenderer.domElement);
+
+      while (specimenScene.children.length > 2) specimenScene.remove(specimenScene.children[specimenScene.children.length - 1]);
+      const o = OBJECTS[objId] || OBJECTS.sgrA;
+      const isPlanet = ['sun','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune'].includes(objId);
+      if (objId === 'sgrA' || objId === 'photonRing' || objId === 'accretionDisk') {
+        const bh = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 32), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.11, 16, 64), new THREE.MeshBasicMaterial({ color: 0xffb454 }));
+        ring.rotation.x = Math.PI * 0.42;
+        specimenMesh = new THREE.Group(); specimenMesh.add(bh, ring);
+      } else if (isPlanet) {
+        const tex = loadedTextures[`${objId}_albedo`] || makeProcTexture(objId);
+        const mat = objId === 'sun'
+          ? new THREE.MeshBasicMaterial({ map: loadedTextures.sun_albedo || null, color: loadedTextures.sun_albedo ? 0xffffff : 0xfbbf24 })
+          : new THREE.MeshStandardMaterial({ map: tex, roughness: 0.72, metalness: 0.06 });
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.96, 40, 40), mat);
+        specimenMesh = new THREE.Group(); specimenMesh.add(sphere);
+        if (objId === 'earth' && (loadedTextures.earth_night || document.getElementById('opt-night').checked)) {
+          const nTex = loadedTextures.earth_night || makeProcNightTexture();
+          const nMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.972, 36, 36),
+            new THREE.MeshBasicMaterial({ map: nTex, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false })
+          );
+          sphere.add(nMesh);
+        }
+        if (objId === 'saturn') {
+          const rMesh = new THREE.Mesh(
+            new THREE.RingGeometry(1.22, 1.92, 64),
+            new THREE.MeshBasicMaterial({ map: loadedTextures.saturn_ring || null, color: loadedTextures.saturn_ring ? 0xffffff : 0xe5d3ad, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+          );
+          rMesh.rotation.x = Math.PI * 0.43;
+          specimenMesh.add(rMesh);
+        }
+      } else {
+        const core = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 24), new THREE.MeshBasicMaterial({ color: o.color }));
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.02, 12, 64), new THREE.MeshBasicMaterial({ color: o.color, transparent: true, opacity: 0.55 }));
+        halo.rotation.x = Math.PI * 0.35;
+        specimenMesh = new THREE.Group(); specimenMesh.add(core, halo);
+      }
+      specimenScene.add(specimenMesh);
+      const tick = () => {
+        specimenAnimId = requestAnimationFrame(tick);
+        if (specimenMesh && isPlaying) specimenMesh.rotation.y += 0.012;
+        specimenRenderer.render(specimenScene, specimenCam);
+      };
+      tick();
+    }
+
     function openDossier(id, show = true) {
       const o = OBJECTS[id] || OBJECTS.sgrA;
       dossierBody.dataset.activeId = o.id;
@@ -2224,11 +2311,16 @@
       const safeVal = (v) => String(v).replace(/☉/g, '<span style="font-family:DejaVu Sans,Segoe UI Symbol,sans-serif">☉</span>');
       const pCfg = PHOTO_SOURCES[o.id] || { credit: 'Archive astro' };
       dossierBody.innerHTML = `
-        <div class="dossier-hero" id="dossier-hero-${o.id}">
-          <img id="dossier-hero-img" alt="${o.name}" referrerpolicy="no-referrer" />
-          <div class="dossier-hero-cap">
-            <span id="dossier-hero-credit">${pCfg.credit}</span>
-            <span class="dossier-hero-badge" id="dossier-hero-src">Chargement…</span>
+        <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:10px;margin-bottom:14px;">
+          <div class="dossier-hero" id="dossier-hero-${o.id}" style="margin-bottom:0;height:176px;">
+            <img id="dossier-hero-img" alt="${o.name}" referrerpolicy="no-referrer" />
+            <div class="dossier-hero-cap">
+              <span id="dossier-hero-credit">${pCfg.credit}</span>
+              <span class="dossier-hero-badge" id="dossier-hero-src">Chargement…</span>
+            </div>
+          </div>
+          <div id="dossier-specimen-3d" style="position:relative;height:176px;border-radius:12px;border:1px solid rgba(228,190,122,0.24);background:radial-gradient(circle at 50% 50%, ${o.color}22 0%, #050914 72%);overflow:hidden;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;top:8px;left:10px;font-family:'JetBrains Mono',monospace;font-size:0.56rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);">Aperçu 3D</div>
           </div>
         </div>
         <h2>${o.name}</h2><p>${o.summary}</p>
@@ -2252,7 +2344,12 @@
       `;
       dossierBody.scrollTop = 0;
       document.getElementById('dossier-bar').style.width = '0%';
-      if (show) dossier.classList.add('open');
+      if (show) { dossier.classList.add('open'); requestAnimationFrame(() => mountDossierSpecimen(o.id)); }
+      // Synchronise la scène 3D principale avec l'astre de la fiche pour éviter les décalages (ex: Terre vs S2)
+      if (show && o.view && (o.view !== activeView || (o.view === 'inspector' && currentInspectorId !== o.id))) {
+        if (o.view === 'inspector') { currentInspectorId = o.id; rebuildInspectorPlanet(); }
+        setView(o.view, null);
+      }
       const ib = document.getElementById('btn-inspect-this');
       if (ib) ib.onclick = () => { currentInspectorId = o.id; rebuildInspectorPlanet(); setView('inspector', o.id); };
       fetchAstroPhoto(o.id).then((photo) => {
