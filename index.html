@@ -976,6 +976,11 @@
     m31Mini.position.set(-38, 9, -46); m31Mini.rotation.set(1.1, 0.4, 0.2); m31Mini.userData.objId = 'andromeda'; groups.localGroup.add(m31Mini);
     markerMeshes.push(mwMini, m31Mini);
 
+    // Docks & Subdock (declared before Inspector PBR to avoid TDZ)
+    const dock = document.getElementById('dock');
+    const subdock = document.getElementById('subdock');
+    let activeView = 'sgrA', mode = 'atlas', chapIndex = 0;
+
     // 7. Inspector PBR
     let currentInspectorId = 'earth';
     let inspectorMesh = null, cloudMesh = null;
@@ -1036,10 +1041,7 @@
     }
     rebuildInspectorPlanet();
 
-    // Docks & Subdock
-    const dock = document.getElementById('dock');
-    const subdock = document.getElementById('subdock');
-    let activeView = 'sgrA', mode = 'atlas', chapIndex = 0;
+
 
     function renderSubdock() {
       subdock.innerHTML = '';
