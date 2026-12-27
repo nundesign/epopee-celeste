@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Épopée Céleste — Atlas 3D v2.6</title>
+  <title>Épopée Céleste — Atlas 3D v2.9</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -251,9 +251,10 @@
     }
     .trailer-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(3.36rem, 10.3vw, 7.0rem); font-weight: 600;
-      line-height: 1.0; max-width: 75vw; margin: 0 0 22px; color: #fffaf0;
-      letter-spacing: -0.01em;
+      font-size: clamp(2.5rem, 6.8vw, 5.1rem); font-weight: 600;
+      line-height: 1.08; max-width: min(92vw, 1140px); width: 100%;
+      margin: 0 auto 22px; padding: 0 0.08em; color: #fffaf0;
+      letter-spacing: -0.01em; overflow-wrap: break-word; text-wrap: balance;
       text-shadow: 0 12px 48px rgba(0, 0, 0, 0.65);
       opacity: 0; transform: translateY(16px);
       transition: opacity 0.7s ease 0.2s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
@@ -548,11 +549,16 @@
       background: linear-gradient(180deg, #fffdf8 0%, #e7cfa0 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
       text-shadow: none;
-      max-width: 75vw;
+      max-width: min(92vw, 1140px);
+      width: 100%;
+      padding: 0 0.08em;
+      line-height: 1.08;
+      overflow-wrap: break-word;
+      text-wrap: balance;
     }
     @media (min-width: 900px) {
-      .trailer-card { padding: 36px 12.5vw; }
-      .trailer-quote { max-width: 75vw; }
+      .trailer-card { padding: 36px 6vw; }
+      .trailer-quote { max-width: min(72ch, 860px); }
     }
 
     /* Subtle custom scrollbars */
@@ -599,7 +605,7 @@
     <div class="toggle-row"><span>Couche nuageuse Terre</span><input type="checkbox" id="opt-clouds" checked /></div>
     <div class="toggle-row">
       <span>Terminateur solaire</span>
-      <input type="range" id="opt-terminator" min="0" max="6.283" step="0.02" value="1.05" style="width:120px" />
+      <input type="range" id="opt-terminator" min="0" max="6.283" step="0.02" value="1.35" style="width:120px" />
     </div>
 
 
@@ -858,7 +864,7 @@
         id: 'sgrA', name: 'Sagittarius A*', category: 'Galaxies & Trou noir', view: 'sgrA',
         certainty: 'Mesuré', lightTime: '~26 673 ans', pos: [0, 0, 0], color: '#fb923c',
         summary: 'Trou noir supermassif au cœur de la Voie lactée, entouré d’un anneau de photons relativiste et de la danse de l’étoile S2.',
-        stats: { Masse: '4,15M M☉', Rayon_S: '12,3M km', Distance: '26 673 al', Orbite_S2: '16,05 ans' },
+        stats: { Masse: '4,15M M_sun', Rayon_S: '12,3M km', Distance: '26 673 al', Orbite_S2: '16,05 ans' },
         anatomy: 'L’horizon ne renvoie aucune lumière. Ce que révèle l’Event Horizon Telescope, c’est le plasma magnétisé amplifié par effet Doppler et courbé par la gravité.',
         seen: 'Interférométrie VLBI (EHT) et astrométrie infrarouge (GRAVITY / Keck).',
         symbol: 'Sagittaire — la flèche qui vise le centre exact de notre cathédrale spirale.'
@@ -867,7 +873,7 @@
         id: 'sun', name: 'Soleil', category: 'Bras & Étoiles', view: 'orion',
         certainty: 'Mesuré', lightTime: '8 min 20 s', pos: [0, 0.2, 26.7], color: '#e7c27d',
         summary: 'Étoile naine jaune (G2V) concentrant 99,86 % de la masse du Système solaire sur le bord interne de l’Éperon d’Orion–Cygne.',
-        stats: { Type: 'G2V', Temp: '5 772 K', Masse: '1,00 M☉', Rayon: '696 340 km' },
+        stats: { Type: 'G2V', Temp: '5 772 K', Masse: '1,00 M_sun', Rayon: '696 340 km' },
         anatomy: 'Fusion proton-proton au cœur (~15 MK), zone radiative puis zone convective où la granulation bouillonne sans relâche.',
         seen: 'Héliosismologie, Parker Solar Probe et Solar Orbiter.',
         symbol: 'Lion — le foyer gravitationnel qui accorde nos saisons.'
@@ -876,7 +882,7 @@
         id: 'betelgeuse', name: 'Bételgeuse', category: 'Bras & Étoiles', view: 'galaxy',
         certainty: 'Déduit', lightTime: '~548 ans', pos: [14, 1.4, 22], color: '#f97316',
         summary: 'Supergéante rouge semi-régulière de l’épaule d’Orion ; elle engloutirait l’orbite de Mars.',
-        stats: { Type: 'M1-M2 Ia-ab', Temp: '~3 600 K', Masse: '~16–19 M☉', Rayon: '~764 R☉' },
+        stats: { Type: 'M1-M2 Ia-ab', Temp: '~3 600 K', Masse: '~16–19 M_sun', Rayon: '~764 R_sun' },
         anatomy: 'Enveloppe convective géante traversée de cellules colossales et de nuages de poussière.',
         seen: 'VLTI/SPHERE ; distance sensible aux parallaxes.',
         symbol: 'Orion — l’épaule ardente du chasseur céleste.'
@@ -885,7 +891,7 @@
         id: 'deneb', name: 'Deneb', category: 'Bras & Étoiles', view: 'galaxy',
         certainty: 'Déduit', lightTime: '~2 615 ans', pos: [-18, 2.2, 24], color: '#bae6fd',
         summary: 'Supergéante blanche-bleue d’une luminosité colossale, sommet du Triangle d’été.',
-        stats: { Type: 'A2 Ia', Temp: '~8 525 K', Luminosité: '~196 000 L☉', Rayon: '~203 R☉' },
+        stats: { Type: 'A2 Ia', Temp: '~8 525 K', Luminosité: '~196 000 L_sun', Rayon: '~203 R_sun' },
         anatomy: 'Vent stellaire puissant et pulsations non radiales.',
         seen: 'Spectroscopie haute résolution et Gaia DR3.',
         symbol: 'Cygne — le passeur qui traverse le fleuve lacté.'
@@ -894,7 +900,7 @@
         id: 'etaCarinae', name: 'Eta Carinae', category: 'Bras & Étoiles', view: 'galaxy',
         certainty: 'Mesuré', lightTime: '~7 500 ans', pos: [9, -1.2, 14], color: '#fde047',
         summary: 'Système binaire hyper-énergétique au cœur de la nébuleuse de la Carène.',
-        stats: { Type: 'LBV + O', Luminosité: '~5M L☉', Masse: '>100 M☉', Rayon: '~240 R☉' },
+        stats: { Type: 'LBV + O', Luminosité: '~5M L_sun', Masse: '>100 M_sun', Rayon: '~240 R_sun' },
         anatomy: 'Encadrée par la nébuleuse bipolaire de l’Homoncule.',
         seen: 'Hubble, ALMA et Chandra.',
         symbol: 'Carène — la proue incandescente.'
@@ -903,7 +909,7 @@
         id: 'vyCanis', name: 'VY Canis Majoris', category: 'Bras & Étoiles', view: 'galaxy',
         certainty: 'Déduit', lightTime: '~3 900 ans', pos: [21, -1.8, 17], color: '#ef4444',
         summary: 'Hypergéante rouge entourée d’arcs de poussière asymétriques.',
-        stats: { Type: 'M3–M5 Ia+', Temp: '~3 490 K', Rayon: '~1 420 R☉', Perte: '~10⁻⁴ M☉/an' },
+        stats: { Type: 'M3–M5 Ia+', Temp: '~3 490 K', Rayon: '~1 420 R_sun', Perte: '~10⁻⁴ M_sun/an' },
         anatomy: 'Atmosphère étendue instable et éruptions massives.',
         seen: 'ALMA et optique adaptative.',
         symbol: 'Grand Chien — la braise australe.'
@@ -912,7 +918,7 @@
         id: 'stephenson', name: 'Stephenson 2-18', category: 'Bras & Étoiles', view: 'galaxy',
         certainty: 'Modélisé', lightTime: '~19 000 ans', pos: [-12, 0.7, -11], color: '#dc2626',
         summary: 'Supergéante rouge candidate au record de rayon dans l’amas RSGC1.',
-        stats: { Type: 'M6 Ia', Temp: '~3 200 K', Rayon: '~2 150 R☉', Bras: 'Scutum–Centaurus' },
+        stats: { Type: 'M6 Ia', Temp: '~3 200 K', Rayon: '~2 150 R_sun', Bras: 'Scutum–Centaurus' },
         anatomy: 'Région fortement obscurcie par les poussières galactiques.',
         seen: 'Photométrie infrarouge.',
         symbol: 'Écu — la frontière où la mesure touche au vertige.'
@@ -921,7 +927,7 @@
         id: 'muCephei', name: 'Mu Cephei', category: 'Bras & Étoiles', view: 'galaxy',
         certainty: 'Mesuré', lightTime: '~2 840 ans', pos: [-26, 1.9, 9], color: '#f43f5e',
         summary: 'L’« étoile grenat » de Herschel, supergéante rouge pourpre.',
-        stats: { Type: 'M2 Ia', Temp: '~3 550 K', Rayon: '~1 260 R☉', Période: '~860 j' },
+        stats: { Type: 'M2 Ia', Temp: '~3 550 K', Rayon: '~1 260 R_sun', Période: '~860 j' },
         anatomy: 'Coquille circumstellaire de silicates et vapeur d’eau.',
         seen: 'Astronomie infrarouge et photométrie.',
         symbol: 'Céphée — le grenat royal.'
@@ -1074,7 +1080,7 @@
         id: 'andromeda', name: 'Andromède (M31)', category: 'Galaxies & Trou noir', view: 'localGroup',
         certainty: 'Mesuré', lightTime: '2,54M ans', pos: [-38, 9, -46], color: '#93c5fd',
         summary: 'Grande galaxie spirale voisine en convergence lente avec la Voie lactée.',
-        stats: { Distance: '2,54M al', Étoiles: '~1 000 Md', Masse: '~1,5×10¹² M☉', Vitesse: '~110 km/s' },
+        stats: { Distance: '2,54M al', Étoiles: '~1 000 Md', Masse: '~1,5×10¹² M_sun', Vitesse: '~110 km/s' },
         anatomy: 'Bulbe lumineux, bras spiraux riches en gaz et anneau de poussière.',
         seen: 'Céphéides (Hubble) et relevés infrarouges.',
         symbol: 'Andromède — le miroir lointain.'
@@ -1083,7 +1089,7 @@
         id: 's2', name: 'Étoile S2 (S0-2)', category: 'Galaxies & Trou noir', view: 'sgrA',
         certainty: 'Mesuré', lightTime: '~26 673 ans', pos: [-2.1, 0, 0], color: '#e8f4ff',
         summary: 'Étoile massive de séquence principale (type B) qui boucle son orbite autour de Sagittarius A* en 16,05 ans.',
-        stats: { Période: '16,05 ans', Péricentre: '~120 ua', Vitesse_max: '~7 650 km/s', Masse: '~14 M☉' },
+        stats: { Période: '16,05 ans', Péricentre: '~120 ua', Vitesse_max: '~7 650 km/s', Masse: '~14 M_sun' },
         anatomy: 'Sonde gravitationnelle naturelle révélant le redshift relativiste et la précession de Schwarzschild.',
         seen: 'Astrométrie Keck, VLT/GRAVITY et spectroscopie.',
         symbol: 'La danseuse — l’étoile qui éprouve la courbure.'
@@ -1119,7 +1125,7 @@
         id: 'lmc', name: 'Grand Nuage de Magellan', category: 'Galaxies & Trou noir', view: 'localGroup',
         certainty: 'Mesuré', lightTime: '163 000 ans', pos: [11, -6, 12], color: '#fef08a',
         summary: 'Galaxie naine irrégulière satellite de la Voie lactée, abritant la nébuleuse de la Tarentule.',
-        stats: { Distance: '163 000 al', Masse: '~1,38×10¹¹ M☉', Type: 'Irrégulière', Satellite: 'Voie lactée' },
+        stats: { Distance: '163 000 al', Masse: '~1,38×10¹¹ M_sun', Type: 'Irrégulière', Satellite: 'Voie lactée' },
         anatomy: 'Pont de gaz et d’étoiles relié au Petit Nuage de Magellan.',
         seen: 'Observation australe et Gaia.',
         symbol: 'L’aile australe — le phare du ciel du Sud.'
@@ -1195,12 +1201,12 @@
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.36, 0.72, 0.68
+      0.26, 0.62, 0.78
     );
     composer.addPass(bloomPass);
 
-    const sunLight = new THREE.DirectionalLight(0xfff0d4, 3.6);
-    sunLight.position.set(28, 10, 18);
+    const sunLight = new THREE.DirectionalLight(0xfff0d4, 3.8);
+    sunLight.position.set(6, 26, 12);
     scene.add(sunLight);
     scene.add(new THREE.HemisphereLight(0x3b5d99, 0x09060a, 0.28));
 
@@ -1261,25 +1267,29 @@
 
     function makeProcNightTexture() {
       const c = document.createElement('canvas');
-      c.width = 512; c.height = 256;
+      c.width = 1024; c.height = 512;
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, 512, 256);
-      // Warm city-light clusters loosely matching populated latitudes
-      const clusters = [
-        [262, 74, 18], [282, 82, 16], [116, 78, 22], [148, 84, 14],
-        [365, 92, 22], [398, 90, 18], [418, 94, 12], [295, 118, 12],
-        [152, 152, 12], [272, 168, 10], [428, 178, 10]
+      ctx.fillRect(0, 0, 1024, 512);
+      // Fine deterministic city-light filaments & pinpoints (never giant blobs)
+      const hubs = [
+        [524, 148, 42, 0.9], [568, 164, 34, 0.75], [232, 156, 52, 0.85], [296, 170, 32, 0.65],
+        [734, 184, 56, 0.9], [802, 178, 42, 0.8], [842, 188, 28, 0.75], [590, 236, 26, 0.45],
+        [306, 304, 24, 0.45], [544, 336, 22, 0.4], [858, 356, 20, 0.4]
       ];
-      clusters.forEach(([cx, cy, rad]) => {
-        for (let i = 0; i < 42; i++) {
-          const a = Math.sin(i * 19.3 + cx) * 6.283;
-          const r = Math.abs(Math.cos(i * 7.7 + cy)) * rad;
-          const x = cx + Math.cos(a) * r * 1.4;
-          const y = cy + Math.sin(a) * r * 0.7;
-          const sz = 0.8 + (i % 3) * 0.7;
-          ctx.fillStyle = i % 4 === 0 ? '#ffe7a8' : '#ffb85c';
-          ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI * 2); ctx.fill();
+      let seed = 4219;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      hubs.forEach(([cx, cy, rad, density]) => {
+        const count = Math.floor(240 * density);
+        for (let i = 0; i < count; i++) {
+          const a = rnd() * Math.PI * 2;
+          const r = Math.pow(rnd(), 1.65) * rad;
+          const x = cx + Math.cos(a) * r * 1.45;
+          const y = cy + Math.sin(a) * r * 0.72;
+          const sz = rnd() < 0.88 ? 0.55 + rnd() * 0.7 : 1.1 + rnd() * 0.65;
+          const alpha = 0.28 + rnd() * 0.62;
+          ctx.fillStyle = rnd() < 0.25 ? `rgba(255,232,175,${alpha})` : `rgba(255,182,92,${alpha})`;
+          ctx.fillRect(x, y, sz, sz);
         }
       });
       const tex = new THREE.CanvasTexture(c);
@@ -1362,29 +1372,32 @@
     const bgGeo = new THREE.BufferGeometry();
     bgGeo.setAttribute('position', new THREE.BufferAttribute(bgPos, 3));
     bgGeo.setAttribute('color', new THREE.BufferAttribute(bgCol, 3));
-    const starShader = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, vertexColors: true,
-      vertexShader: `
-        varying vec3 vColor;
-        void main() {
-          vColor = color;
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = clamp(280.0 / -mv.z, 1.1, 4.2);
-          gl_Position = projectionMatrix * mv;
-        }
-      `,
-      fragmentShader: `
-        varying vec3 vColor;
-        void main() {
-          float d = length(gl_PointCoord - vec2(0.5));
-          if (d > 0.5) discard;
-          float core = smoothstep(0.18, 0.0, d);
-          float halo = pow(smoothstep(0.5, 0.0, d), 2.8) * 0.58;
-          float a = clamp(core + halo, 0.0, 1.0);
-          vec3 col = mix(vColor, vec3(1.0), core * 0.65);
-          gl_FragColor = vec4(col * 1.18, a * 0.92);
-        }
-      `
+    const starSpriteTex = (() => {
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 0.5, 32, 32, 30);
+      g.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+      g.addColorStop(0.18, 'rgba(255,255,255,0.92)');
+      g.addColorStop(0.45, 'rgba(255,255,255,0.32)');
+      g.addColorStop(0.85, 'rgba(255,255,255,0.03)');
+      g.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    })();
+
+    const starShader = new THREE.PointsMaterial({
+      size: 1.85,
+      sizeAttenuation: true,
+      map: starSpriteTex,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
     });
     scene.add(new THREE.Points(bgGeo, starShader));
 
@@ -1407,10 +1420,7 @@
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
     dustGeo.setAttribute('color', new THREE.BufferAttribute(dustCol, 3));
-    const cosmicDust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-      size: 0.38, vertexColors: true, transparent: true, opacity: 0.16,
-      depthWrite: false, blending: THREE.AdditiveBlending
-    }));
+    const cosmicDust = new THREE.Points(dustGeo, starShader);
     scene.add(cosmicDust);
 
     // 1. Sagittarius A*
@@ -2023,9 +2033,10 @@
                 float nightMask = 1.0 - smoothstep(-0.22, 0.14, ndl);
                 vec3 lights = texture2D(uMap, vUv).rgb;
                 float lum = dot(lights, vec3(0.299, 0.587, 0.114));
-                vec3 warm = mix(vec3(1.0, 0.62, 0.22), vec3(1.0, 0.90, 0.65), smoothstep(0.2, 0.85, lum));
-                vec3 col = max(lights, warm * lum) * nightMask * 2.2;
-                gl_FragColor = vec4(col, nightMask * clamp(lum * 2.5, 0.0, 1.0));
+                vec3 warm = mix(vec3(1.0, 0.64, 0.24), vec3(1.0, 0.91, 0.68), smoothstep(0.35, 0.9, lum));
+                vec3 city = warm * pow(lum, 1.35) * nightMask * 0.95;
+                vec3 moonFloor = vec3(0.015, 0.032, 0.068) * nightMask;
+                gl_FragColor = vec4(city + moonFloor, nightMask * (0.28 + clamp(lum * 1.15, 0.0, 0.72)));
               }
             `
           })
@@ -2050,7 +2061,7 @@
 
       if (['earth','mars','venus','neptune','uranus'].includes(id)) {
         const atmoCfg = {
-          earth:   { day: [0.24, 0.58, 1.0],  sunset: [1.0, 0.46, 0.18], radius: 3.38, power: 4.6, strength: 0.92 },
+          earth:   { day: [0.22, 0.60, 1.0],  sunset: [1.0, 0.56, 0.26], radius: 3.36, power: 3.9, strength: 0.78 },
           mars:    { day: [0.92, 0.42, 0.22], sunset: [1.0, 0.62, 0.36], radius: 3.32, power: 5.0, strength: 0.45 },
           venus:   { day: [0.98, 0.84, 0.52], sunset: [0.96, 0.62, 0.25], radius: 3.36, power: 4.4, strength: 0.52 },
           uranus:  { day: [0.46, 0.88, 0.96], sunset: [0.72, 0.96, 1.0], radius: 3.35, power: 4.8, strength: 0.55 },
@@ -2099,12 +2110,24 @@
       }
 
       if (id === 'saturn') {
+        const ringGeo = new THREE.RingGeometry(4.1, 7.2, 112);
+        const pos = ringGeo.attributes.position;
+        const uv = ringGeo.attributes.uv;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i), y = pos.getY(i);
+          const r = Math.sqrt(x * x + y * y);
+          const u = (r - 4.1) / (7.2 - 4.1);
+          const v = (Math.atan2(y, x) + Math.PI) / (Math.PI * 2);
+          uv.setXY(i, u, v);
+        }
         const ring = new THREE.Mesh(
-          new THREE.RingGeometry(4.1, 7.2, 112),
+          ringGeo,
           new THREE.MeshStandardMaterial({
             map: loadedTextures.saturn_ring || null,
-            color: loadedTextures.saturn_ring ? 0xffffff : 0xd9c7a0,
-            transparent: true, opacity: 0.88, side: THREE.DoubleSide, roughness: 0.85
+            color: loadedTextures.saturn_ring ? 0xffffff : 0xe5d3ad,
+            emissive: new THREE.Color(0x2d2414),
+            emissiveIntensity: 0.22,
+            transparent: true, opacity: 0.94, side: THREE.DoubleSide, roughness: 0.72, metalness: 0.04
           })
         );
         ring.rotation.x = Math.PI * 0.43;
@@ -2152,7 +2175,8 @@
       else if (viewId === 'localGroup') targetCam.set(20, 28, 62);
       else if (viewId === 'inspector') {
         if (objId && (OBJECTS[objId]?.view === 'inspector' || objId === 'sun')) { currentInspectorId = objId; rebuildInspectorPlanet(); }
-        targetCam.set(0, 1.3, 9.6);
+        if (currentInspectorId === 'saturn') targetCam.set(0, 6.2, 10.6);
+        else targetCam.set(0, 1.3, 9.6);
       }
       // Transition caméra fluide (lerp dans la boucle animate)
       camGoalPos.copy(targetCam);
@@ -2195,6 +2219,7 @@
       const certCol = o.certainty === 'Mesuré' ? '#5eead4' : (o.certainty === 'Déduit' ? '#fbbf24' : '#c084fc');
       const scaleScore = { inspector: 22, solar: 35, scale11: 42, oort: 58, orion: 72, sgrA: 82, galaxy: 86, localGroup: 98 }[o.view] || 50;
       const ico = (d) => `<svg class="ico" viewBox="0 0 24 24">${d}</svg>`;
+      const safeVal = (v) => String(v).replace(/☉/g, '<span style="font-family:DejaVu Sans,Segoe UI Symbol,sans-serif">☉</span>');
       const pCfg = PHOTO_SOURCES[o.id] || { credit: 'Archive astro' };
       dossierBody.innerHTML = `
         <div class="dossier-hero" id="dossier-hero-${o.id}">
@@ -2217,7 +2242,7 @@
           </div>
         </div>
         <h4>${ico('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/>')} Carte d’identité</h4>
-        <div class="kv-grid">${Object.entries(o.stats).map(([k,v]) => `<div class="kv"><span>${k.replace('_',' ')}</span><strong>${v}</strong></div>`).join('')}</div>
+        <div class="kv-grid">${Object.entries(o.stats).map(([k,v]) => `<div class="kv"><span>${k.replace('_',' ')}</span><strong>${safeVal(v)}</strong></div>`).join('')}</div>
         <h4>${ico('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>')} Anatomie & physique</h4><p>${o.anatomy}</p>
         <h4>${ico('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>')} Ce qu’on voit vraiment</h4><p>${o.seen}</p>
         <h4>${ico('<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/>')} Constellation & symbolique</h4><p>${o.symbol}</p>
@@ -2478,7 +2503,7 @@
     };
     document.getElementById('opt-terminator').oninput = (e) => {
       const a = parseFloat(e.target.value);
-      sunLight.position.set(Math.cos(a) * 28, 10, Math.sin(a) * 28);
+      sunLight.position.set(Math.cos(a) * 14, 26, Math.sin(a) * 14);
       groups.inspector.traverse((obj) => {
         if (obj.material && obj.material.uniforms && obj.material.uniforms.uSunDir) {
           obj.material.uniforms.uSunDir.value.copy(sunLight.position).normalize();
