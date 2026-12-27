@@ -825,10 +825,10 @@
     };
 
     const VIEWS = [
-      { id: 'localGroup', label: 'Groupe local' },
+      { id: 'sgrA', label: 'Sagittarius A*' },
       { id: 'galaxy', label: 'Voie lactée' },
       { id: 'orion', label: "Bras d'Orion" },
-      { id: 'sgrA', label: 'Sagittarius A*' },
+      { id: 'localGroup', label: 'Groupe local' },
       { id: 'oort', label: 'Confins & Oort' },
       { id: 'scale11', label: '1:1 Réel' },
       { id: 'solar', label: 'Syst. solaire' },
@@ -1102,6 +1102,7 @@
     groups.sgrA.add(lensArc);
 
     const orbitHelpers = [];
+    const markerMeshes = [];
     const s2Pts = [];
     for (let i = 0; i <= 140; i++) {
       const t = (i / 140) * Math.PI * 2;
@@ -1150,7 +1151,6 @@
     });
     groups.galaxy.add(constGroup);
 
-    const markerMeshes = [];
     ['sgrA','sun','betelgeuse','deneb','etaCarinae','vyCanis','stephenson','muCephei'].forEach((key) => {
       const obj = OBJECTS[key];
       const m = new THREE.Mesh(new THREE.SphereGeometry(key === 'sgrA' ? 1.25 : key === 'sun' ? 0.85 : 0.72, 20, 20), new THREE.MeshBasicMaterial({ color: obj.color }));
