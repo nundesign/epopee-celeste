@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Épopée Céleste — Atlas 3D v2.9</title>
+  <title>Épopée Céleste — Atlas 3D v3.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -574,7 +574,7 @@
   <div class="da-frame"></div>
   <div class="scene-veil" id="scene-veil"></div>
   <div class="label-layer" id="label-layer"></div>
-  <div class="scale-chip" id="scale-chip">Champ visible : ~26 673 al · pinch/zoom</div>
+  <div class="scale-chip" id="scale-chip">Champ visible : ~26 673 années-lumière (distance Soleil ↔ Sagittarius A*) · pinch/zoom</div>
   <div class="sys-banner" id="sys-banner"></div>
 
   <header class="topbar">
@@ -862,88 +862,88 @@
     const OBJECTS = {
       sgrA: {
         id: 'sgrA', name: 'Sagittarius A*', category: 'Galaxies & Trou noir', view: 'sgrA',
-        certainty: 'Mesuré', lightTime: '~26 673 ans', pos: [0, 0, 0], color: '#fb923c',
+        certainty: 'Mesuré', lightTime: 'Distance : 26 673 al (la lumière met ~26 673 ans à nous parvenir)', pos: [0, 0, 0], color: '#fb923c',
         summary: 'Trou noir supermassif au cœur de la Voie lactée, entouré d’un anneau de photons relativiste et de la danse de l’étoile S2.',
-        stats: { Masse: '4,15M M_sun', Rayon_S: '12,3M km', Distance: '26 673 al', Orbite_S2: '16,05 ans' },
+        stats: { Masse: '4,15M masses solaires', Rayon_Schwarzschild: '12,3 millions de km', Distance: '26 673 al', Période_S2: '16,05 ans' },
         anatomy: 'L’horizon ne renvoie aucune lumière. Ce que révèle l’Event Horizon Telescope, c’est le plasma magnétisé amplifié par effet Doppler et courbé par la gravité.',
         seen: 'Interférométrie VLBI (EHT) et astrométrie infrarouge (GRAVITY / Keck).',
         symbol: 'Sagittaire — la flèche qui vise le centre exact de notre cathédrale spirale.'
       },
       sun: {
         id: 'sun', name: 'Soleil', category: 'Bras & Étoiles', view: 'orion',
-        certainty: 'Mesuré', lightTime: '8 min 20 s', pos: [0, 0.2, 26.7], color: '#e7c27d',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 8 min 20 s', pos: [0, 0.2, 26.7], color: '#e7c27d',
         summary: 'Étoile naine jaune (G2V) concentrant 99,86 % de la masse du Système solaire sur le bord interne de l’Éperon d’Orion–Cygne.',
-        stats: { Type: 'G2V', Temp: '5 772 K', Masse: '1,00 M_sun', Rayon: '696 340 km' },
+        stats: { Type: 'G2V', Temp: '5 772 K', Masse: '1,00 masses solaires', Rayon: '696 340 km' },
         anatomy: 'Fusion proton-proton au cœur (~15 MK), zone radiative puis zone convective où la granulation bouillonne sans relâche.',
         seen: 'Héliosismologie, Parker Solar Probe et Solar Orbiter.',
         symbol: 'Lion — le foyer gravitationnel qui accorde nos saisons.'
       },
       betelgeuse: {
         id: 'betelgeuse', name: 'Bételgeuse', category: 'Bras & Étoiles', view: 'galaxy',
-        certainty: 'Déduit', lightTime: '~548 ans', pos: [14, 1.4, 22], color: '#f97316',
+        certainty: 'Déduit', lightTime: 'Distance : ~548 al (lumière : ~548 ans)', pos: [14, 1.4, 22], color: '#f97316',
         summary: 'Supergéante rouge semi-régulière de l’épaule d’Orion ; elle engloutirait l’orbite de Mars.',
-        stats: { Type: 'M1-M2 Ia-ab', Temp: '~3 600 K', Masse: '~16–19 M_sun', Rayon: '~764 R_sun' },
+        stats: { Type: 'M1-M2 Ia-ab', Temp: '~3 600 K', Masse: '~16–19 masses solaires', Rayon: '~764 rayons solaires' },
         anatomy: 'Enveloppe convective géante traversée de cellules colossales et de nuages de poussière.',
         seen: 'VLTI/SPHERE ; distance sensible aux parallaxes.',
         symbol: 'Orion — l’épaule ardente du chasseur céleste.'
       },
       deneb: {
         id: 'deneb', name: 'Deneb', category: 'Bras & Étoiles', view: 'galaxy',
-        certainty: 'Déduit', lightTime: '~2 615 ans', pos: [-18, 2.2, 24], color: '#bae6fd',
+        certainty: 'Déduit', lightTime: 'Distance : ~2 615 al (lumière : ~2 615 ans)', pos: [-18, 2.2, 24], color: '#bae6fd',
         summary: 'Supergéante blanche-bleue d’une luminosité colossale, sommet du Triangle d’été.',
-        stats: { Type: 'A2 Ia', Temp: '~8 525 K', Luminosité: '~196 000 L_sun', Rayon: '~203 R_sun' },
+        stats: { Type: 'A2 Ia', Temp: '~8 525 K', Luminosité: '~196 000 luminosités solaires', Rayon: '~203 rayons solaires' },
         anatomy: 'Vent stellaire puissant et pulsations non radiales.',
         seen: 'Spectroscopie haute résolution et Gaia DR3.',
         symbol: 'Cygne — le passeur qui traverse le fleuve lacté.'
       },
       etaCarinae: {
         id: 'etaCarinae', name: 'Eta Carinae', category: 'Bras & Étoiles', view: 'galaxy',
-        certainty: 'Mesuré', lightTime: '~7 500 ans', pos: [9, -1.2, 14], color: '#fde047',
+        certainty: 'Mesuré', lightTime: 'Distance : ~7 500 al (lumière : ~7 500 ans)', pos: [9, -1.2, 14], color: '#fde047',
         summary: 'Système binaire hyper-énergétique au cœur de la nébuleuse de la Carène.',
-        stats: { Type: 'LBV + O', Luminosité: '~5M L_sun', Masse: '>100 M_sun', Rayon: '~240 R_sun' },
+        stats: { Type: 'LBV + O', Luminosité: '~5M luminosités solaires', Masse: '>100 masses solaires', Rayon: '~240 rayons solaires' },
         anatomy: 'Encadrée par la nébuleuse bipolaire de l’Homoncule.',
         seen: 'Hubble, ALMA et Chandra.',
         symbol: 'Carène — la proue incandescente.'
       },
       vyCanis: {
         id: 'vyCanis', name: 'VY Canis Majoris', category: 'Bras & Étoiles', view: 'galaxy',
-        certainty: 'Déduit', lightTime: '~3 900 ans', pos: [21, -1.8, 17], color: '#ef4444',
+        certainty: 'Déduit', lightTime: 'Distance : ~3 900 al (lumière : ~3 900 ans)', pos: [21, -1.8, 17], color: '#ef4444',
         summary: 'Hypergéante rouge entourée d’arcs de poussière asymétriques.',
-        stats: { Type: 'M3–M5 Ia+', Temp: '~3 490 K', Rayon: '~1 420 R_sun', Perte: '~10⁻⁴ M_sun/an' },
+        stats: { Type: 'M3–M5 Ia+', Temp: '~3 490 K', Rayon: '~1 420 rayons solaires', Perte: '~10⁻⁴ masses solaires/an' },
         anatomy: 'Atmosphère étendue instable et éruptions massives.',
         seen: 'ALMA et optique adaptative.',
         symbol: 'Grand Chien — la braise australe.'
       },
       stephenson: {
         id: 'stephenson', name: 'Stephenson 2-18', category: 'Bras & Étoiles', view: 'galaxy',
-        certainty: 'Modélisé', lightTime: '~19 000 ans', pos: [-12, 0.7, -11], color: '#dc2626',
+        certainty: 'Modélisé', lightTime: 'Distance : ~19 000 al (lumière : ~19 000 ans)', pos: [-12, 0.7, -11], color: '#dc2626',
         summary: 'Supergéante rouge candidate au record de rayon dans l’amas RSGC1.',
-        stats: { Type: 'M6 Ia', Temp: '~3 200 K', Rayon: '~2 150 R_sun', Bras: 'Scutum–Centaurus' },
+        stats: { Type: 'M6 Ia', Temp: '~3 200 K', Rayon: '~2 150 rayons solaires', Bras: 'Scutum–Centaurus' },
         anatomy: 'Région fortement obscurcie par les poussières galactiques.',
         seen: 'Photométrie infrarouge.',
         symbol: 'Écu — la frontière où la mesure touche au vertige.'
       },
       muCephei: {
         id: 'muCephei', name: 'Mu Cephei', category: 'Bras & Étoiles', view: 'galaxy',
-        certainty: 'Mesuré', lightTime: '~2 840 ans', pos: [-26, 1.9, 9], color: '#f43f5e',
+        certainty: 'Mesuré', lightTime: 'Distance : ~2 840 al (lumière : ~2 840 ans)', pos: [-26, 1.9, 9], color: '#f43f5e',
         summary: 'L’« étoile grenat » de Herschel, supergéante rouge pourpre.',
-        stats: { Type: 'M2 Ia', Temp: '~3 550 K', Rayon: '~1 260 R_sun', Période: '~860 j' },
+        stats: { Type: 'M2 Ia', Temp: '~3 550 K', Rayon: '~1 260 rayons solaires', Période: '~860 j' },
         anatomy: 'Coquille circumstellaire de silicates et vapeur d’eau.',
         seen: 'Astronomie infrarouge et photométrie.',
         symbol: 'Céphée — le grenat royal.'
       },
       earth: {
         id: 'earth', name: 'Terre', category: 'Planètes & Lunes', view: 'inspector',
-        certainty: 'Mesuré', lightTime: '8 min 20 s', pos: [0, 0, 0], color: '#38bdf8',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 8 min 20 s', pos: [0, 0, 0], color: '#38bdf8',
         summary: 'Monde océanique protégé par une magnétosphère et animé par la tectonique des plaques.',
-        stats: { Demi_axe: '1,000 ua', Gravité: '9,81 m/s²', Jour: '23 h 56 min', Temp_moy: '+15 °C' },
+        stats: { Distance_Soleil: '1,000 ua', Gravité: '9,81 m/s²', Jour: '23 h 56 min', Temp_moyenne: '+15 °C' },
         anatomy: 'Noyau externe fer-nickel, manteau silicaté, océans liquides et atmosphère N₂/O₂.',
         seen: 'Observation orbitale continue et sismologie.',
         symbol: 'Gaïa — la mémoire bleue de l’Univers.'
       },
       moon: {
         id: 'moon', name: 'Lune', category: 'Planètes & Lunes', view: 'inspector',
-        certainty: 'Mesuré', lightTime: '1,28 s', pos: [0, 0, 0], color: '#cbd5e1',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis la Terre : 1,28 s', pos: [0, 0, 0], color: '#cbd5e1',
         summary: 'Satellite synchrone qui stabilise l’axe de la Terre et rythme les marées.',
         stats: { Rayon: '1 737,4 km', Gravité: '1,62 m/s²', Distance: '384 400 km', Dérive: '+3,8 cm/an' },
         anatomy: 'Mers basaltiques sombres (maria) et hauts plateaux cratérisés.',
@@ -952,70 +952,70 @@
       },
       mars: {
         id: 'mars', name: 'Mars', category: 'Planètes & Lunes', view: 'inspector',
-        certainty: 'Mesuré', lightTime: '12,7 min', pos: [0, 0, 0], color: '#ea580c',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 12,7 min', pos: [0, 0, 0], color: '#ea580c',
         summary: 'Désert d’oxyde de fer abritant Olympus Mons et Valles Marineris.',
-        stats: { Demi_axe: '1,524 ua', Gravité: '3,72 m/s²', Jour: '24 h 37 min', Temp_moy: '-63 °C' },
+        stats: { Distance_Soleil: '1,524 ua', Gravité: '3,72 m/s²', Jour: '24 h 37 min', Temp_moyenne: '-63 °C' },
         anatomy: 'Volcans boucliers géants, calottes CO₂/H₂O et canyons tectoniques.',
         seen: 'Curiosity, Perseverance et sondes orbitales.',
         symbol: 'Arès — la mémoire rouge.'
       },
       jupiter: {
         id: 'jupiter', name: 'Jupiter', category: 'Planètes & Lunes', view: 'inspector',
-        certainty: 'Mesuré', lightTime: '43,3 min', pos: [0, 0, 0], color: '#eab308',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 43,3 min', pos: [0, 0, 0], color: '#eab308',
         summary: 'Géante gazeuse architecte du Système solaire, ceinturée de jets zonaux.',
-        stats: { Demi_axe: '5,204 ua', Masse: '317,8 M⊕', Jour: '9 h 55 min', Lunes: '95+' },
+        stats: { Distance_Soleil: '5,204 ua', Masse: '317,8 masses terrestres', Jour: '9 h 55 min', Lunes: '95+' },
         anatomy: 'Hydrogène métallique et anticyclone pluricentenaire de la Grande Tache Rouge.',
         seen: 'Galileo, Juno et télescopes.',
         symbol: 'Zeus — le gardien massif.'
       },
       saturn: {
         id: 'saturn', name: 'Saturne', category: 'Planètes & Lunes', view: 'inspector',
-        certainty: 'Mesuré', lightTime: '79 min', pos: [0, 0, 0], color: '#facc15',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 79 min', pos: [0, 0, 0], color: '#facc15',
         summary: 'Géante parée d’anneaux de glace d’eau d’une finesse extraordinaire.',
-        stats: { Demi_axe: '9,582 ua', Masse: '95,2 M⊕', Jour: '10 h 33 min', Anneaux: '~282 000 km' },
+        stats: { Distance_Soleil: '9,582 ua', Masse: '95,2 masses terrestres', Jour: '10 h 33 min', Anneaux: '~282 000 km' },
         anatomy: 'Divisions de Cassini et Encke, hexagone polaire nord.',
         seen: 'Voyager, Cassini et JWST.',
         symbol: 'Chronos — l’anneau du temps.'
       },
       mercury: {
         id: 'mercury', name: 'Mercure', category: 'Planètes & Lunes', view: 'inspector',
-        certainty: 'Mesuré', lightTime: '3,2 min', pos: [0, 0, 0], color: '#94a3b8',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 3,2 min', pos: [0, 0, 0], color: '#94a3b8',
         summary: 'Noyau métallique démesuré et contrastes thermiques extrêmes.',
-        stats: { Demi_axe: '0,387 ua', Gravité: '3,70 m/s²', Jour: '176 j', Temp: '-180/+430 °C' },
+        stats: { Distance_Soleil: '0,387 ua', Gravité: '3,70 m/s²', Jour: '176 j', Temp: '-180/+430 °C' },
         anatomy: 'Bassin Caloris et falaises lobées de contraction.',
         seen: 'Mariner 10 et MESSENGER.',
         symbol: 'Hermès — le messager rapide.'
       },
       venus: {
         id: 'venus', name: 'Vénus', category: 'Planètes & Lunes', view: 'inspector',
-        certainty: 'Mesuré', lightTime: '6 min', pos: [0, 0, 0], color: '#fde68a',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 6 min', pos: [0, 0, 0], color: '#fde68a',
         summary: 'Effet de serre extrême et rotation rétrograde lente sous des nuages d’acide sulfurique.',
-        stats: { Demi_axe: '0,723 ua', Pression: '92 bar', Temp_moy: '+464 °C', Rotation: 'Rétrograde' },
+        stats: { Distance_Soleil: '0,723 ua', Pression: '92 bar', Temp_moyenne: '+464 °C', Rotation: 'Rétrograde' },
         anatomy: 'Plaines basaltiques volcaniques et super-rotation atmosphérique.',
         seen: 'Venera, Magellan et Akatsuki.',
         symbol: 'Aphrodite — l’étoile du berger.'
       },
       uranus: {
         id: 'uranus', name: 'Uranus', category: 'Planètes & Lunes', view: 'inspector',
-        certainty: 'Mesuré', lightTime: '2 h 40 min', pos: [0, 0, 0], color: '#67e8f9',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 2 h 40 min', pos: [0, 0, 0], color: '#67e8f9',
         summary: 'Géante de glaces basculée à 97,8° sur son orbite.',
-        stats: { Demi_axe: '19,22 ua', Inclinaison: '97,8°', Temp_min: '-224 °C', Lunes: '28' },
+        stats: { Distance_Soleil: '19,22 ua', Inclinaison: '97,8°', Temp_min: '-224 °C', Lunes: '28' },
         anatomy: 'Manteau fluide d’eau, d’ammoniac et de méthane.',
         seen: 'Voyager 2 et JWST.',
         symbol: 'Ouranos — le ciel couché.'
       },
       neptune: {
         id: 'neptune', name: 'Neptune', category: 'Planètes & Lunes', view: 'inspector',
-        certainty: 'Mesuré', lightTime: '4 h 10 min', pos: [0, 0, 0], color: '#3b82f6',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 4 h 10 min', pos: [0, 0, 0], color: '#3b82f6',
         summary: 'Géante de glaces aux vents supersoniques au seuil de Kuiper.',
-        stats: { Demi_axe: '30,05 ua', Vents: '>2 000 km/h', Temp_moy: '-201 °C', Lunes: '16' },
+        stats: { Distance_Soleil: '30,05 ua', Vents: '>2 000 km/h', Temp_moyenne: '-201 °C', Lunes: '16' },
         anatomy: 'Bandes de méthane et cirrus d’altitude brillants.',
         seen: 'Voyager 2 et grands observatoires.',
         symbol: 'Poséidon — l’abîme bleu.'
       },
       kuiper: {
         id: 'kuiper', name: 'Ceinture de Kuiper', category: 'Confins', view: 'oort',
-        certainty: 'Mesuré', lightTime: '4 h → 7 h', pos: [0, 0, 12.2], color: '#7dd3fc',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : 4 h à 7 h', pos: [0, 0, 12.2], color: '#7dd3fc',
         summary: 'Disque circumsolaire de corps glacés au-delà de Neptune (30 à 50 ua), vestige de la formation du Système solaire.',
         stats: { Distance: '30–50 ua', Inclinaison: 'Faible', Objets: '100 000+ >100 km', Corps_roi: 'Pluton / Éris' },
         anatomy: 'Riche en glaces d’eau, de méthane et d’ammoniac, sculptée par les résonances gravitationnelles de Neptune.',
@@ -1024,7 +1024,7 @@
       },
       heliopause: {
         id: 'heliopause', name: 'Héliopause', category: 'Confins', view: 'oort',
-        certainty: 'Mesuré', lightTime: '~16 h 30 min', pos: [-16, 0, 0], color: '#93c5fd',
+        certainty: 'Mesuré', lightTime: 'Lumière depuis le Soleil : ~16 h 30 min', pos: [-16, 0, 0], color: '#93c5fd',
         summary: 'Frontière magnétique où le vent solaire cède le pas au milieu interstellaire, franchie par Voyager 1 et 2.',
         stats: { Distance: '~120 ua', Vitesse_vent: 'Chute brutale', Sondes: 'Voyager 1 & 2', Épaisseur: 'Variable' },
         anatomy: 'Zone de choc terminal, héliogaine turbulente puis pause magnétique face au gaz interstellaire.',
@@ -1033,7 +1033,7 @@
       },
       oortCloud: {
         id: 'oortCloud', name: 'Nuage d’Oort', category: 'Confins', view: 'oort',
-        certainty: 'Déduit', lightTime: '1 mois → 1,5 an', pos: [0, 26, 0], color: '#bae6fd',
+        certainty: 'Déduit', lightTime: 'Lumière depuis le Soleil : 1 mois à 1,5 an', pos: [0, 26, 0], color: '#bae6fd',
         summary: 'Immense réservoir sphérique de comètes à longue période enveloppant le Système solaire jusqu’à ~100 000 ua.',
         stats: { Rayon_int: '~2 000 ua', Rayon_ext: '~100 000 ua', Forme: 'Sphérique', Comètes: '~10¹²' },
         anatomy: 'Noyaux glacés très faiblement liés au Soleil, perturbés par les marées galactiques et le passage d’étoiles voisines.',
@@ -1042,7 +1042,7 @@
       },
       armPerseus: {
         id: 'armPerseus', name: 'Bras de Persée', category: 'Bras & Étoiles', view: 'galaxy',
-        certainty: 'Mesuré', lightTime: '~6 400 ans', pos: [-28, 0.5, -18], color: '#60a5fa',
+        certainty: 'Mesuré', lightTime: 'Distance : ~6 400 al (lumière : ~6 400 ans)', pos: [-28, 0.5, -18], color: '#60a5fa',
         summary: 'L’un des deux bras spiraux majeurs de la Voie lactée, riche en nébuleuses et en jeunes amas bleus.',
         stats: { Distance: '~6 400 al', Type: 'Bras majeur', Gaz: 'H I / CO', Étoiles: 'O / B jeunes' },
         anatomy: 'Onde de densité où le gaz interstellaire se comprime pour former de nouvelles générations d’étoiles.',
@@ -1051,7 +1051,7 @@
       },
       armScutum: {
         id: 'armScutum', name: 'Bras Écu–Centaure', category: 'Bras & Étoiles', view: 'galaxy',
-        certainty: 'Mesuré', lightTime: '~13 000 ans', pos: [22, 0.4, -14], color: '#93c5fd',
+        certainty: 'Mesuré', lightTime: 'Distance : ~13 000 al (lumière : ~13 000 ans)', pos: [22, 0.4, -14], color: '#93c5fd',
         summary: 'Second bras spiral majeur, relié à l’extrémité proche de la barre centrale galactique.',
         stats: { Distance: '~13 000 al', Type: 'Bras majeur', Amas: 'RSGC1 / RSGC2', Poussière: 'Dense' },
         anatomy: 'Abrite certaines des supergéantes rouges les plus massives connues de la galaxie.',
@@ -1060,7 +1060,7 @@
       },
       armSagittarius: {
         id: 'armSagittarius', name: 'Bras du Sagittaire', category: 'Bras & Étoiles', view: 'galaxy',
-        certainty: 'Mesuré', lightTime: '~5 500 ans', pos: [14, 0.3, 20], color: '#a5b4fc',
+        certainty: 'Mesuré', lightTime: 'Distance : ~5 500 al (lumière : ~5 500 ans)', pos: [14, 0.3, 20], color: '#a5b4fc',
         summary: 'Bras spiral secondaire situé vers l’intérieur par rapport au Soleil, ponctué de nébuleuses célèbres (Lagune, Carène).',
         stats: { Distance: '~5 500 al', Type: 'Bras mineur', Nébuleuses: 'M8, M16, M20', Direction: 'Centre' },
         anatomy: 'Ruban d’hydrogène ionisé et d’amas ouverts illuminant la bande d’été de la Voie lactée.',
@@ -1069,7 +1069,7 @@
       },
       armOrion: {
         id: 'armOrion', name: 'Éperon d’Orion–Cygne', category: 'Bras & Étoiles', view: 'orion',
-        certainty: 'Mesuré', lightTime: '~0 → 5 000 ans', pos: [-4, 0.2, 24], color: '#e7c27d',
+        certainty: 'Mesuré', lightTime: 'Distance : 0 à 5 000 al (lumière : 0 à 5 000 ans)', pos: [-4, 0.2, 24], color: '#e7c27d',
         summary: 'Petit bras spiral local long d’environ 10 000 années-lumière où réside notre Système solaire.',
         stats: { Longueur: '~10 000 al', Largeur: '~3 500 al', Position: 'Bord interne', Étoiles: 'Soleil, Bételgeuse' },
         anatomy: 'Pont stellaire entre le bras du Sagittaire et celui de Persée, riche en nuages moléculaires locaux.',
@@ -1078,25 +1078,25 @@
       },
       andromeda: {
         id: 'andromeda', name: 'Andromède (M31)', category: 'Galaxies & Trou noir', view: 'localGroup',
-        certainty: 'Mesuré', lightTime: '2,54M ans', pos: [-38, 9, -46], color: '#93c5fd',
+        certainty: 'Mesuré', lightTime: 'Distance : 2,54 millions d’al (lumière : 2,54M d’ans)', pos: [-38, 9, -46], color: '#93c5fd',
         summary: 'Grande galaxie spirale voisine en convergence lente avec la Voie lactée.',
-        stats: { Distance: '2,54M al', Étoiles: '~1 000 Md', Masse: '~1,5×10¹² M_sun', Vitesse: '~110 km/s' },
+        stats: { Distance: '2,54M al', Étoiles: '~1 000 Md', Masse: '~1,5×10¹² masses solaires', Vitesse: '~110 km/s' },
         anatomy: 'Bulbe lumineux, bras spiraux riches en gaz et anneau de poussière.',
         seen: 'Céphéides (Hubble) et relevés infrarouges.',
         symbol: 'Andromède — le miroir lointain.'
       },
       s2: {
         id: 's2', name: 'Étoile S2 (S0-2)', category: 'Galaxies & Trou noir', view: 'sgrA',
-        certainty: 'Mesuré', lightTime: '~26 673 ans', pos: [-2.1, 0, 0], color: '#e8f4ff',
+        certainty: 'Mesuré', lightTime: 'Distance : 26 673 al (la lumière met ~26 673 ans à nous parvenir)', pos: [-2.1, 0, 0], color: '#e8f4ff',
         summary: 'Étoile massive de séquence principale (type B) qui boucle son orbite autour de Sagittarius A* en 16,05 ans.',
-        stats: { Période: '16,05 ans', Péricentre: '~120 ua', Vitesse_max: '~7 650 km/s', Masse: '~14 M_sun' },
+        stats: { Période: '16,05 ans', Péricentre: '~120 ua', Vitesse_max: '~7 650 km/s', Masse: '~14 masses solaires' },
         anatomy: 'Sonde gravitationnelle naturelle révélant le redshift relativiste et la précession de Schwarzschild.',
         seen: 'Astrométrie Keck, VLT/GRAVITY et spectroscopie.',
         symbol: 'La danseuse — l’étoile qui éprouve la courbure.'
       },
       accretionDisk: {
         id: 'accretionDisk', name: 'Disque d’accrétion', category: 'Galaxies & Trou noir', view: 'sgrA',
-        certainty: 'Modélisé', lightTime: '~26 673 ans', pos: [0, 0, 0], color: '#fbbf24',
+        certainty: 'Modélisé', lightTime: 'Distance : 26 673 al (la lumière met ~26 673 ans à nous parvenir)', pos: [0, 0, 0], color: '#fbbf24',
         summary: 'Gaz surchauffé et magnétisé spiralant vers Sagittarius A*, amplifié par effet Doppler relativiste.',
         stats: { Temp_plasma: '10¹⁰ K', Effet: 'Doppler asym.', Émission: 'Radio / IR / X', Variabilité: 'Minutes' },
         anatomy: 'Côté approchant plus brillant et plus bleu-décalé ; côté fuyant atténué.',
@@ -1105,7 +1105,7 @@
       },
       photonRing: {
         id: 'photonRing', name: 'Anneau de photons', category: 'Galaxies & Trou noir', view: 'sgrA',
-        certainty: 'Déduit', lightTime: '~26 673 ans', pos: [0, 0, 0], color: '#ffefd2',
+        certainty: 'Déduit', lightTime: 'Distance : 26 673 al (la lumière met ~26 673 ans à nous parvenir)', pos: [0, 0, 0], color: '#ffefd2',
         summary: 'Halo lumineux dévié gravitationnellement autour de l’ombre du trou noir, traçant la sphère des photons.',
         stats: { Rayon_ombre: '≈ 2,6 R_s', Déviation: 'Lentille forte', Contraste: 'Bord net', Régime: 'Champ fort' },
         anatomy: 'Trajectoires lumineuses bouclant une ou plusieurs fois avant d’atteindre l’observateur.',
@@ -1114,7 +1114,7 @@
       },
       m33: {
         id: 'm33', name: 'Galaxie du Triangle (M33)', category: 'Galaxies & Trou noir', view: 'localGroup',
-        certainty: 'Mesuré', lightTime: '2,73M ans', pos: [-54, -4, -36], color: '#38bdf8',
+        certainty: 'Mesuré', lightTime: 'Distance : 2,73 millions d’al (lumière : 2,73M d’ans)', pos: [-54, -4, -36], color: '#38bdf8',
         summary: 'Troisième plus grande galaxie spirale du Groupe local, compagne probable d’Andromède.',
         stats: { Distance: '2,73M al', Étoiles: '~40 Md', Type: 'Spirale SA(s)cd', H_II: 'NGC 604' },
         anatomy: 'Disque riche en régions de formation stellaire et bras ouverts.',
@@ -1123,9 +1123,9 @@
       },
       lmc: {
         id: 'lmc', name: 'Grand Nuage de Magellan', category: 'Galaxies & Trou noir', view: 'localGroup',
-        certainty: 'Mesuré', lightTime: '163 000 ans', pos: [11, -6, 12], color: '#fef08a',
+        certainty: 'Mesuré', lightTime: 'Distance : 163 000 al (lumière : 163 000 ans)', pos: [11, -6, 12], color: '#fef08a',
         summary: 'Galaxie naine irrégulière satellite de la Voie lactée, abritant la nébuleuse de la Tarentule.',
-        stats: { Distance: '163 000 al', Masse: '~1,38×10¹¹ M_sun', Type: 'Irrégulière', Satellite: 'Voie lactée' },
+        stats: { Distance: '163 000 al', Masse: '~1,38×10¹¹ masses solaires', Type: 'Irrégulière', Satellite: 'Voie lactée' },
         anatomy: 'Pont de gaz et d’étoiles relié au Petit Nuage de Magellan.',
         seen: 'Observation australe et Gaia.',
         symbol: 'L’aile australe — le phare du ciel du Sud.'
@@ -2188,14 +2188,14 @@
       if (typeof renderDrawerNav === 'function') renderDrawerNav();
       if (objId && OBJECTS[objId]) openDossier(objId, false);
       const scaleMap = {
-        sgrA: 'Échelle : ~26 673 al · Rayon de Schwarzschild ≈ 12,3M km',
-        galaxy: 'Échelle : ~100 000 al de diamètre · 1 tour ≈ 230M ans',
-        orion: 'Échelle : Éperon local (~3 500 × 10 000 al) · Gaia DR3',
-        solar: 'Échelle : Orbites condensées · 1 ua = 149,6M km (8 min 20 s)',
-        scale11: 'Échelle : Système solaire 1:1 (0,39 → 30,05 ua · diamètres masqués)',
-        oort: 'Échelle : ~100 000 ua (~1,5 al) · Frontière glacée',
-        localGroup: 'Échelle : ~3M al · M31 (Andromède) à 2,54M al',
-        inspector: `Échelle : Inspecteur 3D · ${OBJECTS[currentInspectorId]?.name || ''} (${OBJECTS[currentInspectorId]?.lightTime || ''})`
+        sgrA: 'Distance Soleil ↔ Sgr A* : ~26 673 al · Rayon de Schwarzschild ≈ 12,3 millions de km',
+        galaxy: 'Diamètre Voie lactée : ~100 000 al (1 tour galactique ≈ 230 millions d’années)',
+        orion: 'Éperon d’Orion–Cygne : ~3 500 × 10 000 al (cartographie Gaia DR3)',
+        solar: 'Orbites condensées · 1 ua = distance Terre–Soleil (149,6 millions de km)',
+        scale11: 'Échelle 1:1 des distances : 0,39 → 30,05 ua (tailles non à l’échelle pour visibilité)',
+        oort: 'Rayon externe : ~100 000 ua (~1,5 année-lumière) · Frontière cométaire',
+        localGroup: 'Champ local : ~3 millions d’al · Andromède (M31) à 2,54 millions d’al',
+        inspector: `Inspecteur 3D · ${OBJECTS[currentInspectorId]?.name || ''} · ${OBJECTS[currentInspectorId]?.lightTime || ''}`
       };
       document.getElementById('scale-chip').textContent = scaleMap[activeView] || '';
     }
@@ -2657,13 +2657,13 @@
       // Live dynamic scale reading updated on pinch/zoom
       const camDist = camera.position.distanceTo(controls.target);
       const baseScale = {
-        sgrA: { unit: 'M km', mult: 1.85, label: 'Champ visible' },
-        galaxy: { unit: 'al', mult: 1750, label: 'Champ visible' },
-        orion: { unit: 'al', mult: 210, label: 'Champ visible' },
-        solar: { unit: 'ua', mult: 0.42, label: 'Champ visible' },
-        scale11: { unit: 'ua', mult: 0.0155, label: 'Champ visible' },
-        oort: { unit: 'ua', mult: 1850, label: 'Champ visible' },
-        localGroup: { unit: 'M al', mult: 0.048, label: 'Champ visible' },
+        sgrA: { unit: 'millions de km', mult: 1.85, label: 'Champ visible' },
+        galaxy: { unit: 'années-lumière', mult: 1750, label: 'Champ visible' },
+        orion: { unit: 'années-lumière', mult: 210, label: 'Champ visible' },
+        solar: { unit: 'ua (dist. Terre–Soleil)', mult: 0.42, label: 'Champ visible' },
+        scale11: { unit: 'ua (dist. Terre–Soleil)', mult: 0.0155, label: 'Champ visible' },
+        oort: { unit: 'ua (dist. Terre–Soleil)', mult: 1850, label: 'Champ visible' },
+        localGroup: { unit: 'millions d’al', mult: 0.048, label: 'Champ visible' },
         inspector: { unit: 'km', mult: 1450, label: 'Champ visible' }
       }[activeView];
       if (baseScale) {
