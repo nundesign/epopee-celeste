@@ -354,11 +354,210 @@
     .dossier-hero-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 12px 8px; background: linear-gradient(to top, rgba(3,5,10,0.92), rgba(3,5,10,0)); font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
     .dossier-hero-cap span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dossier-hero-badge { color: var(--gold); flex-shrink: 0; }
+
+    /* === UPGRADE MASSIF DE DA — OBSERVATOIRE ÉDITORIAL === */
+    :root {
+      --bg: #02040a;
+      --panel: rgba(7, 10, 18, 0.78);
+      --panel-strong: rgba(5, 8, 15, 0.94);
+      --border: rgba(231, 194, 125, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.065);
+      --text: #f1ede4;
+      --muted: #8b95a6;
+      --accent: #8fc7ff;
+      --gold: #e4be7a;
+      --gold-dim: rgba(228, 190, 122, 0.28);
+      --ok: #5eead4;
+      --warn: #fbbf24;
+      --model: #c084fc;
+    }
+
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: 3; pointer-events: none;
+      opacity: 0.042;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .vignette {
+      background:
+        radial-gradient(ellipse at 50% 48%, transparent 46%, rgba(1, 3, 8, 0.72) 100%),
+        linear-gradient(to bottom, rgba(1, 3, 8, 0.42) 0%, transparent 18%, transparent 82%, rgba(1, 3, 8, 0.56) 100%);
+    }
+
+    /* Architectural corner ticks */
+    .da-frame {
+      position: fixed; inset: 66px 14px 14px 14px; z-index: 4; pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.035);
+      border-radius: 6px;
+    }
+    .da-frame::before, .da-frame::after {
+      content: ""; position: absolute; width: 14px; height: 14px;
+      border-color: rgba(228, 190, 122, 0.42); border-style: solid;
+    }
+    .da-frame::before { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
+    .da-frame::after { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+
+    /* Topbar editorial refinement */
+    .topbar {
+      height: 58px; padding: 0 18px;
+      background: linear-gradient(to bottom, rgba(2, 4, 10, 0.94), rgba(2, 4, 10, 0.42));
+      border-bottom: 1px solid rgba(228, 190, 122, 0.14);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+    .brand-title {
+      font-size: 1.32rem; letter-spacing: 0.16em; font-weight: 600;
+      background: linear-gradient(120deg, #fffaf0 0%, #e4be7a 55%, #f8f1e0 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .brand-sub {
+      padding-left: 10px; border-left: 1px solid rgba(228, 190, 122, 0.35);
+      font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      font-size: 0.7rem; letter-spacing: 0.04em; padding: 6px 12px;
+      border-color: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+    }
+    .btn:hover {
+      border-color: rgba(228, 190, 122, 0.45);
+      background: rgba(228, 190, 122, 0.09);
+      transform: translateY(-1px);
+    }
+    .btn.active {
+      background: linear-gradient(135deg, rgba(228, 190, 122, 0.24), rgba(228, 190, 122, 0.08));
+      border-color: rgba(228, 190, 122, 0.62);
+      color: #fff6e3;
+      box-shadow: 0 0 18px rgba(228, 190, 122, 0.16);
+    }
+
+    /* Live scale telemetry chip */
+    .scale-chip {
+      top: 72px; left: 18px;
+      padding: 6px 12px 6px 24px;
+      background: rgba(4, 7, 14, 0.72);
+      border: 1px solid rgba(228, 190, 122, 0.22);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .scale-chip::before {
+      content: ""; position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 10px var(--gold);
+      animation: daPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes daPulse {
+      0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+      50% { opacity: 0.38; transform: translateY(-50%) scale(0.8); }
+    }
+
+    /* Floating glass docks */
+    .dock {
+      bottom: 16px; padding: 6px 8px; gap: 3px;
+      background: rgba(5, 8, 16, 0.76);
+      border: 1px solid rgba(228, 190, 122, 0.2);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .dock-btn {
+      font-size: 0.7rem; letter-spacing: 0.04em; padding: 7px 12px;
+    }
+    .dock-btn.active {
+      background: linear-gradient(135deg, rgba(228, 190, 122, 0.24), rgba(143, 199, 255, 0.1));
+      border-color: rgba(228, 190, 122, 0.55);
+      box-shadow: 0 0 16px rgba(228, 190, 122, 0.15);
+    }
+    .subdock {
+      bottom: 64px;
+      background: rgba(5, 8, 16, 0.84);
+      border-color: rgba(143, 199, 255, 0.24);
+    }
+
+    /* 3D Labels — crisp Swiss cartography */
+    .astro-label {
+      font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 9px;
+      background: rgba(3, 6, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+    }
+    .astro-label.sun {
+      border-color: rgba(228, 190, 122, 0.72);
+      background: rgba(18, 13, 6, 0.82);
+    }
+    .astro-label.bh {
+      border-color: rgba(251, 146, 60, 0.78);
+      background: rgba(22, 10, 4, 0.84);
+    }
+
+    /* Dossier — editorial monograph panel */
+    .dossier {
+      top: 72px; right: 18px; bottom: 86px;
+      width: min(460px, calc(100vw - 36px));
+      border-radius: 18px;
+      border: 1px solid rgba(228, 190, 122, 0.22);
+      background: linear-gradient(180deg, rgba(7, 10, 18, 0.96) 0%, rgba(4, 6, 12, 0.97) 100%);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .dossier-hero {
+      height: 210px; border-radius: 12px;
+      border-color: rgba(228, 190, 122, 0.2);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .dossier-hero-cap {
+      padding: 28px 12px 9px;
+      letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.58rem;
+    }
+    .dossier-body h2 {
+      font-size: 2.3rem; letter-spacing: 0.02em; line-height: 1.05;
+      background: linear-gradient(120deg, #fffdf8, #e8dcc6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .kv {
+      background: rgba(255, 255, 255, 0.024);
+      border-color: rgba(228, 190, 122, 0.12);
+    }
+    .kv strong { font-variant-numeric: tabular-nums; color: #fff6e6; }
+
+    /* Catalogue cards */
+    .cat-card {
+      border-color: rgba(228, 190, 122, 0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.032), rgba(255,255,255,0.014));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .cat-card:hover {
+      border-color: rgba(228, 190, 122, 0.5);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 24px rgba(228, 190, 122, 0.08);
+      transform: translateY(-3px);
+    }
+
+    /* Épopée bar */
+    .epopee-bar {
+      border-color: rgba(228, 190, 122, 0.24);
+      background: rgba(5, 8, 16, 0.88);
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .trailer-title {
+      background: linear-gradient(180deg, #fffdf8 0%, #e7cfa0 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: none;
+    }
+
+    /* Subtle custom scrollbars */
+    .dossier-body::-webkit-scrollbar, .drawer::-webkit-scrollbar, .catalogue::-webkit-scrollbar { width: 5px; }
+    .dossier-body::-webkit-scrollbar-thumb, .drawer::-webkit-scrollbar-thumb, .catalogue::-webkit-scrollbar-thumb {
+      background: rgba(228, 190, 122, 0.28); border-radius: 999px;
+    }
   </style>
 </head>
 <body>
   <div id="canvas-wrap"></div>
   <div class="vignette"></div>
+  <div class="da-frame"></div>
   <div class="scene-veil" id="scene-veil"></div>
   <div class="label-layer" id="label-layer"></div>
   <div class="scale-chip" id="scale-chip">Champ visible : ~26 673 al · pinch/zoom</div>
@@ -950,7 +1149,7 @@
       { act: 'ACTE V', title: 'Le cœur du Sagittaire', view: 'sgrA', obj: 'sgrA', constName: 'Sagittaire', text: 'À 26 673 années-lumière, quatre millions de masses solaires tiennent dans un espace plus étroit que l’orbite de Mercure : Sagittarius A* courbe la lumière et le temps.' },
       { act: 'ACTE V', title: 'La danse de S2', view: 'sgrA', obj: 'sgrA', constName: 'Scorpion', text: 'À son passage au plus près du trou noir, l’étoile S2 frôle les 7 650 km/s — près de 2,5 % de la vitesse de la lumière — confirmant la relativité générale en champ fort.' },
       { act: 'ACTE V', title: 'La lumière qui se souvient', view: 'galaxy', obj: 'sgrA', constName: 'Couronne boréale', text: 'Chaque atome de fer de ton sang et d’oxygène de ton souffle a été forgé dans une étoile disparue avant la naissance du Soleil : l’Univers, en toi, s’observe lui-même.' }
-    ];    ];
+    ];
 
     // Renderer + ACESFilmic + PMREM Environment + Bloom Composer
     const container = document.getElementById('canvas-wrap');
